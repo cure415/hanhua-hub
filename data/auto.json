@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T02:52:21.745Z",
+  "generatedAt": "2026-12-01T16:31:12.898Z",
   "asOf": "2026-12-01",
   "minConfidence": 0.55,
   "note": "由 scripts/fetch.js 自动抓取生成。仅索引发布者原始页面，不含 ROM / ISO / 网盘直链。pan 只记录发布页标注的网盘渠道名，panCode 只标记是否需要提取码，均不含链接、提取码取值或文件名。日期性质：pub=明确发布日，list=汇总/检索日，ver=版本日期码。",
@@ -76,8 +76,8 @@
       "kind": "bili",
       "status": "ok",
       "count": 0,
-      "message": "发现 3 篇汇总，本次解析 2 篇",
-      "ms": 8813
+      "message": "发现 3 篇汇总，本次解析 0 篇",
+      "ms": 21685
     },
     {
       "id": "youxi360-auto",
@@ -86,7 +86,7 @@
       "status": "error",
       "count": 0,
       "message": "HTTP 418",
-      "ms": 3480
+      "ms": 2406
     },
     {
       "id": "a9vg-index-auto",
@@ -95,7 +95,7 @@
       "status": "ok",
       "count": 0,
       "message": "版块命中 4 个主题，新解析 0 个",
-      "ms": 682
+      "ms": 1756
     },
     {
       "id": "stage1st-index-auto",
@@ -104,7 +104,7 @@
       "status": "ok",
       "count": 0,
       "message": "版块命中 0 个主题，新解析 0 个",
-      "ms": 2608
+      "ms": 1226
     },
     {
       "id": "gmerago-sfc-auto",
@@ -113,7 +113,7 @@
       "status": "ok",
       "count": 0,
       "message": "长帖解析出 35 行候选（去重后才会入库）",
-      "ms": 1528
+      "ms": 1422
     },
     {
       "id": "gmerago-ps2-auto",
@@ -121,8 +121,8 @@
       "kind": "summaryThread",
       "status": "ok",
       "count": 0,
-      "message": "长帖解析出 0 行候选（去重后才会入库）",
-      "ms": 541
+      "message": "长帖解析出 63 行候选（去重后才会入库）",
+      "ms": 484
     },
     {
       "id": "cheatmaker-auto",
@@ -131,7 +131,7 @@
       "status": "ok",
       "count": 0,
       "message": "长帖解析出 27 行候选（去重后才会入库）",
-      "ms": 1135
+      "ms": 1898
     },
     {
       "id": "quanjizhong-auto",
@@ -140,7 +140,7 @@
       "status": "ok",
       "count": 0,
       "message": "机种日志解析出 573 行候选",
-      "ms": 2128
+      "ms": 1444
     }
   ],
   "stats": {
@@ -149,7 +149,7 @@
     "pendingReview": 0,
     "sourcesOk": 7,
     "sourcesError": 1,
-    "elapsedMs": 20915,
+    "elapsedMs": 32321,
     "panChannelItems": 68,
     "panBaidu": 15,
     "panQuark": 22,
