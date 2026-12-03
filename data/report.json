@@ -4,9 +4,9 @@
     "name": "B站《汉化情报汇总》每日专栏（自动抓取）",
     "kind": "bili",
     "status": "ok",
-    "count": 133,
-    "message": "发现 3 篇汇总，本次解析 3 篇",
-    "ms": 12707
+    "count": 0,
+    "message": "发现 3 篇汇总，本次解析 0 篇",
+    "ms": 2004
   },
   {
     "id": "youxi360-auto",
@@ -15,16 +15,16 @@
     "status": "error",
     "count": 0,
     "message": "HTTP 418",
-    "ms": 2149
+    "ms": 2260
   },
   {
     "id": "a9vg-index-auto",
     "name": "A9VG · PS2综合讨论区汉化发布帖（自动发现）",
     "kind": "forumIndex",
     "status": "ok",
-    "count": 0,
-    "message": "版块命中 4 个主题，新解析 0 个",
-    "ms": 738
+    "count": 1,
+    "message": "版块命中 4 个主题，新解析 4 个",
+    "ms": 3452
   },
   {
     "id": "stage1st-index-auto",
@@ -33,7 +33,7 @@
     "status": "ok",
     "count": 0,
     "message": "版块命中 0 个主题，新解析 0 个",
-    "ms": 1162
+    "ms": 2983
   },
   {
     "id": "gmerago-sfc-auto",
@@ -42,7 +42,7 @@
     "status": "ok",
     "count": 0,
     "message": "长帖解析出 35 行候选（去重后才会入库）",
-    "ms": 1337
+    "ms": 1516
   },
   {
     "id": "gmerago-ps2-auto",
@@ -51,7 +51,7 @@
     "status": "ok",
     "count": 0,
     "message": "长帖解析出 63 行候选（去重后才会入库）",
-    "ms": 549
+    "ms": 519
   },
   {
     "id": "cheatmaker-auto",
@@ -60,7 +60,7 @@
     "status": "ok",
     "count": 0,
     "message": "长帖解析出 27 行候选（去重后才会入库）",
-    "ms": 1324
+    "ms": 11555
   },
   {
     "id": "quanjizhong-auto",
@@ -69,6 +69,6 @@
     "status": "ok",
     "count": 0,
     "message": "机种日志解析出 573 行候选",
-    "ms": 1407
+    "ms": 1649
   }
 ]
