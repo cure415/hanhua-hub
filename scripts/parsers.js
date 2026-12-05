@@ -20,6 +20,15 @@ function tsToDate(ts) {
   try { return new Date(n * 1000).toISOString().slice(0, 10); } catch (e) { return ""; }
 }
 
+/** 巨型目录帖的单源条目上限：均匀取样，既覆盖全表，又不让一个站点淹没最新发布流 */
+function limitLines(lines, n) {
+  n = Number(n) || 0;
+  if (!n || lines.length <= n) return lines;
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(lines[Math.floor(i * (lines.length - 1) / (n - 1))]);
+  return out;
+}
+
 function baseItem(raw, ctx) {
   const it = {
     n: tidy(raw.n), p: String(raw.p || "").toUpperCase(),
@@ -374,8 +383,148 @@ function parseLogThread(html, cfg) {
   return out;
 }
 
+/* ------------------------------ 汇总帖：竖线分隔清单 ------------------------------ */
+/**
+ * 遊戲年代《2026 年 GBA 汉化游戏汇总》用全角竖线：
+ *   《游戏名》｜汉化者｜版本/说明：简介
+ * 分类小标题（如「动作角色扮演」）与统计行直接跳过。
+ */
+function parsePipeCatalog(html, cfg) {
+  cfg = cfg || {};
+  const out = [];
+  const lines = limitLines(linesOf(html).filter(function (x) {
+    return x.length >= 8 && x.length <= 200 && !BAD_FORUM_LINE.test(x) &&
+      !/统计|更新至|目录|提示|感谢|发表于|Powered|Archiver/.test(x);
+  }), cfg.maxItems);
+  lines.forEach(function (raw) {
+    const parts = raw.split(/[｜|]/).map(function (x) { return tidy(x); }).filter(Boolean);
+    if (parts.length < 2) return;
+    const n = cleanName(parts[0]);
+    if (!n || n.length < 2) return;
+    let author = parts[1], tail = parts.slice(2).join(" ");
+    const ci = author.search(/[：:]/);
+    if (ci > 1) { tail = tidy(author.slice(ci + 1)) + " " + tail; author = tidy(author.slice(0, ci)); }
+    if (/^(?:暂无|未知|无)$/.test(author)) author = "";
+    const item = baseItem({
+      n: n, p: cfg.platform || "其他", d: "", t: "",
+      g: tidy(author).slice(0, 30), ai: detectAI(raw), v: detectVersion(tail),
+      k: "catalog", src: cfg.id, u: cfg.url,
+      note: tidy(tail).slice(0, 170) || "竖线清单条目；版本与说明见原帖。"
+    }, { permalink: false, explicitPlatform: !!cfg.platform });
+    if (item) out.push(item);
+  });
+  return out;
+}
+
+/* ------------------------------ 汇总帖：汉化者在前 ------------------------------ */
+/**
+ * 遊戲年代 NDS 汇总帖的顺序是「汉化者 —— 游戏名（可多个、顿号分隔） —— 说明」，
+ * 与常见的「游戏名 —— 汉化者 —— 说明」相反，需要单独处理，否则会把汉化者当游戏名。
+ */
+function parseAuthorFirstCatalog(html, cfg) {
+  cfg = cfg || {};
+  const out = [];
+  const lines = linesOf(html).filter(function (x) {
+    return x.length >= 8 && x.length <= 200 && !BAD_FORUM_LINE.test(x) &&
+      !/Hidden Message|^链接[：:]|感谢以下|发表于|Powered|Archiver/.test(x);
+  });
+  limitLines(lines, cfg.maxItems).forEach(function (raw) {
+    const parts = raw.split(/\s+——\s+/);
+    if (parts.length < 3) return;
+    const author = tidy(parts[0]);
+    const names = parts[1];
+    const desc = parts.slice(2).join(" —— ");
+    if (!author || /^(?:暂无|未知|无)$/.test(author)) return;
+    names.split(/[、,，]/).forEach(function (one) {
+      const n = cleanName(one);
+      if (!n || n.length < 2) return;
+      const item = baseItem({
+        n: n, p: cfg.platform || "其他", d: "", t: "",
+        g: author.slice(0, 30), ai: detectAI(raw), v: detectVersion(raw),
+        k: "catalog", src: cfg.id, u: cfg.url, note: tidy(desc).slice(0, 170)
+      }, { permalink: false, explicitPlatform: !!cfg.platform });
+      if (item) out.push(item);
+    });
+  });
+  return out;
+}
+
+/* ------------------------------ 平台目录：方括号清单 ------------------------------ */
+/** 全机种社区《XX汉化游戏全集》行如「游戏名 (版本) (简) [汉化组][日版汉化].md」 */
+const CATALOG_TAG = /^(?:简|繁|简中|繁中|简繁|简&繁|国行简中|台版官中|官方繁中|官方简中|日版汉化|中文|汉化版|测试版|体验版|公测版|AI|AI翻译|未知|未汉化|原版|待补|Disc\s*\d+|[（(]?\d+(?:\.\d+)?\s*(?:Mb|GB|KB)[）)]?|Japan|USA|Europe|En|简中语音|STG|ACT|RPG|SRPG|SLG|AVG|PUZ|SPG|FT|TBG|ETC|RAC|CARD|ADV|ARC|SIM|RTS|FPS|横版|动作|冒险|策略|竞速|射击|角色扮演)/i;
+function catalogAuthor(line) {
+  const groups = [];
+  (String(line).match(/[\[【]([^】\]]{2,30})[】\]]/g) || []).forEach(function (x) {
+    groups.push({ tag: x.slice(1, -1), bracket: true });
+  });
+  (String(line).match(/[（(]([^()（）]{2,30})[）)]/g) || []).forEach(function (x) {
+    groups.push({ tag: x.slice(1, -1), bracket: false });
+  });
+  const cands = groups.filter(function (g) {
+    const t = tidy(g.tag);
+    return t.length >= 2 && t.length <= 24 && !CATALOG_TAG.test(t) &&
+      !/^\d+(?:\.\d+)*$/.test(t) && !/^(?:v|V)?\d+\.\d+/.test(t) && /[A-Za-z\u3400-\u9fff]/.test(t);
+  });
+  if (!cands.length) return "";
+  cands.sort(function (a, b) {
+    const score = function (g) {
+      const t = tidy(g.tag);
+      let s = t.length >= 3 ? 1 : 0;
+      if (/汉化组|小组|Team|字幕组|组$/.test(t)) s += 3;
+      if (/汉化|翻译|修正|润色/.test(t)) s += 2;
+      if (g.bracket) s += 2;
+      return s;
+    };
+    return score(b) - score(a);
+  });
+  return tidy(cands[0].tag).slice(0, 30);
+}
+function parseBracketCatalog(html, cfg) {
+  cfg = cfg || {};
+  let s = String(html || "");
+  // 只看楼主主帖，回复区常有「感谢分享」与广告，不能混进目录
+  const i = s.indexOf("postmessage_");
+  if (i >= 0) {
+    const j = s.indexOf("postmessage_", i + 20);
+    s = s.slice(i, j > 0 ? j : i + 300000);
+  }
+  let lines = L.linesOf(s);
+  const listAt = lines.findIndex(function (x) { return /以下是游戏目录列表|游戏目录列表/.test(x); });
+  if (listAt >= 0) lines = lines.slice(listAt + 1);
+  const STOP = /^(?:游客|资源采用|QQ群|QQ\d|发表于|回复|举报|沙发|板凳|地板|积分|楼主|电梯直达|本主题由|下载附件|Processed in|感谢|官方QQ)|Hidden Message|^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/;
+  const candidates = [];
+  for (const raw of lines) {
+    const line = tidy(raw);
+    if (STOP.test(line)) break;
+    if (line.length < 3 || line.length > 110) continue;
+    if (BAD_FORUM_LINE.test(line)) continue;
+    if (!/[\[【（(]/.test(line)) continue;
+    candidates.push(line);
+  }
+  const out = [];
+  limitLines(candidates, cfg.maxItems).forEach(function (line) {
+    const n = cleanName(String(line)
+      .replace(/\.(?:bin|md|iso|zip|chd|cue|rar|7z|nsp|nes|gb|gbc|gba|nds|z64|wua|wbfs|elf|srm|sav|rom|img|ccd|toc|mdf|mds|fba)\b/gi, " ")
+      .replace(/[\[【][^】\]]{0,32}[】\]]/g, " ")
+      .replace(/[（(][^()（）]{0,32}[）)]/g, " ")
+      .replace(/(?:CD|Disc|碟|盘)\s*\d+\s*$/i, " "));
+    if (!n || n.length < 2 || n.length > 60) return;
+    let v = detectVersion(line);
+    if (/^\d+(?:\.\d+)?\s*(?:Mb|GB|KB)$/i.test(v)) v = ""; // 文件大小不是版本号
+    const item = baseItem({
+      n: n, p: cfg.platform || "其他", d: "", t: "",
+      g: catalogAuthor(line), ai: detectAI(line), v: v,
+      k: "catalog", src: cfg.id, u: cfg.url,
+      note: "全机种社区平台目录条目；版本 / 语言 / 汉化署名见原帖。"
+    }, { permalink: false, explicitPlatform: !!cfg.platform });
+    if (item) out.push(item);
+  });
+  return out;
+}
+
 module.exports = {
   parseBiliFeed, parseBiliArticles, parseBiliOpus, parseYx360List, parseYx360Title,
   parseForumIndex, parseReleaseThread, parseSummaryThread, parseLogThread,
+  parsePipeCatalog, parseAuthorFirstCatalog, parseBracketCatalog,
   tsToDate, baseItem
 };

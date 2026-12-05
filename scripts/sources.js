@@ -68,6 +68,138 @@ const SOURCES = [
     url: "https://www.quanjizhong.top/thread-675-1-1.html",
     desc: "按「机种N：平台（增加X款）」分段、逐行解析带版本 / 语言 / 汉化者标记的条目，每月更新一次的长帖。",
     platform: "其他"
+  },
+
+  /* ---- 狼窝论坛：与「游戏年代 GO」同源但独立发布的 2025—2026 平台汇总系列 ---- */
+  {
+    id: "acgwolf-psp-auto", kind: "summaryThread", enabled: true,
+    name: "狼窝论坛 ·《PSP 汉化游戏汇总（2025—2026）》", type: "论坛清单 · 自动",
+    url: "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+    desc: "按「游戏名 —— 汉化者 —— 说明」逐行解析的 PSP 平台长帖，约 50 条；与游戏年代 GO 的汇总独立维护，互为备份。",
+    platform: "PSP"
+  },
+  {
+    id: "acgwolf-ps1-auto", kind: "summaryThread", enabled: true,
+    name: "狼窝论坛 ·《PS1 汉化游戏汇总（2025—2026）》", type: "论坛清单 · 自动",
+    url: "https://acgwolf.com/discuz/viewthread.php?tid=59000",
+    desc: "PS1 汉化汇总长帖，补齐冷门日版 RPG / 恐怖冒险等条目，不采集站内下载区。",
+    platform: "PS1"
+  },
+  {
+    id: "acgwolf-ps2-auto", kind: "summaryThread", enabled: true,
+    name: "狼窝论坛 ·《PS2 汉化游戏汇总（2025—2026）》", type: "论坛清单 · 自动",
+    url: "https://acgwolf.com/discuz/viewthread.php?tid=59001",
+    desc: "PS2 汉化汇总长帖，按行提取游戏名、汉化者与一句话说明；与 A9VG / 3DM 的 PS2 帖交叉去重。",
+    platform: "PS2"
+  },
+  {
+    id: "acgwolf-md-auto", kind: "summaryThread", enabled: true,
+    name: "狼窝论坛 ·《MD 汉化游戏汇总（2025—2026）》", type: "论坛清单 · 自动",
+    url: "https://acgwolf.com/discuz/viewthread.php?tid=59002",
+    desc: "MD 汉化汇总长帖，覆盖战棋 / RPG / 格斗等类型，重复条目按「平台 + 游戏名」自动合并。",
+    platform: "MD"
+  },
+  {
+    id: "acgwolf-3ds-auto", kind: "summaryThread", enabled: true,
+    name: "狼窝论坛 ·《3DS 汉化游戏汇总（2025—2026）》", type: "论坛清单 · 自动",
+    url: "https://acgwolf.com/discuz/viewthread.php?tid=59003",
+    desc: "3DS 汉化汇总长帖，约 45 条，含 AI 汉化与官译移植标注；正文来自论坛公开页。",
+    platform: "3DS"
+  },
+
+  /* ---- 遊戲年代 GO：新增 GBA / NDS / MD 三个清单帖（两种特殊行格式） ---- */
+  {
+    id: "gmerago-gba-auto", kind: "pipeCatalog", enabled: true,
+    name: "遊戲年代 GO ·《2026 年 GBA 汉化游戏汇总》（增量）", type: "论坛清单 · 自动",
+    url: "https://gmerago.com/archiver/?tid-10388.html",
+    desc: "51 款 GBA 汉化清单，行格式为「游戏名｜汉化者｜版本：说明」；按类型分段，逐行提取并按版本标注 AI。",
+    platform: "GBA"
+  },
+  {
+    id: "gmerago-nds-auto", kind: "authorFirstCatalog", enabled: true,
+    name: "遊戲年代 GO ·《NDS 汉化游戏汇总（2025—2026）》（增量）", type: "论坛清单 · 自动",
+    url: "https://www.gmerago.com/archiver/?tid-10476.html",
+    desc: "NDS 清单的行序是「汉化者 —— 游戏名（可多款）—— 说明」，解析时先交换字段再按顿号拆成单款，避免把汉化者当游戏名。",
+    platform: "NDS"
+  },
+  {
+    id: "gmerago-md-auto", kind: "summaryThread", enabled: true,
+    name: "遊戲年代 GO ·《MD 汉化游戏汇总（2025—2026）》（增量）", type: "论坛清单 · 自动",
+    url: "https://www.gmerago.com/archiver/?tid-10461.html",
+    desc: "MD 汉化汇总长帖，与 CheatMaker / 狼窝论坛的 MD 帖内容重叠但独立发布，仅用于交叉发现新增条目。",
+    platform: "MD"
+  },
+
+  /* ---- 全机种社区：按平台维护的「汉化游戏全集」目录（只取目录行，不碰网盘区） ---- */
+  {
+    id: "qzz-fc-catalog", kind: "bracketCatalog", enabled: true,
+    name: "全机种社区 ·《FC 汉化游戏精选》目录", type: "平台目录 · 自动",
+    url: "https://www.quanjizhong.top/thread-19-1-1.html",
+    desc: "按「游戏名 (版本) (语言) [汉化组]」逐行解析的 FC 汉化目录；原表近千款，均匀取样 60 条避免挤压最新发布流。",
+    platform: "FC", maxItems: 60
+  },
+  {
+    id: "qzz-gb-catalog", kind: "bracketCatalog", enabled: true,
+    name: "全机种社区 ·《GB 汉化游戏全集》目录", type: "平台目录 · 自动",
+    url: "https://www.quanjizhong.top/thread-35-1-1.html",
+    desc: "GB 平台汉化目录，紧贴主帖「以下是游戏目录列表」之后解析，回复区与网盘提示一律跳过。",
+    platform: "GB", maxItems: 60
+  },
+  {
+    id: "qzz-gbc-catalog", kind: "bracketCatalog", enabled: true,
+    name: "全机种社区 ·《GBC 汉化游戏全集》目录", type: "平台目录 · 自动",
+    url: "https://www.quanjizhong.top/thread-40-1-1.html",
+    desc: "GBC 平台汉化目录，均匀取样 60 条；版本、语言与汉化署名保留在备注里，链接不在索引落地。",
+    platform: "GBC", maxItems: 60
+  },
+  {
+    id: "qzz-gba-catalog", kind: "bracketCatalog", enabled: true,
+    name: "全机种社区 ·《GBA 汉化游戏全集》目录", type: "平台目录 · 自动",
+    url: "https://www.quanjizhong.top/thread-45-1-1.html",
+    desc: "GBA 平台汉化目录，与遊戲年代 GBA 竖线清单互补；同名同平台条目自动去重。",
+    platform: "GBA", maxItems: 60
+  },
+  {
+    id: "qzz-nds-catalog", kind: "bracketCatalog", enabled: true,
+    name: "全机种社区 ·《NDS 汉化游戏全集》目录", type: "平台目录 · 自动",
+    url: "https://www.quanjizhong.top/thread-56-1-1.html",
+    desc: "NDS 平台汉化目录，原表上千行，均匀取样 60 条；不采集回帖里的网盘分享区。",
+    platform: "NDS", maxItems: 60
+  },
+  {
+    id: "qzz-n64-catalog", kind: "bracketCatalog", enabled: true,
+    name: "全机种社区 ·《N64 汉化游戏全集》目录", type: "平台目录 · 自动",
+    url: "https://www.quanjizhong.top/thread-28-1-1.html",
+    desc: "N64 是原索引薄弱平台（此前仅 3 条），此目录可一次性补齐代表性汉化条目。",
+    platform: "N64", maxItems: 60
+  },
+  {
+    id: "qzz-ngc-catalog", kind: "bracketCatalog", enabled: true,
+    name: "全机种社区 ·《NGC 汉化游戏全集》目录", type: "平台目录 · 自动",
+    url: "https://www.quanjizhong.top/thread-81-1-1.html",
+    desc: "NGC 平台汉化目录，补齐生化危机 4、银河战士等冷门官中 / 民间汉化版本。",
+    platform: "NGC", maxItems: 60
+  },
+  {
+    id: "qzz-ss-catalog", kind: "bracketCatalog", enabled: true,
+    name: "全机种社区 ·《SS 土星汉化游戏全集》目录", type: "平台目录 · 自动",
+    url: "https://www.quanjizhong.top/thread-126-1-1.html",
+    desc: "土星 SS 汉化目录，按行提取游戏名与汉化组；多碟版本按「平台 + 游戏名」合并为一条。",
+    platform: "SS", maxItems: 60
+  },
+  {
+    id: "qzz-wii-catalog", kind: "bracketCatalog", enabled: true,
+    name: "全机种社区 ·《Wii 汉化游戏全集》目录", type: "平台目录 · 自动",
+    url: "https://www.quanjizhong.top/thread-226-1-1.html",
+    desc: "Wii 汉化目录（原帖 132 款），逐行解析版本 / 语言 / 汉化组，跳过附件与回帖提示。",
+    platform: "WII", maxItems: 60
+  },
+  {
+    id: "qzz-wiiu-catalog", kind: "bracketCatalog", enabled: true,
+    name: "全机种社区 ·《WiiU 汉化游戏全集》目录", type: "平台目录 · 自动",
+    url: "https://www.quanjizhong.top/thread-248-1-1.html",
+    desc: "WiiU 汉化目录，原表约 200 行，均匀取样 60 条，与现有 WiiU 日志条目交叉去重。",
+    platform: "WiiU", maxItems: 60
   }
 ];
 

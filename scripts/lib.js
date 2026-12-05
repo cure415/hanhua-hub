@@ -217,6 +217,9 @@ function sanitizeNote(text) {
   return String(text || "")
     .replace(/https?:\/\/[^\s<>"'）)]*pan\.baidu[^\s<>"'）)]*/gi, "［百度网盘链接已省略，见原发布页］")
     .replace(/https?:\/\/[^\s<>"'）)]*(?:pan\.quark|quark\.cn)[^\s<>"'）)]*/gi, "［夸克网盘链接已省略，见原发布页］")
+    // 发布者会把域名写成 pan.删quark.除cn / pan.bai删du.com/除s/xxx 之类的变形，
+    // 只要出现裸 pan. 开头的一串就整段抹掉，不猜测其真实域名
+    .replace(/pan\.[^\s<>"'）)]{2,80}/gi, "［网盘链接已省略，见原发布页］")
     .replace(/https?:\/\/[^\s<>"'）)]*(?:lanzou|123pan|aliyundrive|pan\.xunlei)[^\s<>"'）)]*/gi, "［网盘链接已省略，见原发布页］")
     .replace(/(?:https?:\/\/)?[^\s<>"']{0,30}(?:baidu\.com|quark\.cn)[^\s<>"']*/gi, function (m) {
       return /quark|夸克/i.test(m) ? "［夸克网盘链接已省略］" : "［百度网盘链接已省略］";
@@ -225,8 +228,11 @@ function sanitizeNote(text) {
     .replace(/(?:链接?|链|度盘|把盘)\s*[:：]?\s*\/?s\/[A-Za-z0-9_\-\u4e00-\u9fff?=&%]*/gi, "［网盘路径已省略］")
     .replace(/\/s\/[A-Za-z0-9_\-\u4e00-\u9fff?=&%]{4,}/gi, "［网盘路径已省略］")
     .replace(/(?:提取码|密码|pwd)\s*[:：=]?\s*[A-Za-z0-9]{4,8}/gi, "［提取码已省略］")
+    // 「汉化补丁度盘 1yng0rDm1x8lVG3SFSi5O0g」这类裸分享码同样不落地
+    .replace(/(?:百度网盘|夸克网盘|百度|夸克|度盘|网盘)\s*(?:链接|地址|分享码|提取码)?\s*[:：]?\s*[A-Za-z0-9_-]{8,}/gi, "［网盘分享信息已省略］")
     .replace(/https?:\/\/[^\s<>"']+\.(?:iso|rom|bin|cue|chd)(?:\?[^\s<>"']*)?/gi, "［镜像地址已省略］")
     .replace(/[A-Za-z0-9_\-(). ]{0,60}\.(?:iso|rom|bin|cue|chd)\b/gi, "［镜像文件名已省略］")
+    .replace(/https?:\/\/(?=［)/g, "") // 抹掉整段 URL 后不留残缺协议头
     .replace(/\s+/g, " ")
     .trim();
 }

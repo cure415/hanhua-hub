@@ -26,7 +26,8 @@ const { SOURCES, sourceDescriptor } = require("./sources");
 const ROOT = path.resolve(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "data");
 const MIN_CONFIDENCE = 0.55;
-const MAX_AUTO_ITEMS = 1500;
+// 目录型来源接入后条目上限放宽；单源仍有 maxItems 上限，避免某一站淹没最新发布流
+const MAX_AUTO_ITEMS = 2200;
 const MAX_AGE_DAYS = 400;
 // 已下线的来源：下一轮抓取时把历史自动条目统一清掉，避免云端旧快照把内容带回来
 const RETIRED_SOURCES = ["wlgooo-auto", "yxhjgs-auto"];
@@ -229,6 +230,10 @@ async function runForumIndex(s) {
   return { items: items, message: "版块命中 " + threads.length + " 个主题，新解析 " + fetched + " 个" };
 }
 
+const CATALOG_PARSER = {
+  summaryThread: "parseSummaryThread", pipeCatalog: "parsePipeCatalog",
+  authorFirstCatalog: "parseAuthorFirstCatalog", bracketCatalog: "parseBracketCatalog"
+};
 async function runSummaryThread(s) {
   let html = "";
   try { html = (await get(s.url, { timeout: 18000 })).text; } catch (e) {
@@ -236,8 +241,10 @@ async function runSummaryThread(s) {
     else throw e;
   }
   const cfg = Object.assign({}, s, { date: threadDate(html) });
-  const items = P.parseSummaryThread(html, cfg);
-  return { items: items, message: "长帖解析出 " + items.length + " 行候选（去重后才会入库）" };
+  const parser = P[CATALOG_PARSER[s.kind] || "parseSummaryThread"];
+  const items = parser(html, cfg);
+  const capped = s.maxItems ? "（单源上限 " + s.maxItems + "）" : "";
+  return { items: items, message: s.kind + " 解析出 " + items.length + " 行候选" + capped + "（去重后才会入库）" };
 }
 
 async function runLogThread(s) {
@@ -249,7 +256,9 @@ async function runLogThread(s) {
 
 const DISPATCH = {
   bili: runBili, youxi360: runYouxi360, forumIndex: runForumIndex,
-  summaryThread: runSummaryThread, logThread: runLogThread
+  summaryThread: runSummaryThread, logThread: runLogThread,
+  pipeCatalog: runSummaryThread, authorFirstCatalog: runSummaryThread,
+  bracketCatalog: runSummaryThread
 };
 
 /* ------------------------------ 主流程 ------------------------------ */

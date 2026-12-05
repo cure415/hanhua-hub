@@ -43,6 +43,11 @@ ok(!/pan\.baidu|quark\.cn|\.iso|提取码\s*[:：]\s*[A-Za-z0-9]{4,8}/i.test(pan
 ok(L.detectPanChannels(panNote).join("+") === "百度网盘+夸克网盘", "清洗后的占位文案仍保留渠道名", panNote);
 ok(L.hasPanCode(panNote) === true, "是否需要提取码只留布尔标记");
 ok(L.hasPanCode("只写了发布说明") === false, "无提取码时不误标");
+const obfuscated = L.sanitizeNote("链接：https://pan.删quark.除cn 汉化补丁度盘 1yng0rDm1x8lVG3SFSi5O0g?");
+ok(!/pan\.|1yng0rDm|https?:\/\//i.test(obfuscated), "变形网盘域名与裸分享码都被清洗", obfuscated);
+ok(L.detectPanChannels(obfuscated).length > 0, "清洗后渠道名仍可标注");
+const obfuscated2 = L.sanitizeNote("【UP主评论】 pan.bai删du.com/除s/13otLckg中nF3kwgbVW1文-s73g?");
+ok(!/pan\.|13otLckg|s73g/i.test(obfuscated2), "中文字符插进域名的网盘串也被整段抹掉", obfuscated2);
 const panRecord = { note: panNote, pan: L.detectPanChannels(panNote), panCode: L.hasPanCode(panNote) };
 ok(!/https?:\/\/|\/s\/[A-Za-z0-9]|[A-Za-z0-9]{4}\.iso/i.test(JSON.stringify(panRecord)), "写盘对象里没有任何链接或提取码取值");
 ok(panRecord.pan.every(function (v) { return /^(百度网盘|夸克网盘|网盘（未注明）)$/.test(v); }), "渠道字段只含白名单渠道名");
@@ -149,9 +154,38 @@ ok(qj.every(function (x) { return x.d === "" && x.t === ""; }), "机种日志条
 ok(qj.filter(function (x) { return x.ai === true; }).length <= 2, "AI 标注保守，不臆测");
 ok(has(qj, function (x) { return x.v === "v2.5"; }), "日志里的 (v2.5) 被提取为版本");
 
+/* ------------------------------ 新增来源 ------------------------------ */
+section("新增来源：竖线清单 / 汉化者在前的清单 / 平台目录");
+const gp = P.parsePipeCatalog(F("gmerago-gba-pipe.html"), {
+  id: "gmerago-gba-auto", url: "https://gmerago.com/archiver/?tid-10388.html", platform: "GBA"
+});
+ok(gp.length >= 6, "GBA 竖线清单解析出多条", "实际 " + gp.length);
+ok(gp[0].n === "口袋妖怪 – 红宝石" && gp[0].g === "RSC 汉化组" && gp[0].v === "v1.2", "「游戏名｜汉化者｜版本」拆字段正确");
+ok(gp[1].n === "口袋妖怪 – 绿宝石" && gp[1].g === "尤里咔咔" && /绿宝石/.test(gp[1].note), "「游戏名｜汉化者：说明」两段式也能拆开");
+ok(!has(gp, function (x) { return /统计|Hidden Message|动作角色扮演/.test(x.n); }), "统计行、分类小标题与隐藏内容不入索引");
+ok(has(gp, function (x) { return x.ai === true; }), "竖线清单里的 AI 汉化被标注");
+const ga = P.parseAuthorFirstCatalog(F("gmerago-nds-author-first.html"), {
+  id: "gmerago-nds-auto", url: "https://www.gmerago.com/archiver/?tid-10476.html", platform: "NDS"
+});
+ok(ga.length >= 8, "NDS「汉化者在前」清单拆出多款游戏", "实际 " + ga.length);
+ok(ga[0].n === "侦探神宫寺三郎 DS 远古的记忆" && ga[0].g === "Xzonn", "汉化者不再被误当游戏名");
+ok(!has(ga, function (x) { return x.n === "Xzonn" || /Hidden Message/.test(x.n); }), "署名行与隐藏内容不会混进条目");
+ok(has(ga, function (x) { return x.n === "水坝与迷宫" && x.g === "罗伊 SD"; }), "顿号并列的多款游戏各自成条");
+const qcCfg = { id: "qzz-wii-catalog", url: "https://www.quanjizhong.top/thread-226-1-1.html", platform: "WII" };
+const qc = P.parseBracketCatalog(F("qzz-catalog.html"), qcCfg);
+ok(qc.length >= 6, "全机种社区平台目录解析出多条", "实际 " + qc.length);
+ok(qc[0].n === "GT职业赛车" && qc[0].g === "mini锅儿", "「游戏名 (版本) (语言) [汉化组]」拆字段正确");
+ok(has(qc, function (x) { return x.n === "THE聚会游戏" && x.g === "猫星汉化"; }), "「日版汉化」这类地区标签不会被当汉化者");
+ok(has(qc, function (x) { return x.v === "v20230406"; }), "目录里的版本日期码被识别");
+ok(has(qc, function (x) { return x.ai === true; }), "AI 翻译标注被保留");
+ok(!has(qc, function (x) { return /MEITU|资源采用|感谢|发表于/.test(x.n); }), "附件名、网盘提示与回帖不入索引");
+ok(qc.every(function (x) { return x.d === "" && x.t === ""; }), "目录条目不臆造发布日期");
+const qcCapped = P.parseBracketCatalog(F("qzz-catalog.html"), Object.assign({}, qcCfg, { maxItems: 2 }));
+ok(qcCapped.length === 2 && qcCapped[1].n === "超级马里奥银河2", "单源上限按全表均匀取样，不是只取前几行");
+
 /* ------------------------------ 合规总检 ------------------------------ */
 section("合规总检");
-const all = [].concat(bili, [yx1, yx2, yxLeak], a9, s1, gm, cm, qj).filter(Boolean);
+const all = [].concat(bili, [yx1, yx2, yxLeak], a9, s1, gm, cm, qj, gp, ga, qc).filter(Boolean);
 const leaked = all.filter(function (x) {
   return /pan\.baidu|pan\.quark|lanzou|123pan|\.iso|\.rom|提取码|magnet:/i.test(cleanText(x));
 });
