@@ -1,89 +1,74 @@
 ============================================================================
-hanhua-hub · cPanel 自动同步 安装说明
+hanhua-hub · cPanel 自动同步 · 免费版（无 Cron）安装说明
 ============================================================================
 
-作用：让免费 cPanel 主机上的汉化索引站，自动跟随 GitHub 仓库
-      cure415/hanhua-hub 的每次定时抓取更新数据（每天约 08:30 / 20:30 北京时间
-      各一次），无需你手动重新上传文件。
+你的 my-place.us 免费计划禁用了 Cron Jobs，所以改用「访问触发」：
+有人打开首页时，页面会异步请求 _sync/trigger.php，服务器检查距上次
+同步是否满 3 小时，满了就从 GitHub 拉一次最新数据。效果等价于 cron，
+且不需要付费套餐。
 
 ----------------------------------------------------------------------------
 一、安装（只需做一次）
 ----------------------------------------------------------------------------
 1. 登录 cPanel → 文件管理器 → 进入 public_html
-2. 上传 cpanel-sync.zip，在 public_html 里解压
-3. 确认解出的是 public_html/_sync/ 目录，里面有 sync.php
-   （如果多套了一层文件夹，把 _sync 整个剪到 public_html 下）
-4. 用 cPanel 的「文件管理器」右键 sync.php → 权限（Change Permissions），
-   设为 644 即可，不需要可执行权限
+2. 上传 hanhua-hub-cpanel-sync.zip，在 public_html 里解压，覆盖同名文件
+   - public_html/index.html            ← 覆盖！这个版本带触发脚本
+   - public_html/_sync/sync.php        ← 覆盖为新版
+   - public_html/_sync/trigger.php     ← 新增
+   - public_html/_sync/安装说明.txt
+3. 确认目录结构正确：public_html/index.html 和 public_html/_sync/trigger.php
+   都存在（如果解压后多套了一层文件夹，把里面的内容剪到 public_html 下）
 
 ----------------------------------------------------------------------------
-二、设置定时任务（cron）
+二、验证是否生效
 ----------------------------------------------------------------------------
-1. cPanel 首页 → 「定时任务 / Cron Jobs」
-2. Email 一栏：填你的邮箱，或选「不发送邮件」（推荐，避免每小时收信）
-3. 分钟/小时/日/月/星期 填：
-
-       0 */3 * * *     （每 3 小时同步一次）
-
-   想更频繁可用  0 */1 * * *  （每小时）；建议 3 小时，GitHub 一天抓两次。
-4. 命令填下面这行（把它里面的 <你的用户名> 换成 cPanel 用户名，
-   通常和你登录面板的用户名一致，例如 mp_39868985）：
-
-       /usr/bin/php /home/<你的用户名>/public_html/_sync/sync.php
-
-   如果 /usr/bin/php 报"找不到文件"，改成下面任一写法再试：
-       php /home/<你的用户名>/public_html/_sync/sync.php
-       /usr/local/bin/php /home/<你的用户名>/public_html/_sync/sync.php
-5. 点「添加新 Cron 任务 / Add New Cron Job」保存
+1. 浏览器打开你的网站首页（https://你的子域名.my-place.us/）
+2. 等 1~2 秒：如果数据有更新，页面底部会弹出「数据已更新，正在刷新…」
+   并自动刷新一次；如果数据没变，页面无任何变化（正常）
+3. 进 public_html/_sync/ 查看：
+   - last-sync.json 记录了最后同步时间和结果
+   - sync.log 记录每次详细日志，例如：
+     [2026-12-06 19:00:03 +0800] 更新 auto-data.js（749358 字节）← raw.githubusercontent.com
+     [2026-12-06 19:00:20 +0800] ===== 完成：更新 4 / 未变 0 / 失败 0 =====
+4. 也可以直接在浏览器地址栏访问：
+   https://你的子域名.my-place.us/_sync/trigger.php
+   应立即看到一段 JSON，status 为 ok / skipped / busy 之一
 
 ----------------------------------------------------------------------------
-三、验证是否生效
+三、同步机制
 ----------------------------------------------------------------------------
-1. 在 cron 页面点该任务的「立即运行 / Run Now」（若没有此按钮，就等下一个整 3 小时）
-2. 打开 public_html/_sync/sync.log，应看到类似：
-
-       [2026-12-06 19:00:00 +0000] ===== 开始同步 =====
-       [2026-12-06 19:00:03 +0000] 更新 auto-data.js（749358 字节）← raw.githubusercontent.com
-       ...
-       [2026-12-06 19:00:20 +0000] ===== 完成：更新 8 / 未变 6 / 失败 0 =====
-
-3. 刷新你的网站首页，看「截至」日期是否变成最新抓取日期
-4. public_html/_sync/last-sync.json 记录最后一次运行的时间与结果
+- 节流：距上次同步不满 3 小时则跳过（页面访问不会每次都请求 GitHub）
+- 同步内容：auto-data.js、data/auto.json、data/report.json、
+  index-standalone.html（4 个核心数据文件，控制单次请求耗时）
+- 下载源自动回退：raw.githubusercontent.com → fastly.jsdelivr → cdn.jsdelivr
+- 安全：先写 .sync-tmp 临时文件，校验通过才原子替换；失败保留旧文件，
+  绝不会让网站变空白；flock 防止并发重叠
+- 刷新：检测到有文件更新时，页面提示并自动刷新一次，让你立刻看到新数据
 
 ----------------------------------------------------------------------------
-四、同步哪些文件
+四、常见问题
 ----------------------------------------------------------------------------
-auto-data.js / data/auto.json   自动抓取的数据（核心，每次都会变）
-index-standalone.html           单文件版（随数据一起重建）
-data.js / data/report.json / data/cache.json / data/pending.json
-data/overrides.json / overrides.js
-index.html / editor.html / styles.css / app.js / fingerprint.js
-                                页面与代码（随项目代码更新）
+Q：页面没弹"数据已更新"提示？
+A：多半是数据本来就是最新的（GitHub 每天只抓两次），属正常。
+   打开 _sync/last-sync.json 看 lastRun 时间即可确认。
 
-脚本先写 .sync-tmp 临时文件、校验通过后再原子替换；任一文件失败都会保留
-旧文件，不会让网站变空白。三个下载源自动回退：
-raw.githubusercontent.com → fastly.jsdelivr.net → cdn.jsdelivr.net
+Q：trigger.php 返回 "status":"skipped"？
+A：距上次同步不足 3 小时，nextIn 字段显示还有多少秒。属正常。
 
-----------------------------------------------------------------------------
-五、常见问题
-----------------------------------------------------------------------------
-Q：日志里全是 "fetch failed / HTTP 000"？
-A：主机到 raw.githubusercontent.com 的网络不通。脚本会自动回退到两个
-   jsDelivr CDN。若三个都不通，说明主机屏蔽了外网 HTTPS，需要联系主机商。
+Q：trigger.php 返回 "status":"partial" 或日志里全是失败？
+A：主机访问 GitHub / CDN 受阻。三源都失败说明主机屏蔽外网 HTTPS，
+   需联系主机商；个别失败会保留旧文件，下次访问自动重试。
 
-Q：显示"内容过短"或"返回的是 HTML 页面"？
-A：说明拉到的是错误页而不是数据文件。脚本会跳过该文件并保留旧版本，
-   下次cron自动重试，无需处理。
+Q：想立刻强制同步一次？
+A：删掉 _sync/last-sync.json，再打开首页即可。
 
-Q：想手动跑一次？
-A：cPanel → 定时任务 → 该任务的 Run Now；或用 SSH：
-   php /home/<你的用户名>/public_html/_sync/sync.php
-
-Q：以后不想同步代码文件，只同步数据？
-A：编辑 sync.php，把 $FILES 里不需要的条目删掉（保留 auto-data.js 和
-   data/auto.json 即可）。
+Q：以后升级到付费套餐想用真 cron？
+A：在 Cron Jobs 设 0 */3 * * *，命令填：
+   /usr/bin/php /home/<用户名>/public_html/_sync/sync.php
+   （新版 sync.php 同时支持 cron 直接运行，会同步全部 14 个文件）
 
 Q：本地做了数据修正并推送到 GitHub，线上会同步吗？
-A：会。overrides.js 和 data/overrides.json 都在同步清单里。
-   （注意：cPanel 上的修正台本身不能在线写盘，只能在本地修正后推送。）
+A：访问触发只同步 4 个核心数据文件，不含 overrides.js。如需同步修正，
+   用 cron 跑完整 sync.php，或手动在 sync.php 的 CORE_FILES 里加上
+   'overrides.js' 和 'data/overrides.json'。
 ============================================================================
