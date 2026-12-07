@@ -7,6 +7,13 @@
 <meta name="description" content="把散落在 GitHub、B站、论坛与资讯站的旧主机游戏汉化发布，汇总成一个可筛选、可检索、可导出的可视化索引。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23b5522e'/%3E%3Crect x='10' y='16' width='44' height='32' rx='4' fill='%23fff'/%3E%3Ccircle cx='24' cy='32' r='6' fill='%23b5522e'/%3E%3Ccircle cx='40' cy='32' r='6' fill='%23b5522e'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
+<script>
+/* HANHUA_READONLY · 线上只读：部署到网页后隐藏所有修改入口；本地双击打开仍可编辑 */
+(function () {
+  var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+  if (!local) document.documentElement.classList.add('readonly-mode');
+})();
+</script>
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
@@ -147,7 +154,7 @@
         <div><b>GitHub 上的多数仓库</b><p>是「一个游戏 / 一位作者」的发布库：<code>CN_Patches</code>、<code>youxi-hanhua-releases</code>、<code>nge_2_re</code>、<code>srwz-zh</code> 等。结构清晰但彼此孤立。</p></div>
         <div><b>非 GitHub 的现成站点</b><p><code>dat.emugif.com</code> 模拟游戏中文数据站已有机种浏览、搜索、排序、发布/收录时间区分与 DAT 下载；但偏 ROM 目录管理，且中文汉化的一手发布绝大多数在 B站 / 网盘 / 论坛，不在 GitHub。</p></div>
       </div>
-      <p class="finding-foot">所以缺的不是数据，而是「把多源发布动态结构化 + 统一可视化」的这一层 —— 也就是本页面。点卡片可看完整字段与来源，点「录入新发布」或「导入」可持续扩充。</p>
+      <p class="finding-foot">所以缺的不是数据，而是「把多源发布动态结构化 + 统一可视化」的这一层 —— 也就是本页面。点卡片可看完整字段与来源。<span class="edit-only">本地打开时，还可用「录入新发布」或「导入」持续扩充。</span></p>
     </div>
   </section>
 

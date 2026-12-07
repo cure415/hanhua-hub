@@ -16,8 +16,21 @@ hanhua-hub · cPanel 自动同步 · 免费版（无 Cron）安装说明
    - public_html/_sync/sync.php        ← 覆盖为新版
    - public_html/_sync/trigger.php     ← 新增
    - public_html/_sync/安装说明.txt
-3. 确认目录结构正确：public_html/index.html 和 public_html/_sync/trigger.php
-   都存在（如果解压后多套了一层文件夹，把里面的内容剪到 public_html 下）
+   - public_html/styles.css              ← 覆盖！只读规则 + 手机适配都在这个文件
+3. 确认目录结构正确：public_html/index.html、public_html/styles.css 和
+   public_html/_sync/trigger.php 都存在（如果解压后多套了一层文件夹，把里面的
+   内容剪到 public_html 下）
+
+★ 本版新增一：线上只读
+   部署到网页后会自动隐藏「修正台 / 导入 / 导出 / 录入新发布」等所有修改入口，
+   访客只能浏览和筛选。本地双击 index.html 打开时不受影响，仍可录入编辑。
+   原理：页面检测到是线上域名就给页面加只读标记，样式据此隐藏按钮（按钮本身
+   还在，所以页面功能不会报错）。
+
+★ 本版新增二：手机端适配
+   修复了手机上点「详情 / 发布页 / 来源」后内容跑到屏幕外的问题。原因是趋势图
+   的月份列、详情抽屉和卡片网格把页面撑宽了。现已在窄屏下改为：趋势图独立横滑、
+   卡片单列、详情抽屉全屏、长文本自动换行，页面不再横向溢出。
 
 ----------------------------------------------------------------------------
 二、验证是否生效

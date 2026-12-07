@@ -324,3 +324,53 @@ td.mono { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); whit
   .tl-item .tl-link { display: none; }
   .result-hint { display: none; }
 }
+
+/* ==================== 只读模式（线上网页） ====================
+   隐藏所有会改动内容的入口，保留 DOM 以免 app.js 事件绑定报空。
+   本地用 file:// 打开时不加 readonly-mode 类，仍可编辑。            */
+.readonly-mode .topnav a[href="editor.html"],
+.readonly-mode #btn-import,
+.readonly-mode #btn-export,
+.readonly-mode #btn-add,
+.readonly-mode #file-input,
+.readonly-mode #modal,
+.readonly-mode .edit-only { display: none !important; }
+/* 页脚里"自定义条目只存在浏览器"这类暗示可编辑的文案同步隐藏 */
+.readonly-mode .footer span:last-child { display: none; }
+
+/* ==================== 手机端防横向溢出 ====================
+   根因：趋势图 24 个月份列 nowrap + 详情抽屉 fixed 宽 460px +
+   卡片 min 280px / 表格 min 760px，叠加把 body 撑宽，点详情后
+   页面横向偏移，看起来"掉到屏幕外"。下面逐项收口。              */
+html, body { max-width: 100%; overflow-x: hidden; }
+@media (max-width: 640px) {
+  /* 趋势图：月份列改窄、标签短显，容器可独立横滑，不再撑宽页面 */
+  .trend-chart { gap: 5px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .trend-col { flex: 0 0 26px; }
+  .trend-col label { font-size: 9px; letter-spacing: -.04em; }
+  .trend-bar { max-width: 22px; }
+  .plat-row { grid-template-columns: 46px 1fr 26px; gap: 6px; }
+  /* 卡片网格：允许缩到屏宽以内（原 minmax(280px) 在 320px 屏上会溢出） */
+  .cards { grid-template-columns: 1fr; }
+  .card-actions a, .card-actions button { min-width: 0; word-break: break-word; }
+  /* 详情抽屉：小屏改成全屏宽 + 边缘吸附，杜绝 fixed 定位偏移 */
+  .drawer { width: 100vw; max-width: 100vw; left: 0; right: auto; padding: 22px 18px 40px; }
+  .d-grid { grid-template-columns: 66px 1fr; gap: 8px; }
+  .d-grid dd { overflow-wrap: anywhere; }
+  .d-links a { min-width: 0; flex: 1 1 100%; word-break: break-word; }
+  /* 图表面板内的长标题不撑宽 */
+  .panel-head { flex-wrap: wrap; }
+  /* 搜索区控件占满一行，避免 select 横向挤压 */
+  .controls .search-row > select { flex: 1 1 45%; min-width: 0; }
+  .search { flex: 1 1 100%; min-width: 0; }
+  /* 表格容器限宽，内部横滑 */
+  .table-wrap { max-width: 100%; }
+  /* 顶部品牌文字在小屏收缩 */
+  .brand-copy small { display: none; }
+}
+/* 中等屏（平板竖屏）同样收口趋势图，防止 700~980px 区间溢出 */
+@media (min-width: 641px) and (max-width: 980px) {
+  .trend-col { flex: 0 0 34px; }
+  .trend-chart { gap: 7px; overflow-x: auto; }
+  .drawer { max-width: 92vw; }
+}
