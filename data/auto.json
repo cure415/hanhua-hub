@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07T08:48:29.291Z",
-  "asOf": "2026-12-07",
+  "generatedAt": "2026-12-09T13:48:36.748Z",
+  "asOf": "2026-12-09",
   "minConfidence": 0.55,
   "note": "由 scripts/fetch.js 自动抓取生成。仅索引发布者原始页面，不含 ROM / ISO / 网盘直链。pan 只记录发布页标注的网盘渠道名，panCode 只标记是否需要提取码，均不含链接、提取码取值或文件名。日期性质：pub=明确发布日，list=汇总/检索日，ver=版本日期码。",
   "sources": [
@@ -9,7 +9,7 @@
       "name": "B站《汉化情报汇总》每日专栏（自动抓取）",
       "type": "社区汇总 · 自动",
       "url": "https://space.bilibili.com/419762769/dynamic",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "作者「紫琥珀姐姐」每天发布一篇按平台逐条列出的汉化情报汇总。通过作者动态流发现最新专栏，再解析正文里的【平台】游戏名、汉化发布者、发布日期与原始视频地址。"
     },
     {
@@ -17,7 +17,7 @@
       "name": "全游网 · 模拟资讯「汉化情报」栏目（自动抓取）",
       "type": "资讯站 · 自动",
       "url": "https://www.youxi360.net/news/emu/34-1.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "按日更新的「汉化情报」新闻栏目，标题格式稳定为「中文{机型}游戏 {游戏名}中文版 发布」。抓分类页前两页，取列表自带的发布时间与摘要，逐条剥出机型、游戏名、汉化者与 AI 线索。只索引新闻页，不采集站内 ROM / 下载资源。"
     },
     {
@@ -25,7 +25,7 @@
       "name": "A9VG · PS2综合讨论区汉化发布帖（自动发现）",
       "type": "论坛 · 自动",
       "url": "https://bbs.a9vg.com/archiver/?fid-19.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "从 PS2 综合讨论区的 Archiver 版块索引里筛出新的「汉化发布 / 中文补丁」主题帖，逐帖解析标题中的机型与游戏名、发帖日期和 AI 说明。"
     },
     {
@@ -33,7 +33,7 @@
       "name": "Stage1st · 游戏论坛汉化补丁帖（自动发现）",
       "type": "论坛 · 自动",
       "url": "https://stage1st.com/2b/forum-4-1.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "抓取游戏论坛版块索引里含「汉化 / 简体中文补丁」的新主题，逐帖解析。该版发布频率较低，抓不到新帖属正常。"
     },
     {
@@ -41,7 +41,7 @@
       "name": "遊戲年代 GO ·《SFC 新汉化汇总》长帖（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.gmerago.com/archiver?tid-10404.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "按「《游戏名》（汉化组：X）——说明」逐行解析的长帖；每次运行只把新增行（与已有索引去重后）写进结果。"
     },
     {
@@ -49,7 +49,7 @@
       "name": "遊戲年代 GO ·《PS2 汉化游戏汇总》长帖（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.gmerago.com/forum.php?mod=viewthread&tid=10458",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "PS2 汉化汇总长帖，按行解析新增条目；Archiver 版可读性更好时会自动回退。"
     },
     {
@@ -57,7 +57,7 @@
       "name": "CheatMaker ·《MD / SS 汉化游戏汇总》长帖（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.cheatmaker.org/archiver/showtopic-32981.aspx",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "按「游戏名 —— 汉化者 —— 说明」逐行解析，并依据帖内「MD / Master System / 土星 SS」小标题自动切换机型。"
     },
     {
@@ -65,7 +65,7 @@
       "name": "全机种社区 ·《汉化游戏更新日志》长帖（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.quanjizhong.top/thread-675-1-1.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "按「机种N：平台（增加X款）」分段、逐行解析带版本 / 语言 / 汉化者标记的条目，每月更新一次的长帖。"
     },
     {
@@ -73,7 +73,7 @@
       "name": "狼窝论坛 ·《PSP 汉化游戏汇总（2025—2026）》",
       "type": "论坛清单 · 自动",
       "url": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "按「游戏名 —— 汉化者 —— 说明」逐行解析的 PSP 平台长帖，约 50 条；与游戏年代 GO 的汇总独立维护，互为备份。"
     },
     {
@@ -81,7 +81,7 @@
       "name": "狼窝论坛 ·《PS1 汉化游戏汇总（2025—2026）》",
       "type": "论坛清单 · 自动",
       "url": "https://acgwolf.com/discuz/viewthread.php?tid=59000",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "PS1 汉化汇总长帖，补齐冷门日版 RPG / 恐怖冒险等条目，不采集站内下载区。"
     },
     {
@@ -89,7 +89,7 @@
       "name": "狼窝论坛 ·《PS2 汉化游戏汇总（2025—2026）》",
       "type": "论坛清单 · 自动",
       "url": "https://acgwolf.com/discuz/viewthread.php?tid=59001",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "PS2 汉化汇总长帖，按行提取游戏名、汉化者与一句话说明；与 A9VG / 3DM 的 PS2 帖交叉去重。"
     },
     {
@@ -97,7 +97,7 @@
       "name": "狼窝论坛 ·《MD 汉化游戏汇总（2025—2026）》",
       "type": "论坛清单 · 自动",
       "url": "https://acgwolf.com/discuz/viewthread.php?tid=59002",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "MD 汉化汇总长帖，覆盖战棋 / RPG / 格斗等类型，重复条目按「平台 + 游戏名」自动合并。"
     },
     {
@@ -105,7 +105,7 @@
       "name": "狼窝论坛 ·《3DS 汉化游戏汇总（2025—2026）》",
       "type": "论坛清单 · 自动",
       "url": "https://acgwolf.com/discuz/viewthread.php?tid=59003",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "3DS 汉化汇总长帖，约 45 条，含 AI 汉化与官译移植标注；正文来自论坛公开页。"
     },
     {
@@ -113,7 +113,7 @@
       "name": "遊戲年代 GO ·《2026 年 GBA 汉化游戏汇总》（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://gmerago.com/archiver/?tid-10388.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "51 款 GBA 汉化清单，行格式为「游戏名｜汉化者｜版本：说明」；按类型分段，逐行提取并按版本标注 AI。"
     },
     {
@@ -121,7 +121,7 @@
       "name": "遊戲年代 GO ·《NDS 汉化游戏汇总（2025—2026）》（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.gmerago.com/archiver/?tid-10476.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "NDS 清单的行序是「汉化者 —— 游戏名（可多款）—— 说明」，解析时先交换字段再按顿号拆成单款，避免把汉化者当游戏名。"
     },
     {
@@ -129,7 +129,7 @@
       "name": "遊戲年代 GO ·《MD 汉化游戏汇总（2025—2026）》（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.gmerago.com/archiver/?tid-10461.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "MD 汉化汇总长帖，与 CheatMaker / 狼窝论坛的 MD 帖内容重叠但独立发布，仅用于交叉发现新增条目。"
     },
     {
@@ -137,7 +137,7 @@
       "name": "全机种社区 ·《FC 汉化游戏精选》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-19-1-1.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "按「游戏名 (版本) (语言) [汉化组]」逐行解析的 FC 汉化目录；原表近千款，均匀取样 60 条避免挤压最新发布流。"
     },
     {
@@ -145,7 +145,7 @@
       "name": "全机种社区 ·《GB 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-35-1-1.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "GB 平台汉化目录，紧贴主帖「以下是游戏目录列表」之后解析，回复区与网盘提示一律跳过。"
     },
     {
@@ -153,7 +153,7 @@
       "name": "全机种社区 ·《GBC 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-40-1-1.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "GBC 平台汉化目录，均匀取样 60 条；版本、语言与汉化署名保留在备注里，链接不在索引落地。"
     },
     {
@@ -161,7 +161,7 @@
       "name": "全机种社区 ·《GBA 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-45-1-1.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "GBA 平台汉化目录，与遊戲年代 GBA 竖线清单互补；同名同平台条目自动去重。"
     },
     {
@@ -169,7 +169,7 @@
       "name": "全机种社区 ·《NDS 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-56-1-1.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "NDS 平台汉化目录，原表上千行，均匀取样 60 条；不采集回帖里的网盘分享区。"
     },
     {
@@ -177,7 +177,7 @@
       "name": "全机种社区 ·《N64 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-28-1-1.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "N64 是原索引薄弱平台（此前仅 3 条），此目录可一次性补齐代表性汉化条目。"
     },
     {
@@ -185,7 +185,7 @@
       "name": "全机种社区 ·《NGC 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-81-1-1.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "NGC 平台汉化目录，补齐生化危机 4、银河战士等冷门官中 / 民间汉化版本。"
     },
     {
@@ -193,7 +193,7 @@
       "name": "全机种社区 ·《SS 土星汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-126-1-1.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "土星 SS 汉化目录，按行提取游戏名与汉化组；多碟版本按「平台 + 游戏名」合并为一条。"
     },
     {
@@ -201,7 +201,7 @@
       "name": "全机种社区 ·《Wii 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-226-1-1.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "Wii 汉化目录（原帖 132 款），逐行解析版本 / 语言 / 汉化组，跳过附件与回帖提示。"
     },
     {
@@ -209,7 +209,7 @@
       "name": "全机种社区 ·《WiiU 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-248-1-1.html",
-      "updated": "2026-12-07 自动",
+      "updated": "2026-12-09 自动",
       "desc": "WiiU 汉化目录，原表约 200 行，均匀取样 60 条，与现有 WiiU 日志条目交叉去重。"
     }
   ],
@@ -219,18 +219,18 @@
       "name": "B站《汉化情报汇总》每日专栏（自动抓取）",
       "kind": "bili",
       "status": "ok",
-      "count": 0,
-      "message": "发现 3 篇汇总，本次解析 1 篇",
-      "ms": 6472
+      "count": 31,
+      "message": "发现 3 篇汇总，本次解析 2 篇",
+      "ms": 15978
     },
     {
       "id": "youxi360-auto",
       "name": "全游网 · 模拟资讯「汉化情报」栏目（自动抓取）",
       "kind": "youxi360",
-      "status": "error",
+      "status": "ok",
       "count": 0,
-      "message": "HTTP 418",
-      "ms": 1994
+      "message": "汉化情报栏目 2 页 / 20 条，收录近期 0 条",
+      "ms": 1354
     },
     {
       "id": "a9vg-index-auto",
@@ -239,7 +239,7 @@
       "status": "ok",
       "count": 0,
       "message": "版块命中 4 个主题，新解析 0 个",
-      "ms": 2041
+      "ms": 5587
     },
     {
       "id": "stage1st-index-auto",
@@ -248,7 +248,7 @@
       "status": "ok",
       "count": 0,
       "message": "版块命中 0 个主题，新解析 0 个",
-      "ms": 1556
+      "ms": 64
     },
     {
       "id": "gmerago-sfc-auto",
@@ -257,7 +257,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 35 行候选（去重后才会入库）",
-      "ms": 1522
+      "ms": 3012
     },
     {
       "id": "gmerago-ps2-auto",
@@ -266,7 +266,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 63 行候选（去重后才会入库）",
-      "ms": 535
+      "ms": 1108
     },
     {
       "id": "cheatmaker-auto",
@@ -275,7 +275,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 27 行候选（去重后才会入库）",
-      "ms": 1404
+      "ms": 396
     },
     {
       "id": "quanjizhong-auto",
@@ -284,7 +284,7 @@
       "status": "ok",
       "count": 0,
       "message": "机种日志解析出 573 行候选",
-      "ms": 1913
+      "ms": 611
     },
     {
       "id": "acgwolf-psp-auto",
@@ -293,7 +293,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 49 行候选（去重后才会入库）",
-      "ms": 2016
+      "ms": 114
     },
     {
       "id": "acgwolf-ps1-auto",
@@ -302,7 +302,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 26 行候选（去重后才会入库）",
-      "ms": 260
+      "ms": 64
     },
     {
       "id": "acgwolf-ps2-auto",
@@ -311,7 +311,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 49 行候选（去重后才会入库）",
-      "ms": 260
+      "ms": 54
     },
     {
       "id": "acgwolf-md-auto",
@@ -320,7 +320,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 27 行候选（去重后才会入库）",
-      "ms": 270
+      "ms": 74
     },
     {
       "id": "acgwolf-3ds-auto",
@@ -329,7 +329,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 43 行候选（去重后才会入库）",
-      "ms": 257
+      "ms": 285
     },
     {
       "id": "gmerago-gba-auto",
@@ -338,7 +338,7 @@
       "status": "ok",
       "count": 0,
       "message": "pipeCatalog 解析出 47 行候选（去重后才会入库）",
-      "ms": 734
+      "ms": 4080
     },
     {
       "id": "gmerago-nds-auto",
@@ -346,8 +346,8 @@
       "kind": "authorFirstCatalog",
       "status": "ok",
       "count": 0,
-      "message": "authorFirstCatalog 解析出 59 行候选（去重后才会入库）",
-      "ms": 756
+      "message": "authorFirstCatalog 解析出 0 行候选（去重后才会入库）",
+      "ms": 1279
     },
     {
       "id": "gmerago-md-auto",
@@ -356,7 +356,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 27 行候选（去重后才会入库）",
-      "ms": 279
+      "ms": 979
     },
     {
       "id": "qzz-fc-catalog",
@@ -365,7 +365,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 884
+      "ms": 494
     },
     {
       "id": "qzz-gb-catalog",
@@ -374,7 +374,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1104
+      "ms": 397
     },
     {
       "id": "qzz-gbc-catalog",
@@ -383,7 +383,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1048
+      "ms": 340
     },
     {
       "id": "qzz-gba-catalog",
@@ -392,7 +392,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 809
+      "ms": 685
     },
     {
       "id": "qzz-nds-catalog",
@@ -401,7 +401,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1037
+      "ms": 434
     },
     {
       "id": "qzz-n64-catalog",
@@ -410,7 +410,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 23 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 866
+      "ms": 351
     },
     {
       "id": "qzz-ngc-catalog",
@@ -419,7 +419,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 45 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 776
+      "ms": 441
     },
     {
       "id": "qzz-ss-catalog",
@@ -428,7 +428,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1570
+      "ms": 325
     },
     {
       "id": "qzz-wii-catalog",
@@ -437,7 +437,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1178
+      "ms": 437
     },
     {
       "id": "qzz-wiiu-catalog",
@@ -446,19 +446,19 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 853
+      "ms": 414
     }
   ],
   "stats": {
-    "totalAutoItems": 1685,
-    "newThisRun": 0,
+    "totalAutoItems": 1716,
+    "newThisRun": 31,
     "pendingReview": 0,
-    "sourcesOk": 25,
-    "sourcesError": 1,
-    "elapsedMs": 32394,
-    "panChannelItems": 132,
-    "panBaidu": 28,
-    "panQuark": 33,
+    "sourcesOk": 26,
+    "sourcesError": 0,
+    "elapsedMs": 39357,
+    "panChannelItems": 142,
+    "panBaidu": 30,
+    "panQuark": 35,
     "panWithCode": 2
   },
   "items": [
@@ -32740,6 +32740,615 @@
       "confidence": 0.85,
       "auto": true,
       "firstSeen": "2026-12-06",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "影忍的继承者5",
+      "p": "GB",
+      "d": "2026-12-07",
+      "t": "pub",
+      "g": "蓝色海洋CC2020",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV17GkXzPEuP",
+      "dl": "",
+      "note": "视频简介：ONI5 系列第五作，小时候玩过，音乐很好听，但是当时都是日文觉得很难，现在把大部分剧情和界面都汉化了一下，测试过可以打通关 链接",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "黄金太阳 - 开启的封印",
+      "p": "GBA",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "罗伊sd",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1CmkozREu1",
+      "dl": "",
+      "note": "视频简介：来源：网页链接 【游戏简介】 精灵与精神力，让角色扮演游戏有趣起来！！ 本作品由Camelot Software Planning开发，发售于2001年，是Game Boy Advance上的奇幻角色扮演游戏 被灵峰阿尔法山环抱的海迪亚村，在受到暴风雨的巨大打击三年后，又有更大的灾难即将降临这里 游戏中有两种能力可运用，分别是通过攻击和召唤来发挥力量，并可通过收集来升级的“精灵”，还有除了攻击以外",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "玉桂狗 - 梦之大冒险",
+      "p": "GBA",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "清蒸小师傅",
+      "ai": true,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1Eikdz5EBv",
+      "dl": "",
+      "note": "视频简介：【游戏简介】 玉桂狗：梦之大冒险是Imagineer于2004年在GBA平台发售的一款风格独特的角色扮演游戏 咖啡店里的玉桂狗做了一个长长的梦。梦里有小镇、公园、花田，也有时钟机关之间、游乐园、高塔和云上的天空。伙伴们一个个散落在梦境各处，卡布奇诺、浓缩咖啡、摩卡、戚风、牛奶都在等他 程序 翻译： DeepSeek 润色 测试 校对： 我 感谢大佬@真-硝基苯 提供帮助！！ 任何组织或个人不得以本",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "宝可梦 红·绿·蓝",
+      "p": "GBC",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "C_型血",
+      "ai": null,
+      "v": "v1.3.0",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1UhkRzZENd",
+      "dl": "",
+      "note": "视频简介：【宝可梦红·绿·蓝 GBC 彩色美版中化版 v1.3.0】 （叫中化版，是因为翰画版+宝可梦作为关键字很容易被铁拳） 在精灵宝可梦版美版中化的基础上移植彩色显示：彩色地图与战斗界面，并增加经验条 提供 Gen1 图像版和 Gen2 图像版（红＝金版图像，绿＝银版图像，蓝＝水晶版静态图像） 彩色的部分没有经过太严谨的测试，敬请见谅 另外原版中化项目也更新到了v1.3.0，可以在网盘中查看更新内容 补",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "怪物世界3",
+      "p": "MD",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "肥鱼MAX",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV15rk9zAEYN",
+      "dl": "",
+      "note": "视频简介：通过百度网盘分享的文件：怪物世界3（汉化…链接",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [
+        "百度网盘"
+      ],
+      "panCode": false
+    },
+    {
+      "n": "恐龙兄弟2",
+      "p": "MD",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "佚名",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/read/cv54289516",
+      "dl": "",
+      "note": "每日汉化情报汇总收录条目，原始地址见发布页",
+      "confidence": 0.85,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "装甲战术DS",
+      "p": "NDS",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "sunsol",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1VskozrERD",
+      "dl": "",
+      "note": "视频简介：s/1D0CURl4LWAwCDXWZb6npZQ?",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "模拟人生3",
+      "p": "NDS",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "Mpanda1413",
+      "ai": true,
+      "v": "v4.1",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1J8k9z6EhM",
+      "dl": "",
+      "note": "视频简介：链接",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "召唤之夜2",
+      "p": "NDS",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "瑞典老铲",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1qdCbzzEzB",
+      "dl": "",
+      "note": "视频简介：下载链接和简介见评论区置顶 【UP主评论】 百度盘 SN2魔改版1.0",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [
+        "百度网盘"
+      ],
+      "panCode": false
+    },
+    {
+      "n": "克莱奥 - 海盗传说",
+      "p": "SWITCH",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "水の仙",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV12zkozcEod",
+      "dl": "",
+      "note": "视频简介：《克莱奥：海盗传说（Cleo-A Pirate’s Tale）》是一款充满冒险气息与黑色幽默的剧情向游戏，故事围绕一位14岁的少女克莱奥展开。她性格冷静甚至有些刻薄，日复一日地和父亲守着一家酒馆，生活平淡到近乎无聊。对她来说，唯一能点燃想象的，只有传奇海盗卡贝卡船长的史诗传说。可惜，现实中的她并没有真正的冒险，身边也只有一群浑浑噩噩的渔夫和落魄海盗，在柜台前消磨时光，日子乏味得令人窒息 然而，一切",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "神秘事件簿 八十神薰的挑战",
+      "p": "SWITCH",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "刀中日月长0",
+      "ai": true,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1wUCbzLExb",
+      "dl": "",
+      "note": "每日汉化情报汇总收录条目，原始地址见发布页",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "耶稣",
+      "p": "PC88",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "地上奶龙",
+      "ai": true,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1bMk9zREys",
+      "dl": "",
+      "note": "视频简介：自制，GPT翻译 本内容仅供个人学习、研究与交流参考，不用于任何商业用途。相关版权归原权利人所有；如有侵权，请联系删除。因使用本内容产生的一切后果，由使用者自行承担 游戏名: JESUS 公元2061年，哈雷彗星再次接近地球。来自世界八国的宇航员从“JESUS”空间站出发，分乘“彗星号”和“日冕号”展开调查。然而，“彗星号”在报告成功采集彗星周围的气体后，突然失去联络。奉命前往调查的武麻速雄，即将",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "幻灵镇魂曲",
+      "p": "PS1",
+      "d": "2026-12-07",
+      "t": "pub",
+      "g": "木下萌子",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/read/cv54289516",
+      "dl": "",
+      "note": "视频简介：之前发过重制版X360版 这次是PS2原版 虚渊玄出道作 画风 剧情和重制版都有出入 全文本汉化 图片 视频也全部汉化 PS2实机运行无问题 ============================== 通过网盘分享的文件：PS2游戏 幻灵镇魂曲",
+      "confidence": 0.85,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [
+        "网盘（未注明）"
+      ],
+      "panCode": false
+    },
+    {
+      "n": "划破黑暗",
+      "p": "PS1",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "山脊旧车手",
+      "ai": null,
+      "v": "测试版",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1MMk9zdEXL",
+      "dl": "",
+      "note": "视频简介：《划破黑暗》（Chaos Break / カオスブレイク，全称\"Chaos Break -Episode from CHAOS HEAT-\"）是 Taito 与 Eon Digital 于2000年1月27日在 PlayStation 上发行的第三人称生存恐怖射击游戏，是街机游戏《Chaos Heat》的衍生作品。本次分享为**测试版汉化**，部分文本可能仍在完善中，欢迎反馈 通过网盘分享的文件",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [
+        "网盘（未注明）"
+      ],
+      "panCode": false
+    },
+    {
+      "n": "奥特曼格斗进化",
+      "p": "PS1",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "夏天的一道风景",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1ZJkfzQEEG",
+      "dl": "",
+      "note": "视频简介：我也不知道我为啥要汉化这个，可能只是为了把格斗进化系列的汉化补齐 下载地址",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "圣剑传说4 - 玛娜黎明",
+      "p": "PS2",
+      "d": "2026-12-07",
+      "t": "pub",
+      "g": "kaqhahk",
+      "ai": null,
+      "v": "v1.0",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1itCGz9EDQ",
+      "dl": "",
+      "note": "视频简介：【發布】PS2《聖劍傳說4》（聖剣伝説4 / Dawn of Mana）繁體中文版 v1.0 正式釋出！🗡️🌳✨ ※ 註：因已有同好發布簡體中文版本，為尊重同好，本專案僅釋出「正體中文版」（簡體版已移除） 歷經底層逆向工程、動態字庫快取開發、全文本翻譯與 UI 貼圖精修，PS2《聖劍傳說4》（SLPM-66576）正體中文版補丁 v1.0 終於正式封板發布了！歡迎大家重溫法・迪爾大陸與大樹的木",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "奈克瑟斯奥特曼",
+      "p": "PS2",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "Hikko",
+      "ai": true,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1CeCFzwENK",
+      "dl": "",
+      "note": "视频简介：程序：gpt 6.2-astra 翻译：gpt 6.2-astra 修图：gpt6.2-sol 完工时间：2026/12/8 该汉化共花费5元（我之前简直是在乱花钱） 游戏内即时演算过场未挂载字幕，不过这些过场光看画面就差不多知道想传达的信息了，没必要挂载字幕进行说明 已通过模拟器测试，实机未验证",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "三位一体 - 龙士传说零",
+      "p": "PS3",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "乖僻老登美希命初见中",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1HbkZzoEdf",
+      "dl": "",
+      "note": "视频简介：*按照说明安装、实机&模拟器通过测试、没有BUG就转身正式版 自汉化",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "山脊赛车7",
+      "p": "PS3",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "liutianDX",
+      "ai": null,
+      "v": "v9",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1stCFzKEkQ",
+      "dl": "",
+      "note": "视频简介：等半天没人汉化就自己搞了。基于日版文件而不是常见的欧美版文件制作，使用codex进行汉化，基本95%的场景全部覆盖了。模拟器实测可运行，自定义设置要把语言换成日文才能完全汉化，实机懒得测了，机翻可能质量不是特别高，还会继续完善，喜欢的一定要给个一键三连加关注啊🤗🤗🤗🤗🤗 通过网盘分享的文件：BLJS10001-简体中文",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [
+        "网盘（未注明）"
+      ],
+      "panCode": false
+    },
+    {
+      "n": "虚幻勇士追求无限",
+      "p": "PSP",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "阿伦只想躺赢",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV156kdzrEUF",
+      "dl": "",
+      "note": "视频简介：一直想汉化，在巧合机缘下终于做出来了。翻译偏向港版动画 下载地址夸克链接",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [
+        "夸克网盘"
+      ],
+      "panCode": false
+    },
+    {
+      "n": "破烂机器人的浪漫大活剧 - 步行机车对抗赛",
+      "p": "PSP",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "刮痧超人008",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1PykozZEuN",
+      "dl": "",
+      "note": "视频简介：个人汉化的psp 破烂机器人的浪漫大活剧-步行机车对抗赛， 本汉化为民间爱好者自发制作，仅供学习交流使用，与游戏版权方无关 请支持正版。如本汉化内容涉及侵权，请联系我，我会第一时间删除处理 本汉化为免费分享，禁止任何人以此牟利、打包售卖或用于商业传播 下载后请于 24 小时内删除，因使用本汉化产生的一切问题与后果由使用者自行承担，汉化作者不承担责任 时间有限，未经充分测试，实机可运行，如有问题请评",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "Fate EXTRA CCC",
+      "p": "PSP",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "hjkigu360",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1aNkdzvEnB",
+      "dl": "",
+      "note": "视频简介：安装包→ 网页链接 小提示：如果打开有问题，刷新一下即可！",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "金色琴弦",
+      "p": "PSP",
+      "d": "2026-12-05",
+      "t": "pub",
+      "g": "史上最纯洁の雨季熊",
+      "ai": true,
+      "v": "v021",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1kZCczeEL4",
+      "dl": "",
+      "note": "视频简介：《金色琴弦1》（PSP / ULJM-05054）全剧情汉化 v021 发布 感谢@无语代码 老师的引擎，感谢小某书@小猪在哪里-B站分猪 老师的指导，感谢deepseek的翻译。感谢小某书小伙伴update，YX，生姜批发小刘，我是白毛控，灵翼的测试润色校对 最后感谢小某书一位不想暴露自己的亲提供的全开存档！■ 汉化内容· 主线剧情 + 全部支线· 诠释小剧场（角色聊音乐史的日常小段子）· 系统",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "众神的恶作剧",
+      "p": "PSP",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "佚名",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/read/cv54289516",
+      "dl": "",
+      "note": "视频简介：【网盘地址】",
+      "confidence": 0.85,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [
+        "网盘（未注明）"
+      ],
+      "panCode": false
+    },
+    {
+      "n": "逢魔时 - 怪谈罗曼史",
+      "p": "PSP",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "佚名",
+      "ai": true,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/read/cv54289516",
+      "dl": "",
+      "note": "每日汉化情报汇总收录条目，原始地址见发布页",
+      "confidence": 0.85,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "黄昏时 - 怪谈罗曼史",
+      "p": "PSP",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "佚名",
+      "ai": true,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/read/cv54289516",
+      "dl": "",
+      "note": "每日汉化情报汇总收录条目，原始地址见发布页",
+      "confidence": 0.85,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "校规无法束缚的恋爱",
+      "p": "PSP",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "佚名",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/read/cv54289516",
+      "dl": "",
+      "note": "视频简介：【网盘地址】",
+      "confidence": 0.85,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [
+        "网盘（未注明）"
+      ],
+      "panCode": false
+    },
+    {
+      "n": "魔力家族 - 幽灵船的魔术师",
+      "p": "PSP",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "佚名",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/read/cv54289516",
+      "dl": "",
+      "note": "视频简介：【网盘地址】",
+      "confidence": 0.85,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [
+        "网盘（未注明）"
+      ],
+      "panCode": false
+    },
+    {
+      "n": "飞越星光草原",
+      "p": "SFC",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "SPACE0",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1hLCFz5EMt",
+      "dl": "",
+      "note": "视频简介：1996 年 SFC 末期由 Pandora Box（饭岛健男企划）开发、Banpresto 发行的异色自由开放世界 RPG《飞越星光世界》（原名：トラバース ～スターライト＆プレーリー～ / Traverse: Starlight & Prairie），简体中文汉化深度打磨版超长实机评测来了！ 【全网长期悬赏令 · 说到做到】 这部作品上线汉化测试平台后，先后有 7 位资深复古游戏测试员投入实机",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "光明力量3",
+      "p": "SS",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "天下第回",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/video/BV1FJCczhEk9",
+      "dl": "",
+      "note": "视频简介：剔除了意志之路版本内不必要，还有点恶心的不适图片，该rom需要模拟器开启4m加速卡，saroo卡可以直接运行，另外因为打算把第三部曲的三转头像优化成白金版的，因此有的同学可把模拟器的第三部人物三转后的记录发在留言里，分享链接：夸克网盘前缀",
+      "confidence": 1,
+      "auto": true,
+      "firstSeen": "2026-12-09",
+      "pan": [
+        "夸克网盘"
+      ],
+      "panCode": false
+    },
+    {
+      "n": "最终幻想13",
+      "p": "其他",
+      "d": "2026-12-08",
+      "t": "pub",
+      "g": "木下萌子",
+      "ai": null,
+      "v": "",
+      "k": "release",
+      "src": "bili-daily",
+      "u": "https://www.bilibili.com/read/cv54289516",
+      "dl": "",
+      "note": "视频简介：文本全量移植自PS3繁体中文 因为使用日语槽位字库 但使用日语又必须设置主机语言为日语 因此修改了default.xex 强制默认日语而不用改主机的系统语言 同时 虽然锁定了日语 但语音依旧是英文 于是全量将800多条语音移植 实现了全日语语音 同时测试过程中修复了一些小bug 实机测试无问题",
+      "confidence": 0.85,
+      "auto": true,
+      "firstSeen": "2026-12-09",
       "pan": [],
       "panCode": false
     }
