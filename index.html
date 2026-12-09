@@ -61,6 +61,40 @@
     <div><b>关于链接与合规：</b>本站是索引，不存储、不分发任何游戏 ROM / ISO / 完整镜像。所有「发布页 / 补丁」按钮指向发布者的原始页面或开源仓库 Release；网盘补丁链接以原发布页说明为准。请自行合法持有原版游戏，遵守各汉化作者的使用声明。</div>
   </div>
 
+  <section class="temp-links" id="temp-links" aria-labelledby="temp-links-title">
+    <div class="section-head">
+      <div>
+        <h2 id="temp-links-title">临时网盘链接 · 24 小时</h2>
+        <p>由管理员在发布页核对后手动补录，仅供学习交流；到期自动删除，不进入长期索引，也不含 ROM / ISO。</p>
+      </div>
+      <div class="temp-actions">
+        <span class="chip-mini" id="link-count">读取中…</span>
+        <button class="btn btn-ghost" id="btn-link-admin" type="button">⚙ 管理</button>
+      </div>
+    </div>
+    <div class="temp-notice">
+      每条链接从录入时刻起 <b>24 小时后自动删除</b>；页面每分钟核对一次，过期条目立即消失。公开访客只能看到有效期内的条目，无法录入或删除。
+    </div>
+    <div id="link-list" class="link-grid"></div>
+    <p id="link-empty" class="link-empty" hidden>当前没有有效的临时链接（或已全部到期）。</p>
+
+    <form id="link-form" class="link-form" hidden>
+      <div class="form-grid">
+        <label>游戏名 *<input name="n" required maxlength="80" placeholder="与发布索引里的条目名一致"></label>
+        <label>平台<input name="p" maxlength="16" placeholder="GBA / PS1 / SS …"></label>
+        <label>网盘类型<select name="type"><option value="百度网盘">百度网盘</option><option value="夸克网盘">夸克网盘</option><option value="其它网盘">其它网盘</option></select></label>
+        <label>提取码<input name="code" maxlength="20" placeholder="没有可留空"></label>
+        <label class="span2">网盘链接 *<input name="url" required type="url" placeholder="https://pan.baidu.com/s/… 或 https://pan.quark.cn/s/…"></label>
+        <label class="span2">备注<input name="note" maxlength="120" placeholder="来源说明 / 使用提示（选填）"></label>
+        <label class="span2" id="link-token-row">管理口令 *<input name="token" type="password" autocomplete="off" placeholder="服务器上 links-token.php 里设置的口令"></label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" id="link-cancel">取消</button>
+        <button class="btn btn-primary" type="submit">发布 24 小时</button>
+      </div>
+    </form>
+  </section>
+
   <section class="charts" aria-label="数据概览图表">
     <div class="panel chart-panel">
       <div class="panel-head"><div><h2>月度发布趋势</h2><p>仅统计有明确发布日期的记录（当前筛选结果）</p></div><span class="chip-mini" id="trend-total"></span></div>
@@ -75,10 +109,13 @@
   <section class="index" id="index">
     <div class="section-head">
       <div><h2>发布索引</h2><p>把「什么时候、哪个平台、谁做的、去哪找」放在同一行里</p></div>
-      <div class="view-switch" id="view-switch" role="group" aria-label="视图切换">
-        <button data-view="cards" class="active" type="button">▦ 卡片</button>
-        <button data-view="timeline" type="button">⌁ 时间线</button>
-        <button data-view="table" type="button">☷ 表格</button>
+      <div class="view-tools">
+        <button class="btn btn-ghost" id="btn-dat" type="button" title="把当前筛选结果导出为 DAT/XML 元数据，不含 ROM 或下载链接">DAT ↥</button>
+        <div class="view-switch" id="view-switch" role="group" aria-label="视图切换">
+          <button data-view="cards" class="active" type="button">▦ 卡片</button>
+          <button data-view="timeline" type="button">⌁ 时间线</button>
+          <button data-view="table" type="button">☷ 表格</button>
+        </div>
       </div>
     </div>
 
@@ -93,6 +130,8 @@
         <select id="sel-ai" aria-label="AI 参与"><option value="all">AI 参与：全部</option><option value="yes">仅 AI 辅助</option><option value="no">仅明确人工</option><option value="unknown">仅未标注</option></select>
         <select id="sel-range" aria-label="时间范围"><option value="all">时间：全部</option><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="90">近 90 天</option></select>
         <select id="sel-sort" aria-label="排序"><option value="date-desc">最新优先</option><option value="date-asc">最早优先</option><option value="platform">按平台</option><option value="name">按名称</option></select>
+        <select id="sel-author" aria-label="汉化者"><option value="all">汉化者：全部</option></select>
+        <select id="sel-issue" aria-label="汇总期数"><option value="all">期数：全部</option></select>
         <select id="sel-pan" aria-label="网盘渠道"><option value="all">网盘渠道：全部</option><option value="any">仅含网盘渠道</option><option value="baidu">百度网盘</option><option value="quark">夸克网盘</option><option value="both">双渠道都有</option><option value="none">无网盘标注</option></select>
       </div>
       <div class="filter-row">

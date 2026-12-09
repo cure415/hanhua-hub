@@ -237,6 +237,16 @@ function sanitizeNote(text) {
     .trim();
 }
 
+/** 从「汉化情报汇总 第123期 / No.123 / #123」标题里取期数，仅用于浏览与分组 */
+function extractIssue(s) {
+  const t = String(s || "").trim();
+  if (/^\d{1,4}$/.test(t)) return Number(t) >= 1 ? t : "";
+  const m = t.match(/(?:第\s*)?(\d{1,4})\s*期|(?:No\.?|#)\s*(\d{1,4})/i);
+  if (!m) return "";
+  const n = Number(m[1] || m[2]);
+  return (n >= 1 && n <= 9999) ? String(n) : "";
+}
+
 function sha1(s) { return crypto.createHash("sha1").update(String(s)).digest("hex").slice(0, 16); }
 function nameKey(n) {
   return String(n || "").toLowerCase().replace(/[^a-z0-9\u3400-\u9fff]/g, "").slice(0, 40);
@@ -269,6 +279,6 @@ function scoreItem(it, ctx) {
 module.exports = {
   UA, sleep, getText, getJson, decode, textOf, linesOf, firstLine,
   normalizePlatform, detectPlatform, detectAI, detectVersion, toISODate,
-  tidy, cleanName, safeIndexUrl, sanitizeNote, absoluteUrl, sha1, nameKey, itemKey, namePlatKey,
+  tidy, cleanName, safeIndexUrl, sanitizeNote, absoluteUrl, extractIssue, sha1, nameKey, itemKey, namePlatKey,
   validItem, scoreItem, BLOCKED_URL, PAN_CHANNELS, detectPanChannels, hasPanCode
 };

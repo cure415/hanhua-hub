@@ -161,6 +161,7 @@ main { position: relative; z-index: 1; max-width: 1360px; margin: 0 auto; paddin
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
 .section-head h2 { font-size: 20px; }
 .section-head p { color: var(--ink-3); font-size: 12.5px; margin-top: 4px; }
+.view-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .view-switch { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; }
 .view-switch button { border: 0; background: transparent; color: var(--ink-2); padding: 6px 12px; border-radius: 7px; font-size: 12.5px; }
 .view-switch button.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); font-weight: 600; }
@@ -384,6 +385,66 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .drawer { max-width: 92vw; }
 }
 
+/* ==================== 临时网盘链接（24 小时） ==================== */
+.temp-links {
+  margin: 24px 0 30px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.temp-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.temp-notice {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+.link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.link-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--surface-3);
+}
+.link-card h3 { font-size: 15px; margin-bottom: 6px; overflow-wrap: anywhere; }
+.link-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.link-ttl {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 20px;
+}
+.link-code { font-family: var(--mono); font-size: 13px; background: var(--surface-2); padding: 2px 7px; border-radius: 5px; }
+.link-url { display: block; font-size: 12px; color: var(--blue); overflow-wrap: anywhere; margin: 6px 0; }
+.link-note { font-size: 12px; color: var(--ink-3); overflow-wrap: anywhere; }
+.link-actions { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+.link-actions a, .link-actions button { font-size: 12px; border: 0; background: none; padding: 0; color: var(--accent-ink); }
+.link-actions button { color: var(--ink-3); }
+.link-empty { color: var(--ink-3); font-size: 13px; padding: 10px 0; }
+.link-form { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 16px; }
+.link-form .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.link-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-2); min-width: 0; }
+.link-form input, .link-form select {
+  width: 100%; min-width: 0; padding: 7px 9px;
+  border: 1px solid var(--line); border-radius: 7px; background: var(--surface);
+}
+@media (max-width: 640px) {
+  .link-grid { grid-template-columns: 1fr; }
+  .link-form .form-grid { grid-template-columns: 1fr; }
+  .link-form .span2 { grid-column: span 1; }
+  .temp-actions { width: 100%; justify-content: space-between; }
+  .temp-links { padding: 14px; }
+}
+
 </style>
 <script>
 /* HANHUA_READONLY · 线上只读：部署到网页后隐藏所有修改入口；本地双击打开仍可编辑 */
@@ -439,6 +500,40 @@ html, body { max-width: 100%; overflow-x: hidden; }
     <div><b>关于链接与合规：</b>本站是索引，不存储、不分发任何游戏 ROM / ISO / 完整镜像。所有「发布页 / 补丁」按钮指向发布者的原始页面或开源仓库 Release；网盘补丁链接以原发布页说明为准。请自行合法持有原版游戏，遵守各汉化作者的使用声明。</div>
   </div>
 
+  <section class="temp-links" id="temp-links" aria-labelledby="temp-links-title">
+    <div class="section-head">
+      <div>
+        <h2 id="temp-links-title">临时网盘链接 · 24 小时</h2>
+        <p>由管理员在发布页核对后手动补录，仅供学习交流；到期自动删除，不进入长期索引，也不含 ROM / ISO。</p>
+      </div>
+      <div class="temp-actions">
+        <span class="chip-mini" id="link-count">读取中…</span>
+        <button class="btn btn-ghost" id="btn-link-admin" type="button">⚙ 管理</button>
+      </div>
+    </div>
+    <div class="temp-notice">
+      每条链接从录入时刻起 <b>24 小时后自动删除</b>；页面每分钟核对一次，过期条目立即消失。公开访客只能看到有效期内的条目，无法录入或删除。
+    </div>
+    <div id="link-list" class="link-grid"></div>
+    <p id="link-empty" class="link-empty" hidden>当前没有有效的临时链接（或已全部到期）。</p>
+
+    <form id="link-form" class="link-form" hidden>
+      <div class="form-grid">
+        <label>游戏名 *<input name="n" required maxlength="80" placeholder="与发布索引里的条目名一致"></label>
+        <label>平台<input name="p" maxlength="16" placeholder="GBA / PS1 / SS …"></label>
+        <label>网盘类型<select name="type"><option value="百度网盘">百度网盘</option><option value="夸克网盘">夸克网盘</option><option value="其它网盘">其它网盘</option></select></label>
+        <label>提取码<input name="code" maxlength="20" placeholder="没有可留空"></label>
+        <label class="span2">网盘链接 *<input name="url" required type="url" placeholder="https://pan.baidu.com/s/… 或 https://pan.quark.cn/s/…"></label>
+        <label class="span2">备注<input name="note" maxlength="120" placeholder="来源说明 / 使用提示（选填）"></label>
+        <label class="span2" id="link-token-row">管理口令 *<input name="token" type="password" autocomplete="off" placeholder="服务器上 links-token.php 里设置的口令"></label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" id="link-cancel">取消</button>
+        <button class="btn btn-primary" type="submit">发布 24 小时</button>
+      </div>
+    </form>
+  </section>
+
   <section class="charts" aria-label="数据概览图表">
     <div class="panel chart-panel">
       <div class="panel-head"><div><h2>月度发布趋势</h2><p>仅统计有明确发布日期的记录（当前筛选结果）</p></div><span class="chip-mini" id="trend-total"></span></div>
@@ -453,10 +548,13 @@ html, body { max-width: 100%; overflow-x: hidden; }
   <section class="index" id="index">
     <div class="section-head">
       <div><h2>发布索引</h2><p>把「什么时候、哪个平台、谁做的、去哪找」放在同一行里</p></div>
-      <div class="view-switch" id="view-switch" role="group" aria-label="视图切换">
-        <button data-view="cards" class="active" type="button">▦ 卡片</button>
-        <button data-view="timeline" type="button">⌁ 时间线</button>
-        <button data-view="table" type="button">☷ 表格</button>
+      <div class="view-tools">
+        <button class="btn btn-ghost" id="btn-dat" type="button" title="把当前筛选结果导出为 DAT/XML 元数据，不含 ROM 或下载链接">DAT ↥</button>
+        <div class="view-switch" id="view-switch" role="group" aria-label="视图切换">
+          <button data-view="cards" class="active" type="button">▦ 卡片</button>
+          <button data-view="timeline" type="button">⌁ 时间线</button>
+          <button data-view="table" type="button">☷ 表格</button>
+        </div>
       </div>
     </div>
 
@@ -471,6 +569,8 @@ html, body { max-width: 100%; overflow-x: hidden; }
         <select id="sel-ai" aria-label="AI 参与"><option value="all">AI 参与：全部</option><option value="yes">仅 AI 辅助</option><option value="no">仅明确人工</option><option value="unknown">仅未标注</option></select>
         <select id="sel-range" aria-label="时间范围"><option value="all">时间：全部</option><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="90">近 90 天</option></select>
         <select id="sel-sort" aria-label="排序"><option value="date-desc">最新优先</option><option value="date-asc">最早优先</option><option value="platform">按平台</option><option value="name">按名称</option></select>
+        <select id="sel-author" aria-label="汉化者"><option value="all">汉化者：全部</option></select>
+        <select id="sel-issue" aria-label="汇总期数"><option value="all">期数：全部</option></select>
         <select id="sel-pan" aria-label="网盘渠道"><option value="all">网盘渠道：全部</option><option value="any">仅含网盘渠道</option><option value="baidu">百度网盘</option><option value="quark">夸克网盘</option><option value="both">双渠道都有</option><option value="none">无网盘标注</option></select>
       </div>
       <div class="filter-row">
@@ -845,6 +945,12 @@ window.HANHUA_OVERRIDES = {"version":1,"generatedAt":"2026-11-26T14:18:31.791Z",
   var LS_CUSTOM = "hanhua.custom.v1";
   var LS_LIVE = "hanhua.live.v1";
   var LS_THEME = "hanhua.theme.v1";
+  // 临时网盘链接：服务端 24 小时 TTL；无后端时降级为本机 localStorage，同样自动过期
+  var LS_LINKS = "hanhua.links.v1";
+  var LINK_TTL_MS = 24 * 60 * 60 * 1000;
+  var LINK_ENDPOINT = "_sync/cpanel-links.php";
+  var linkMode = "local", linkAdmin = false, linkConfigured = true;
+  var linkItems = [];
 
   var SOURCES = DATA.sources.slice();
   (Array.isArray(AUTO.sources) ? AUTO.sources : []).forEach(function (s) {
@@ -870,7 +976,7 @@ window.HANHUA_OVERRIDES = {"version":1,"generatedAt":"2026-11-26T14:18:31.791Z",
 
   var state = {
     q: "", kind: "all", ai: "all", range: "all", sort: "date-desc", pan: "all",
-    platforms: new Set(), source: "", view: "cards"
+    author: "", issue: "", platforms: new Set(), source: "", view: "cards"
   };
 
   var items = [];
@@ -957,6 +1063,7 @@ window.HANHUA_OVERRIDES = {"version":1,"generatedAt":"2026-11-26T14:18:31.791Z",
       u: String(raw.u || ""),
       dl: String(raw.dl || ""),
       note: String(raw.note || ""),
+      issue: /^\d{1,4}$/.test(String(raw.issue || "")) ? String(raw.issue) : "",
       auto: raw.auto === true,
       confidence: typeof raw.confidence === "number" ? raw.confidence : null,
       firstSeen: String(raw.firstSeen || ""),
@@ -1012,7 +1119,7 @@ window.HANHUA_OVERRIDES = {"version":1,"generatedAt":"2026-11-26T14:18:31.791Z",
     }) : [];
     var out = items.filter(function (it) {
       if (groups.length) {
-        var hay = [it.n, it.g, it.v, it.note, it.p, srcName(it.src)].join(" ").toLowerCase();
+        var hay = [it.n, it.g, it.v, it.note, it.p, it.issue ? "第" + it.issue + "期" : "", srcName(it.src)].join(" ").toLowerCase();
         var matched = groups.every(function (g) {
           return g.some(function (t) { return hay.indexOf(t) >= 0; });
         });
@@ -1024,6 +1131,8 @@ window.HANHUA_OVERRIDES = {"version":1,"generatedAt":"2026-11-26T14:18:31.791Z",
       if (state.ai === "no" && it.ai !== false) return false;
       if (state.ai === "unknown" && it.ai != null) return false;
       if (state.platforms.size && !state.platforms.has(it.p)) return false;
+      if (state.author && it.g !== state.author) return false;
+      if (state.issue && it.issue !== state.issue) return false;
       if (state.source && it.src !== state.source) return false;
       if (state.pan !== "all") {
         var hb = it.pan.indexOf("百度网盘") >= 0, hq = it.pan.indexOf("夸克网盘") >= 0;
@@ -1084,6 +1193,29 @@ window.HANHUA_OVERRIDES = {"version":1,"generatedAt":"2026-11-26T14:18:31.791Z",
     $("platform-chips").innerHTML = html;
     $("platform-list").innerHTML = keys.map(function (k) { return '<option value="' + esc(k) + '">'; }).join("");
   }
+  /** 借鉴 DAT 站的浏览方式：按汉化者 / 汇总期数快速收敛结果 */
+  function renderAuthorFilter() {
+    var counts = {};
+    items.forEach(function (it) { if (it.g) counts[it.g] = (counts[it.g] || 0) + 1; });
+    var keys = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b, "zh-Hans-CN"); });
+    var cur = state.author;
+    $("sel-author").innerHTML = '<option value="all">汉化者：全部</option>' + keys.map(function (k) {
+      return '<option value="' + esc(k) + '">' + esc(k) + " (" + counts[k] + ")</option>";
+    }).join("");
+    if (cur && counts[cur]) $("sel-author").value = cur;
+    else state.author = "", $("sel-author").value = "all";
+  }
+  function renderIssueFilter() {
+    var set = {};
+    items.forEach(function (it) { if (it.issue) set[it.issue] = 1; });
+    var keys = Object.keys(set).sort(function (a, b) { return Number(b) - Number(a); });
+    var cur = state.issue;
+    $("sel-issue").innerHTML = '<option value="all">期数：全部</option>' + (keys.length
+      ? keys.map(function (k) { return '<option value="' + esc(k) + '">第 ' + esc(k) + " 期</option>"; }).join("")
+      : '<option value="" disabled>暂无期数信息</option>');
+    if (cur && set[cur]) $("sel-issue").value = cur;
+    else state.issue = "", $("sel-issue").value = "all";
+  }
   function renderSourceFilter() {
     var row = $("source-filter-row");
     if (!state.source) { row.hidden = true; return; }
@@ -1137,6 +1269,7 @@ window.HANHUA_OVERRIDES = {"version":1,"generatedAt":"2026-11-26T14:18:31.791Z",
     if (it.auto) tags += '<span class="tag tag-auto">AUTO</span>';
     if (it.ai === true) tags += '<span class="tag tag-ai">AI 辅助</span>';
     if (it.v) tags += '<span class="tag tag-ver">' + esc(it.v) + "</span>";
+    if (it.issue) tags += '<span class="tag tag-ver">第' + esc(it.issue) + "期</span>";
     tags += panBadge(it);
     var second = it.dl
       ? '<a href="' + safeUrl(it.dl) + '" target="_blank" rel="noopener noreferrer">补丁 ↗</a>'
@@ -1166,7 +1299,7 @@ window.HANHUA_OVERRIDES = {"version":1,"generatedAt":"2026-11-26T14:18:31.791Z",
       var rows = groups[k].map(function (it) {
         return '<div class="tl-item" data-detail="' + it._id + '">' +
           '<span class="tl-date">' + esc(dateLabel(it)) + "</span>" + badge(it.p) +
-          '<span class="tl-name">' + esc(it.n) + '<span class="tl-sub">' + esc(it.g || "汉化者未标注") + (it.v ? " · " + esc(it.v) : "") + (it.ai === true ? " · AI 辅助" : "") + "</span></span>" +
+          '<span class="tl-name">' + esc(it.n) + '<span class="tl-sub">' + esc(it.g || "汉化者未标注") + (it.issue ? " · 第" + esc(it.issue) + "期" : "") + (it.v ? " · " + esc(it.v) : "") + (it.ai === true ? " · AI 辅助" : "") + "</span></span>" +
           '<span class="tl-link">' + esc(srcName(it.src)) + " ↗</span></div>";
       }).join("");
       return '<div class="tl-month"><b>' + esc(label) + "</b><span>" + groups[k].length + " 条</span></div>" + rows;
@@ -1176,7 +1309,7 @@ window.HANHUA_OVERRIDES = {"version":1,"generatedAt":"2026-11-26T14:18:31.791Z",
     var rows = list.map(function (it) {
       return '<tr data-detail="' + it._id + '">' +
         '<td class="mono">' + esc(dateLabel(it)) + "</td><td>" + badge(it.p) + "</td>" +
-        '<td class="name">' + esc(it.n) + (it.auto ? ' <span class="tag tag-auto">AUTO</span>' : "") + "</td><td>" + esc(it.g || "—") + "</td>" +
+        '<td class="name">' + esc(it.n) + (it.issue ? ' <span class="tag tag-ver">第' + esc(it.issue) + '期</span>' : "") + (it.auto ? ' <span class="tag tag-auto">AUTO</span>' : "") + "</td><td>" + esc(it.g || "—") + "</td>" +
         '<td class="mono">' + esc(it.v || "—") + "</td>" +
         "<td>" + (it.ai === true ? '<span class="tag tag-ai">AI</span>' : it.ai === false ? '<span class="tag">人工</span>' : '<span class="tag">未标注</span>') + "</td>" +
         '<td class="mono">' + esc(srcName(it.src)) + "</td>" +
@@ -1207,6 +1340,7 @@ window.HANHUA_OVERRIDES = {"version":1,"generatedAt":"2026-11-26T14:18:31.791Z",
         "<dt>平台</dt><dd>" + esc(it.p) + "</dd>" +
         "<dt>汉化者</dt><dd>" + esc(it.g || "未标注") + "</dd>" +
         "<dt>版本</dt><dd>" + esc(it.v || "未标注") + "</dd>" +
+        "<dt>汇总期数</dt><dd>" + (it.issue ? "第 " + esc(it.issue) + " 期" : "未标注") + "</dd>" +
         "<dt>AI 参与</dt><dd>" + esc(aiLabel(it.ai)) + "</dd>" +
         "<dt>网盘渠道</dt><dd>" + esc(panText(it)) + "</dd>" +
         "<dt>采集方式</dt><dd>" + (it.auto ? "定时自动抓取" + (it.firstSeen ? "（首次收录 " + esc(it.firstSeen) + "）" : "") + (it.confidence != null ? " · 置信度 " + it.confidence : "") : "人工整理快照 / 本机录入") + "</dd>" +
@@ -1339,9 +1473,10 @@ window.HANHUA_OVERRIDES = {"version":1,"generatedAt":"2026-11-26T14:18:31.791Z",
   }
   function resetAll() {
     state.q = ""; state.kind = "all"; state.ai = "all"; state.range = "all"; state.pan = "all";
-    state.sort = "date-desc"; state.platforms.clear(); state.source = "";
+    state.author = ""; state.issue = ""; state.sort = "date-desc"; state.platforms.clear(); state.source = "";
     $("q").value = ""; $("q-clear").hidden = true;
-    $("sel-kind").value = "all"; $("sel-ai").value = "all"; $("sel-range").value = "all"; $("sel-sort").value = "date-desc"; $("sel-pan").value = "all";
+    $("sel-kind").value = "all"; $("sel-ai").value = "all"; $("sel-range").value = "all"; $("sel-sort").value = "date-desc";
+    $("sel-pan").value = "all"; $("sel-author").value = "all"; $("sel-issue").value = "all";
     renderPlatformChips(); render();
   }
 
@@ -1365,6 +1500,43 @@ window.HANHUA_OVERRIDES = {"version":1,"generatedAt":"2026-11-26T14:18:31.791Z",
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     toast("已导出 " + payload.items.length + " 条索引");
   }
+  function xmlEsc(v) {
+    return String(v == null ? "" : v)
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+  }
+  /** 借鉴 dat.emugif.com 的 DAT 思路：导出可检索的元数据，不导出 ROM / 下载信息 */
+  function exportDat() {
+    var list = filtered();
+    var out = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      "<!-- 复古汉化发布台索引 DAT：仅元数据与发布页，不含 ROM / ISO / 网盘链接 -->",
+      '<softwarelist name="hanhua-hub" description="' + xmlEsc("Retro Localization Hub " + AS_OF) + '">'
+    ];
+    list.forEach(function (it, i) {
+      out.push('  <software name="HH' + String(i + 1).padStart(5, "0") + '">');
+      out.push("    <description>" + xmlEsc(it.n) + "</description>");
+      out.push("    <year>" + xmlEsc((it.d || "").slice(0, 4)) + "</year>");
+      out.push("    <publisher>" + xmlEsc(it.g || "未标注") + "</publisher>");
+      out.push("    <platform>" + xmlEsc(it.p) + "</platform>");
+      if (it.d) out.push('    <release date="' + xmlEsc(it.d) + '" type="' + xmlEsc(it.t || "unknown") + '"/>');
+      if (it.issue) out.push('    <info name="issue" value="' + xmlEsc(it.issue) + '"/>');
+      if (it.v) out.push('    <info name="version" value="' + xmlEsc(it.v) + '"/>');
+      out.push('    <info name="source" value="' + xmlEsc(srcName(it.src)) + '"/>');
+      out.push('    <info name="page" value="' + xmlEsc(it.u) + '"/>');
+      if (it.note) out.push('    <info name="note" value="' + xmlEsc(it.note.slice(0, 160)) + '"/>');
+      out.push("  </software>");
+    });
+    out.push("</softwarelist>");
+    var blob = new Blob([out.join("\n")], { type: "application/xml;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "hanhua-dat-" + AS_OF + ".dat";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    toast("已导出 DAT（" + list.length + " 条元数据）");
+  }
   function importJson(file) {
     var reader = new FileReader();
     reader.onload = function () {
@@ -1385,11 +1557,137 @@ window.HANHUA_OVERRIDES = {"version":1,"generatedAt":"2026-11-26T14:18:31.791Z",
           added++;
         });
         saveCustom(current);
-        rebuild(); renderPlatformChips(); renderSources(); render();
+        rebuild(); renderPlatformChips(); renderAuthorFilter(); renderIssueFilter(); renderSources(); render();
         toast("导入完成，新增 " + added + " 条（重复项已跳过）");
       } catch (e) { toast("导入失败：" + (e.message || "JSON 格式不对")); }
     };
     reader.readAsText(file, "utf-8");
+  }
+
+  /* ---------------------- 临时网盘链接（24 小时自动删除） ---------------------- */
+  function linkTokenGet() {
+    try { return sessionStorage.getItem("hanhua.link.token") || ""; } catch (e) { return ""; }
+  }
+  function linkTokenSet(t) {
+    try { if (t) sessionStorage.setItem("hanhua.link.token", t); else sessionStorage.removeItem("hanhua.link.token"); } catch (e) {}
+  }
+  function validLinkUrl(u) {
+    if (!/^https:\/\/[^\s<>"']+$/i.test(String(u || ""))) return false;
+    var domains = ["pan.baidu.com", "yun.baidu.com", "pan.quark.cn", "quark.cn",
+      "lanzou.com", "lanzou.io", "lanzoui.com", "lanzousee.com", "lanzoux.com",
+      "123pan.com", "123pan.cn", "aliyundrive.com", "alipan.com", "xunlei.com"];
+    try {
+      var h = new URL(u).hostname.toLowerCase();
+      return domains.some(function (d) { return h === d || h.slice(-(d.length + 1)) === "." + d; });
+    } catch (e) { return false; }
+  }
+  function normalizeLink(x) {
+    var exp = Number(x.expiresAt || 0);
+    var created = Number(x.createdAt || 0);
+    // 服务端以秒计数，前端统一用毫秒
+    if (exp && exp < 1e12) exp *= 1000;
+    if (created && created < 1e12) created *= 1000;
+    return {
+      id: String(x.id || ""), n: String(x.n || ""), p: String(x.p || ""),
+      type: String(x.type || "网盘"), url: String(x.url || ""), code: String(x.code || ""),
+      note: String(x.note || ""), createdAt: created, expiresAt: exp
+    };
+  }
+  function loadLocalLinks() {
+    var out = [];
+    try { out = JSON.parse(localStorage.getItem(LS_LINKS) || "[]"); } catch (e) { out = []; }
+    if (!Array.isArray(out)) out = [];
+    var now = Date.now();
+    var kept = out.map(normalizeLink).filter(function (x) { return x.expiresAt > now; });
+    if (kept.length !== out.length) saveLocalLinks(kept);
+    return kept;
+  }
+  function saveLocalLinks(list) {
+    var now = Date.now();
+    var kept = list.map(normalizeLink).filter(function (x) { return x.expiresAt > now; });
+    try { localStorage.setItem(LS_LINKS, JSON.stringify(kept)); } catch (e) { toast("浏览器存储不可用，链接仅在本次会话有效"); }
+  }
+  function ttlText(exp) {
+    var s = Math.max(0, Math.floor((Number(exp) - Date.now()) / 1000));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    return "剩余 " + h + ":" + String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+  }
+  function updateLinkTtls() {
+    var now = Date.now();
+    var expired = false;
+    Array.prototype.forEach.call(document.querySelectorAll("#link-list [data-exp]"), function (el) {
+      var exp = Number(el.dataset.exp || 0);
+      if (exp <= now) { expired = true; return; }
+      el.textContent = ttlText(exp);
+    });
+    if (expired) refreshLinks();
+  }
+  function renderLinks() {
+    var now = Date.now();
+    linkItems = linkItems.filter(function (x) { return x.expiresAt > now; });
+    $("link-count").textContent = (linkMode === "server" ? "服务器模式 · " : "本机模式 · ") + linkItems.length + " 条有效";
+    $("link-empty").hidden = linkItems.length > 0;
+    $("link-list").innerHTML = linkItems.map(function (x) {
+      return '<div class="link-card">' +
+        "<h3>" + esc(x.n) + "</h3>" +
+        '<div class="link-meta">' + badge(x.p || "其他") +
+          '<span class="tag tag-pan">' + esc(x.type) + "</span>" +
+          '<span class="link-ttl" data-exp="' + x.expiresAt + '">' + ttlText(x.expiresAt) + "</span></div>" +
+        (x.code ? '<div class="link-code-row">提取码：<span class="link-code">' + esc(x.code) +
+          '</span> <button type="button" class="link-btn" data-copy="' + esc(x.code) + '">复制</button></div>' : "") +
+        '<a class="link-url" href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(x.url) + " ↗</a>" +
+        (x.note ? '<div class="link-note">' + esc(x.note) + "</div>" : "") +
+        '<div class="link-actions"><span class="link-note">仅供学习交流 · 请合法持有原版</span>' +
+          '<a href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener noreferrer">打开链接 ↗</a>' +
+          (linkAdmin ? '<button type="button" data-del="' + esc(x.id) + '">删除</button>' : "") +
+        "</div></div>";
+    }).join("");
+    $("link-token-row").hidden = linkMode !== "server";
+    var tokenInput = $("link-form").elements.token;
+    tokenInput.placeholder = linkConfigured
+      ? "服务器上 links-token.php 里设置的口令"
+      : "服务器尚未配置口令，录入会被拒绝";
+  }
+  async function refreshLinks() {
+    var token = linkTokenGet();
+    try {
+      var res = await fetch(LINK_ENDPOINT + "?action=list", { cache: "no-store" });
+      if (!res.ok) throw new Error("http " + res.status);
+      var d = await res.json();
+      if (!d || d.ok !== true || d.mode !== "server") throw new Error("bad response");
+      var admin = false;
+      if (token) {
+        try {
+          var r2 = await fetch(LINK_ENDPOINT, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "list", token: token })
+          });
+          var d2 = await r2.json();
+          admin = !!(d2 && d2.ok && d2.admin);
+          if (!admin) linkTokenSet("");
+        } catch (e) { admin = false; }
+      }
+      linkMode = "server";
+      linkAdmin = admin;
+      linkConfigured = !!d.adminConfigured;
+      linkItems = (Array.isArray(d.items) ? d.items : []).map(normalizeLink);
+    } catch (e) {
+      // GitHub Pages / 单文件版 / 尚未上传 PHP：降级为本机临时链接
+      linkMode = "local";
+      linkAdmin = true;
+      linkConfigured = true;
+      linkItems = loadLocalLinks();
+    }
+    renderLinks();
+  }
+  async function linkPost(payload) {
+    var res = await fetch(LINK_ENDPOINT, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    var d = await res.json();
+    if (!d || d.ok !== true) throw new Error((d && d.error) || "操作失败");
+    return d;
   }
 
   /* ------------------------------ 事件绑定 ------------------------------ */
@@ -1400,7 +1698,7 @@ window.HANHUA_OVERRIDES = {"version":1,"generatedAt":"2026-11-26T14:18:31.791Z",
       render();
     });
     $("q-clear").addEventListener("click", function () { $("q").value = ""; state.q = ""; this.hidden = true; render(); });
-    [["sel-kind", "kind"], ["sel-ai", "ai"], ["sel-range", "range"], ["sel-sort", "sort"], ["sel-pan", "pan"]].forEach(function (pair) {
+    [["sel-kind", "kind"], ["sel-ai", "ai"], ["sel-range", "range"], ["sel-sort", "sort"], ["sel-pan", "pan"], ["sel-author", "author"], ["sel-issue", "issue"]].forEach(function (pair) {
       $(pair[0]).addEventListener("change", function (e) { state[pair[1]] = e.target.value; render(); });
     });
     $("platform-chips").addEventListener("click", function (e) {
@@ -1460,12 +1758,89 @@ window.HANHUA_OVERRIDES = {"version":1,"generatedAt":"2026-11-26T14:18:31.791Z",
       var custom = loadCustom();
       custom.push(raw);
       saveCustom(custom);
-      rebuild(); renderPlatformChips(); renderSources(); render();
+      rebuild(); renderPlatformChips(); renderAuthorFilter(); renderIssueFilter(); renderSources(); render();
       this.reset();
       $("modal").hidden = true;
       toast("已录入，条目保存在本机浏览器");
     });
 
+    /* 临时网盘链接：公开只读；录入 / 删除需管理口令（本机模式无需） */
+    $("btn-link-admin").addEventListener("click", function () {
+      var form = $("link-form");
+      form.hidden = !form.hidden;
+      if (!form.hidden) {
+        var t = linkTokenGet();
+        if (t) form.elements.token.value = t;
+        form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+    $("link-cancel").addEventListener("click", function () { $("link-form").hidden = true; });
+    $("link-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var f = new FormData(this);
+      var data = {
+        n: String(f.get("n") || "").trim(), p: String(f.get("p") || "").trim().toUpperCase(),
+        type: String(f.get("type") || "网盘"), url: String(f.get("url") || "").trim(),
+        code: String(f.get("code") || "").trim(), note: String(f.get("note") || "").trim()
+      };
+      if (!data.n) { toast("请填写游戏名"); return; }
+      if (!validLinkUrl(data.url)) { toast("链接必须是常见网盘的 https 地址"); return; }
+      if (linkMode === "server") {
+        var token = String(f.get("token") || "").trim() || linkTokenGet();
+        if (!token) { toast("请填写管理口令"); return; }
+        try {
+          await linkPost(Object.assign({ action: "add", token: token }, data));
+          linkTokenSet(token);
+          linkAdmin = true;
+          toast("已发布，24 小时后自动删除");
+        } catch (err) { toast("发布失败：" + (err.message || "网络错误")); return; }
+      } else {
+        var now = Date.now();
+        linkItems.unshift(Object.assign({
+          id: "L" + now + "-" + Math.random().toString(36).slice(2, 8),
+          createdAt: now, expiresAt: now + LINK_TTL_MS
+        }, data));
+        saveLocalLinks(linkItems);
+        toast("已保存到本机浏览器，24 小时后自动失效");
+      }
+      this.reset();
+      $("link-form").hidden = true;
+      renderLinks();
+    });
+    $("link-list").addEventListener("click", async function (e) {
+      var copy = e.target.closest("[data-copy]");
+      if (copy) {
+        var text = copy.dataset.copy || "";
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
+          else {
+            var ta = document.createElement("textarea");
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            document.execCommand("copy"); ta.remove();
+          }
+          toast("提取码已复制");
+        } catch (err) { toast("复制失败，请手动选取"); }
+        return;
+      }
+      var del = e.target.closest("[data-del]");
+      if (!del) return;
+      if (!linkAdmin) { toast("需要管理口令才能删除"); return; }
+      var id = del.dataset.del;
+      if (linkMode === "server") {
+        var token = linkTokenGet();
+        if (!token) { toast("请先录入一次以验证管理口令"); return; }
+        try {
+          await linkPost({ action: "delete", token: token, id: id });
+          toast("已删除");
+        } catch (err) { toast("删除失败：" + (err.message || "网络错误")); return; }
+      } else {
+        linkItems = linkItems.filter(function (x) { return x.id !== id; });
+        saveLocalLinks(linkItems);
+      }
+      renderLinks();
+    });
+
+    $("btn-dat").addEventListener("click", exportDat);
     $("btn-export").addEventListener("click", exportJson);
     $("btn-import").addEventListener("click", function () { $("file-input").click(); });
     $("file-input").addEventListener("change", function (e) {
@@ -1492,8 +1867,11 @@ window.HANHUA_OVERRIDES = {"version":1,"generatedAt":"2026-11-26T14:18:31.791Z",
     document.getElementById("asof").textContent = "截至 " + AS_OF + (AUTO_ITEMS.length ? " · 含自动抓取 " + AUTO_ITEMS.length + " 条" : "");
     Array.prototype.forEach.call(document.querySelectorAll(".asof-inline"), function (el) { el.textContent = DATA.asOf || AS_OF; });
     $("repo-count").textContent = DATA.repos.length;
-    renderKpis(); renderPlatformChips(); renderSources(); renderAutoPanel(); render();
+    renderKpis(); renderPlatformChips(); renderAuthorFilter(); renderIssueFilter(); renderSources(); renderAutoPanel(); render();
     bind();
+    refreshLinks();
+    setInterval(refreshLinks, 60000);       // 每分钟核对有效期 / 服务端新条目
+    setInterval(updateLinkTtls, 1000);      // 倒计时逐秒更新，到期立即隐藏
     syncGitHub(false);
   }
   init();

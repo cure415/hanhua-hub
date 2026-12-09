@@ -152,6 +152,7 @@ main { position: relative; z-index: 1; max-width: 1360px; margin: 0 auto; paddin
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
 .section-head h2 { font-size: 20px; }
 .section-head p { color: var(--ink-3); font-size: 12.5px; margin-top: 4px; }
+.view-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .view-switch { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; }
 .view-switch button { border: 0; background: transparent; color: var(--ink-2); padding: 6px 12px; border-radius: 7px; font-size: 12.5px; }
 .view-switch button.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); font-weight: 600; }
@@ -373,4 +374,64 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .trend-col { flex: 0 0 34px; }
   .trend-chart { gap: 7px; overflow-x: auto; }
   .drawer { max-width: 92vw; }
+}
+
+/* ==================== 临时网盘链接（24 小时） ==================== */
+.temp-links {
+  margin: 24px 0 30px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.temp-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.temp-notice {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+.link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.link-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--surface-3);
+}
+.link-card h3 { font-size: 15px; margin-bottom: 6px; overflow-wrap: anywhere; }
+.link-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.link-ttl {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 20px;
+}
+.link-code { font-family: var(--mono); font-size: 13px; background: var(--surface-2); padding: 2px 7px; border-radius: 5px; }
+.link-url { display: block; font-size: 12px; color: var(--blue); overflow-wrap: anywhere; margin: 6px 0; }
+.link-note { font-size: 12px; color: var(--ink-3); overflow-wrap: anywhere; }
+.link-actions { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+.link-actions a, .link-actions button { font-size: 12px; border: 0; background: none; padding: 0; color: var(--accent-ink); }
+.link-actions button { color: var(--ink-3); }
+.link-empty { color: var(--ink-3); font-size: 13px; padding: 10px 0; }
+.link-form { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 16px; }
+.link-form .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.link-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-2); min-width: 0; }
+.link-form input, .link-form select {
+  width: 100%; min-width: 0; padding: 7px 9px;
+  border: 1px solid var(--line); border-radius: 7px; background: var(--surface);
+}
+@media (max-width: 640px) {
+  .link-grid { grid-template-columns: 1fr; }
+  .link-form .form-grid { grid-template-columns: 1fr; }
+  .link-form .span2 { grid-column: span 1; }
+  .temp-actions { width: 100%; justify-content: space-between; }
+  .temp-links { padding: 14px; }
 }

@@ -1,0 +1,13 @@
+# cPanel 上传到 _sync/ 后请把本文件改名为 .htaccess
+# 目的：禁止访客直接读取临时链接存储、口令配置与同步日志
+<IfModule mod_authz_core.c>
+  <FilesMatch "^(links-data\.json|links-data\.json\.tmp|links-token\.php|sync\.log|last-sync\.json)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  <FilesMatch "^(links-data\.json|links-data\.json\.tmp|links-token\.php|sync\.log|last-sync\.json)$">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>

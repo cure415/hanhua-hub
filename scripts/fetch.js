@@ -170,7 +170,7 @@ async function runBili(s) {
       if (html.indexOf("<h3") >= 0) break;
     }
     if (!html || html.indexOf("<h3") < 0) { log("  ! 正文不可读：" + f.title); continue; }
-    const parsed = P.parseBiliOpus(html, { src: s.id, url: f.url, date: f.date });
+    const parsed = P.parseBiliOpus(html, { src: s.id, url: f.url, date: f.date, issue: f.issue });
     log("  · " + f.title + " → " + parsed.length + " 条");
     items = items.concat(parsed);
     markSeen(f.url, { count: parsed.length, title: f.title });

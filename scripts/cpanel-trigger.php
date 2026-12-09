@@ -14,8 +14,12 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
 
 $GLOBALS['HANHUA_SILENT'] = true; // 不把日志打到网页输出里
 require_once __DIR__ . '/sync.php';
+require_once __DIR__ . '/cpanel-links.php'; // 只引入函数，不会输出（本文件才是入口）
 
 const MIN_INTERVAL = 10800; // 3 小时（秒）
+
+// 每次页面访问都顺手清理过期的临时网盘链接（24 小时 TTL），成本极低
+$linksPurged = hanhuaLinksPurge();
 
 /**
  * 当前数据版本：取 auto-data.js 的修改时间（秒）。
@@ -49,6 +53,7 @@ if ($last > 0 && $age < MIN_INTERVAL) {
         'nextIn'      => MIN_INTERVAL - $age,
         'lastRun'     => date('c', $last),
         'version'     => dataVersion(),
+        'linksPurged' => $linksPurged,
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -57,11 +62,12 @@ if ($last > 0 && $age < MIN_INTERVAL) {
 $result = hanhuaSync(CORE_FILES);
 
 if (!empty($result['error']) && $result['error'] === 'busy') {
-    echo json_encode(['status' => 'busy', 'message' => '已有同步任务在运行'], JSON_UNESCAPED_UNICODE);
+    echo json_encode(['status' => 'busy', 'message' => '已有同步任务在运行', 'linksPurged' => $linksPurged, 'version' => dataVersion()], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
 echo json_encode(array_merge([
     'status'  => $result['failed'] > 0 ? 'partial' : 'ok',
     'version' => dataVersion(),   // 同步后重新取，确保前端拿到的是新文件的时间戳
+    'linksPurged' => $linksPurged,
 ], $result), JSON_UNESCAPED_UNICODE);

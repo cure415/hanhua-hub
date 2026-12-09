@@ -8,7 +8,7 @@
 const L = require("./lib");
 const {
   tidy, cleanName, textOf, linesOf, toISODate, detectAI, detectVersion,
-  detectPlatform, safeIndexUrl, sanitizeNote, absoluteUrl, scoreItem, validItem
+  detectPlatform, safeIndexUrl, sanitizeNote, absoluteUrl, extractIssue, scoreItem, validItem
 } = L;
 
 const BAD_FORUM_LINE = /发表于|最后由|编辑|版权|登录|注册|回复|引用|举报|积分|威望|沙发|板凳|楼层|禁止|免责|谢谢|感谢以下|提取码|pan\.|http|www\.|Powered|Discuz|Archiver|返回列表|上一页|下一页|只看该作者|复制链接|当前离线|设为首页|快捷导航|汉化游戏更新日志|统计（|建议大家到|本信息根据|完整模拟器汉化游戏信息|APP下载|夸克链接|百度链接|热门游戏|专区|导航|点此|点击|收藏|社区|论坛首页|Processed in|queries|second\(s\)|Gzip|页面执行/;
@@ -38,6 +38,8 @@ function baseItem(raw, ctx) {
     src: raw.src || "", u: safeIndexUrl(raw.u), dl: "",
     note: sanitizeNote(tidy(raw.note || "").slice(0, 220))
   };
+  const issue = extractIssue(raw.issue);
+  if (issue) it.issue = issue;
   if (it.d && !it.t) it.t = "pub";
   if (!it.d) it.t = "";
   it.confidence = scoreItem(it, ctx || {});
@@ -65,6 +67,7 @@ function parseBiliFeed(json) {
       id: id,
       rid: (it.basic || {}).rid_str || "",
       title: title,
+      issue: extractIssue(title),
       date: td ? toISODate(td) : tsToDate(author.pub_ts),
       url: "https://www.bilibili.com/opus/" + id
     });
@@ -127,7 +130,7 @@ function parseBiliOpus(html, meta) {
     const item = baseItem({
       n: n, p: p, d: date || meta.date || "", t: date ? "pub" : "list",
       g: g, ai: ai, v: detectVersion(heading + " " + secText.slice(0, 600)),
-      k: "release", src: meta.src, u: u, note: note
+      k: "release", src: meta.src, u: u, note: note, issue: meta.issue || ""
     }, { permalink: !!vm, explicitPlatform: explicit });
     if (item) out.push(item);
   });
@@ -147,6 +150,7 @@ function parseBiliArticles(json) {
     const td = (title.match(/(20\d{2}-\d{1,2}-\d{1,2})/) || [])[1];
     out.push({
       id: String(a.id), rid: String(a.id), title: title,
+      issue: extractIssue(title),
       date: td ? toISODate(td) : tsToDate(a.publish_time),
       url: "https://www.bilibili.com/read/cv" + a.id
     });

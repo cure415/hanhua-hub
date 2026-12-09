@@ -17,6 +17,11 @@ hanhua-hub · cPanel 自动同步 · 免费版（无 Cron）安装说明
    - public_html/_sync/trigger.php     ← 新增
    - public_html/_sync/安装说明.txt
    - public_html/styles.css              ← 覆盖！只读规则 + 手机适配都在这个文件
+   - public_html/app.js                  ← 覆盖！临时链接 / 期数 / DAT 导出都在这里
+   - public_html/_sync/cpanel-links.php  ← 新增：24 小时临时链接接口
+   - public_html/_sync/trigger.php       ← 覆盖：顺手清理过期链接
+   - public_html/_sync/links-token.php   ← 新增：请把 CHANGE_ME 改成自己的口令
+   - public_html/_sync/.htaccess         ← 把 _sync-htaccess.txt 改名而来，禁止直读数据
 3. 确认目录结构正确：public_html/index.html、public_html/styles.css 和
    public_html/_sync/trigger.php 都存在（如果解压后多套了一层文件夹，把里面的
    内容剪到 public_html 下）
@@ -31,6 +36,23 @@ hanhua-hub · cPanel 自动同步 · 免费版（无 Cron）安装说明
    修复了手机上点「详情 / 发布页 / 来源」后内容跑到屏幕外的问题。原因是趋势图
    的月份列、详情抽屉和卡片网格把页面撑宽了。现已在窄屏下改为：趋势图独立横滑、
    卡片单列、详情抽屉全屏、长文本自动换行，页面不再横向溢出。
+
+★ 本版新增三：临时网盘链接（24 小时自动删除）
+   首页索引上方新增「临时网盘链接 · 24 小时」板块。抓取器仍然不采链接/提取码；
+   这里只用于你在原发布页核对后手动补录，仅限学习交流，请合法持有原版游戏。
+   - 每条链接 24 小时后自动失效；list / purge / 每次首页访问都会清理过期条目
+   - 公开访客只能看有效期内条目、点开链接、复制提取码；无法录入或删除
+   - 录入/删除需要管理口令：编辑 _sync/links-token.php，把 CHANGE_ME 改成
+     至少 8 位随机字符串（别用常见词）。口令只存在你浏览器的本次会话里
+   - 数据存 _sync/links-data.json；务必把 _sync-htaccess.txt 改名为 .htaccess
+     一起上传，避免访客直接下载数据文件
+   - 若接口不可用（GitHub Pages / 本地打开），自动降级成当前浏览器的
+     localStorage，同样 24 小时过期；页面会显示「服务器模式 / 本机模式」
+
+★ 本版新增四：借鉴 dat.emugif.com 的浏览能力
+   - B站汇总标题里的「第N期 / No.N / #N」解析为汇总期数，新增期数下拉筛选
+   - 新增汉化者下拉筛选（按条目数排序）
+   - 索引区「DAT ↥」按钮导出当前筛选结果的 DAT/XML 元数据，不含 ROM/链接
 
 ----------------------------------------------------------------------------
 二、验证是否生效
@@ -95,4 +117,18 @@ Q：本地做了数据修正并推送到 GitHub，线上会同步吗？
 A：访问触发只同步 4 个核心数据文件，不含 overrides.js。如需同步修正，
    用 cron 跑完整 sync.php，或手动在 sync.php 的 CORE_FILES 里加上
    'overrides.js' 和 'data/overrides.json'。
+
+Q：临时链接为什么 24 小时就没了？能改时长吗？
+A：这是刻意设计：这类信息只做短期学习交流，不进入长期索引。服务端写死
+   LINK_TTL=86400（秒）；确需调整可编辑 cpanel-links.php 顶部的常量，
+   但请自行评估合规风险。
+
+Q：录入时提示「服务器尚未配置管理口令」？
+A：说明 _sync/links-token.php 不存在或还是 CHANGE_ME。用文件管理器编辑它，
+   填一个至少 8 位随机字符串保存即可；也可用环境变量 HANHUA_LINK_TOKEN。
+   改完后刷新页面，重新点「⚙ 管理」输入新口令。
+
+Q：访客能看到我填的提取码吗？
+A：能，且在有效期内可见——这是这个功能的目的。访客没有管理口令，
+   看不到删除按钮，也无法新增条目。口令只在你的浏览器会话里，不写进数据文件。
 ============================================================================

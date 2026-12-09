@@ -32,6 +32,8 @@ ok(L.detectAI("CLARK.H&killllme&阿刃") === null, "AI 关键词不做子串误�
 ok(L.detectAI("全程使用GPT-6.1 SOL进行汉化") === true, "GPT 汉化标注为 AI 辅助");
 ok(L.safeIndexUrl("https://pan.baidu.com/s/abcd") === "", "网盘直链被拒绝");
 ok(L.sanitizeNote("链接: https://pan.baidu.com/s/1abc?pwd=xyz 提取码: xyz").indexOf("pan.baidu") < 0, "备注里的网盘链接被抹掉");
+ok(L.extractIssue("2026-11-25 汉化情报汇总 第123期") === "123", "汇总标题里的期数被识别");
+ok(L.extractIssue("汉化情报汇总 No.77") === "77" && L.extractIssue("2026-11-25 汇总") === "", "期数识别兼容 No. 且不误读日期");
 section("网盘渠道情报（只记渠道名）");
 ok(L.detectPanChannels("通过网盘分享的文件：XXX https://pan.baidu.com/s/1abc 提取码 abcd").join() === "百度网盘", "百度网盘渠道被识别");
 ok(L.detectPanChannels("夸克网盘链接 https://pan.quark.cn/s/def").join() === "夸克网盘", "夸克网盘渠道被识别");
@@ -72,6 +74,11 @@ ok(bili[0].g === "斑鳩さつき", "汉化发布者字段被提取");
 ok(/bilibili\.com\/video\/BV/.test(bili[0].u), "原始视频地址作为发布页");
 ok(bili.every(function (x) { return x.confidence >= 0.9; }), "带原始地址的条目置信度足够");
 ok(!has(bili, function (x) { return /pan\.baidu|提取码/.test(x.note); }), "视频简介里的网盘链接不进索引");
+const biliIssue = P.parseBiliOpus(F("bili-opus.html"), {
+  src: "bili-daily", url: "https://www.bilibili.com/opus/1274688393042722840",
+  date: "2026-11-25", issue: "128"
+});
+ok(biliIssue.length > 0 && biliIssue.every(function (x) { return x.issue === "128"; }), "汇总期数写入每条自动条目");
 
 /* ------------------------------ 资讯站 ------------------------------ */
 section("全游网「汉化情报」栏目");

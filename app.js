@@ -14,6 +14,12 @@
   var LS_CUSTOM = "hanhua.custom.v1";
   var LS_LIVE = "hanhua.live.v1";
   var LS_THEME = "hanhua.theme.v1";
+  // 临时网盘链接：服务端 24 小时 TTL；无后端时降级为本机 localStorage，同样自动过期
+  var LS_LINKS = "hanhua.links.v1";
+  var LINK_TTL_MS = 24 * 60 * 60 * 1000;
+  var LINK_ENDPOINT = "_sync/cpanel-links.php";
+  var linkMode = "local", linkAdmin = false, linkConfigured = true;
+  var linkItems = [];
 
   var SOURCES = DATA.sources.slice();
   (Array.isArray(AUTO.sources) ? AUTO.sources : []).forEach(function (s) {
@@ -39,7 +45,7 @@
 
   var state = {
     q: "", kind: "all", ai: "all", range: "all", sort: "date-desc", pan: "all",
-    platforms: new Set(), source: "", view: "cards"
+    author: "", issue: "", platforms: new Set(), source: "", view: "cards"
   };
 
   var items = [];
@@ -126,6 +132,7 @@
       u: String(raw.u || ""),
       dl: String(raw.dl || ""),
       note: String(raw.note || ""),
+      issue: /^\d{1,4}$/.test(String(raw.issue || "")) ? String(raw.issue) : "",
       auto: raw.auto === true,
       confidence: typeof raw.confidence === "number" ? raw.confidence : null,
       firstSeen: String(raw.firstSeen || ""),
@@ -181,7 +188,7 @@
     }) : [];
     var out = items.filter(function (it) {
       if (groups.length) {
-        var hay = [it.n, it.g, it.v, it.note, it.p, srcName(it.src)].join(" ").toLowerCase();
+        var hay = [it.n, it.g, it.v, it.note, it.p, it.issue ? "第" + it.issue + "期" : "", srcName(it.src)].join(" ").toLowerCase();
         var matched = groups.every(function (g) {
           return g.some(function (t) { return hay.indexOf(t) >= 0; });
         });
@@ -193,6 +200,8 @@
       if (state.ai === "no" && it.ai !== false) return false;
       if (state.ai === "unknown" && it.ai != null) return false;
       if (state.platforms.size && !state.platforms.has(it.p)) return false;
+      if (state.author && it.g !== state.author) return false;
+      if (state.issue && it.issue !== state.issue) return false;
       if (state.source && it.src !== state.source) return false;
       if (state.pan !== "all") {
         var hb = it.pan.indexOf("百度网盘") >= 0, hq = it.pan.indexOf("夸克网盘") >= 0;
@@ -253,6 +262,29 @@
     $("platform-chips").innerHTML = html;
     $("platform-list").innerHTML = keys.map(function (k) { return '<option value="' + esc(k) + '">'; }).join("");
   }
+  /** 借鉴 DAT 站的浏览方式：按汉化者 / 汇总期数快速收敛结果 */
+  function renderAuthorFilter() {
+    var counts = {};
+    items.forEach(function (it) { if (it.g) counts[it.g] = (counts[it.g] || 0) + 1; });
+    var keys = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b, "zh-Hans-CN"); });
+    var cur = state.author;
+    $("sel-author").innerHTML = '<option value="all">汉化者：全部</option>' + keys.map(function (k) {
+      return '<option value="' + esc(k) + '">' + esc(k) + " (" + counts[k] + ")</option>";
+    }).join("");
+    if (cur && counts[cur]) $("sel-author").value = cur;
+    else state.author = "", $("sel-author").value = "all";
+  }
+  function renderIssueFilter() {
+    var set = {};
+    items.forEach(function (it) { if (it.issue) set[it.issue] = 1; });
+    var keys = Object.keys(set).sort(function (a, b) { return Number(b) - Number(a); });
+    var cur = state.issue;
+    $("sel-issue").innerHTML = '<option value="all">期数：全部</option>' + (keys.length
+      ? keys.map(function (k) { return '<option value="' + esc(k) + '">第 ' + esc(k) + " 期</option>"; }).join("")
+      : '<option value="" disabled>暂无期数信息</option>');
+    if (cur && set[cur]) $("sel-issue").value = cur;
+    else state.issue = "", $("sel-issue").value = "all";
+  }
   function renderSourceFilter() {
     var row = $("source-filter-row");
     if (!state.source) { row.hidden = true; return; }
@@ -306,6 +338,7 @@
     if (it.auto) tags += '<span class="tag tag-auto">AUTO</span>';
     if (it.ai === true) tags += '<span class="tag tag-ai">AI 辅助</span>';
     if (it.v) tags += '<span class="tag tag-ver">' + esc(it.v) + "</span>";
+    if (it.issue) tags += '<span class="tag tag-ver">第' + esc(it.issue) + "期</span>";
     tags += panBadge(it);
     var second = it.dl
       ? '<a href="' + safeUrl(it.dl) + '" target="_blank" rel="noopener noreferrer">补丁 ↗</a>'
@@ -335,7 +368,7 @@
       var rows = groups[k].map(function (it) {
         return '<div class="tl-item" data-detail="' + it._id + '">' +
           '<span class="tl-date">' + esc(dateLabel(it)) + "</span>" + badge(it.p) +
-          '<span class="tl-name">' + esc(it.n) + '<span class="tl-sub">' + esc(it.g || "汉化者未标注") + (it.v ? " · " + esc(it.v) : "") + (it.ai === true ? " · AI 辅助" : "") + "</span></span>" +
+          '<span class="tl-name">' + esc(it.n) + '<span class="tl-sub">' + esc(it.g || "汉化者未标注") + (it.issue ? " · 第" + esc(it.issue) + "期" : "") + (it.v ? " · " + esc(it.v) : "") + (it.ai === true ? " · AI 辅助" : "") + "</span></span>" +
           '<span class="tl-link">' + esc(srcName(it.src)) + " ↗</span></div>";
       }).join("");
       return '<div class="tl-month"><b>' + esc(label) + "</b><span>" + groups[k].length + " 条</span></div>" + rows;
@@ -345,7 +378,7 @@
     var rows = list.map(function (it) {
       return '<tr data-detail="' + it._id + '">' +
         '<td class="mono">' + esc(dateLabel(it)) + "</td><td>" + badge(it.p) + "</td>" +
-        '<td class="name">' + esc(it.n) + (it.auto ? ' <span class="tag tag-auto">AUTO</span>' : "") + "</td><td>" + esc(it.g || "—") + "</td>" +
+        '<td class="name">' + esc(it.n) + (it.issue ? ' <span class="tag tag-ver">第' + esc(it.issue) + '期</span>' : "") + (it.auto ? ' <span class="tag tag-auto">AUTO</span>' : "") + "</td><td>" + esc(it.g || "—") + "</td>" +
         '<td class="mono">' + esc(it.v || "—") + "</td>" +
         "<td>" + (it.ai === true ? '<span class="tag tag-ai">AI</span>' : it.ai === false ? '<span class="tag">人工</span>' : '<span class="tag">未标注</span>') + "</td>" +
         '<td class="mono">' + esc(srcName(it.src)) + "</td>" +
@@ -376,6 +409,7 @@
         "<dt>平台</dt><dd>" + esc(it.p) + "</dd>" +
         "<dt>汉化者</dt><dd>" + esc(it.g || "未标注") + "</dd>" +
         "<dt>版本</dt><dd>" + esc(it.v || "未标注") + "</dd>" +
+        "<dt>汇总期数</dt><dd>" + (it.issue ? "第 " + esc(it.issue) + " 期" : "未标注") + "</dd>" +
         "<dt>AI 参与</dt><dd>" + esc(aiLabel(it.ai)) + "</dd>" +
         "<dt>网盘渠道</dt><dd>" + esc(panText(it)) + "</dd>" +
         "<dt>采集方式</dt><dd>" + (it.auto ? "定时自动抓取" + (it.firstSeen ? "（首次收录 " + esc(it.firstSeen) + "）" : "") + (it.confidence != null ? " · 置信度 " + it.confidence : "") : "人工整理快照 / 本机录入") + "</dd>" +
@@ -508,9 +542,10 @@
   }
   function resetAll() {
     state.q = ""; state.kind = "all"; state.ai = "all"; state.range = "all"; state.pan = "all";
-    state.sort = "date-desc"; state.platforms.clear(); state.source = "";
+    state.author = ""; state.issue = ""; state.sort = "date-desc"; state.platforms.clear(); state.source = "";
     $("q").value = ""; $("q-clear").hidden = true;
-    $("sel-kind").value = "all"; $("sel-ai").value = "all"; $("sel-range").value = "all"; $("sel-sort").value = "date-desc"; $("sel-pan").value = "all";
+    $("sel-kind").value = "all"; $("sel-ai").value = "all"; $("sel-range").value = "all"; $("sel-sort").value = "date-desc";
+    $("sel-pan").value = "all"; $("sel-author").value = "all"; $("sel-issue").value = "all";
     renderPlatformChips(); render();
   }
 
@@ -534,6 +569,43 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     toast("已导出 " + payload.items.length + " 条索引");
   }
+  function xmlEsc(v) {
+    return String(v == null ? "" : v)
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+  }
+  /** 借鉴 dat.emugif.com 的 DAT 思路：导出可检索的元数据，不导出 ROM / 下载信息 */
+  function exportDat() {
+    var list = filtered();
+    var out = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      "<!-- 复古汉化发布台索引 DAT：仅元数据与发布页，不含 ROM / ISO / 网盘链接 -->",
+      '<softwarelist name="hanhua-hub" description="' + xmlEsc("Retro Localization Hub " + AS_OF) + '">'
+    ];
+    list.forEach(function (it, i) {
+      out.push('  <software name="HH' + String(i + 1).padStart(5, "0") + '">');
+      out.push("    <description>" + xmlEsc(it.n) + "</description>");
+      out.push("    <year>" + xmlEsc((it.d || "").slice(0, 4)) + "</year>");
+      out.push("    <publisher>" + xmlEsc(it.g || "未标注") + "</publisher>");
+      out.push("    <platform>" + xmlEsc(it.p) + "</platform>");
+      if (it.d) out.push('    <release date="' + xmlEsc(it.d) + '" type="' + xmlEsc(it.t || "unknown") + '"/>');
+      if (it.issue) out.push('    <info name="issue" value="' + xmlEsc(it.issue) + '"/>');
+      if (it.v) out.push('    <info name="version" value="' + xmlEsc(it.v) + '"/>');
+      out.push('    <info name="source" value="' + xmlEsc(srcName(it.src)) + '"/>');
+      out.push('    <info name="page" value="' + xmlEsc(it.u) + '"/>');
+      if (it.note) out.push('    <info name="note" value="' + xmlEsc(it.note.slice(0, 160)) + '"/>');
+      out.push("  </software>");
+    });
+    out.push("</softwarelist>");
+    var blob = new Blob([out.join("\n")], { type: "application/xml;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "hanhua-dat-" + AS_OF + ".dat";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    toast("已导出 DAT（" + list.length + " 条元数据）");
+  }
   function importJson(file) {
     var reader = new FileReader();
     reader.onload = function () {
@@ -554,11 +626,137 @@
           added++;
         });
         saveCustom(current);
-        rebuild(); renderPlatformChips(); renderSources(); render();
+        rebuild(); renderPlatformChips(); renderAuthorFilter(); renderIssueFilter(); renderSources(); render();
         toast("导入完成，新增 " + added + " 条（重复项已跳过）");
       } catch (e) { toast("导入失败：" + (e.message || "JSON 格式不对")); }
     };
     reader.readAsText(file, "utf-8");
+  }
+
+  /* ---------------------- 临时网盘链接（24 小时自动删除） ---------------------- */
+  function linkTokenGet() {
+    try { return sessionStorage.getItem("hanhua.link.token") || ""; } catch (e) { return ""; }
+  }
+  function linkTokenSet(t) {
+    try { if (t) sessionStorage.setItem("hanhua.link.token", t); else sessionStorage.removeItem("hanhua.link.token"); } catch (e) {}
+  }
+  function validLinkUrl(u) {
+    if (!/^https:\/\/[^\s<>"']+$/i.test(String(u || ""))) return false;
+    var domains = ["pan.baidu.com", "yun.baidu.com", "pan.quark.cn", "quark.cn",
+      "lanzou.com", "lanzou.io", "lanzoui.com", "lanzousee.com", "lanzoux.com",
+      "123pan.com", "123pan.cn", "aliyundrive.com", "alipan.com", "xunlei.com"];
+    try {
+      var h = new URL(u).hostname.toLowerCase();
+      return domains.some(function (d) { return h === d || h.slice(-(d.length + 1)) === "." + d; });
+    } catch (e) { return false; }
+  }
+  function normalizeLink(x) {
+    var exp = Number(x.expiresAt || 0);
+    var created = Number(x.createdAt || 0);
+    // 服务端以秒计数，前端统一用毫秒
+    if (exp && exp < 1e12) exp *= 1000;
+    if (created && created < 1e12) created *= 1000;
+    return {
+      id: String(x.id || ""), n: String(x.n || ""), p: String(x.p || ""),
+      type: String(x.type || "网盘"), url: String(x.url || ""), code: String(x.code || ""),
+      note: String(x.note || ""), createdAt: created, expiresAt: exp
+    };
+  }
+  function loadLocalLinks() {
+    var out = [];
+    try { out = JSON.parse(localStorage.getItem(LS_LINKS) || "[]"); } catch (e) { out = []; }
+    if (!Array.isArray(out)) out = [];
+    var now = Date.now();
+    var kept = out.map(normalizeLink).filter(function (x) { return x.expiresAt > now; });
+    if (kept.length !== out.length) saveLocalLinks(kept);
+    return kept;
+  }
+  function saveLocalLinks(list) {
+    var now = Date.now();
+    var kept = list.map(normalizeLink).filter(function (x) { return x.expiresAt > now; });
+    try { localStorage.setItem(LS_LINKS, JSON.stringify(kept)); } catch (e) { toast("浏览器存储不可用，链接仅在本次会话有效"); }
+  }
+  function ttlText(exp) {
+    var s = Math.max(0, Math.floor((Number(exp) - Date.now()) / 1000));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    return "剩余 " + h + ":" + String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+  }
+  function updateLinkTtls() {
+    var now = Date.now();
+    var expired = false;
+    Array.prototype.forEach.call(document.querySelectorAll("#link-list [data-exp]"), function (el) {
+      var exp = Number(el.dataset.exp || 0);
+      if (exp <= now) { expired = true; return; }
+      el.textContent = ttlText(exp);
+    });
+    if (expired) refreshLinks();
+  }
+  function renderLinks() {
+    var now = Date.now();
+    linkItems = linkItems.filter(function (x) { return x.expiresAt > now; });
+    $("link-count").textContent = (linkMode === "server" ? "服务器模式 · " : "本机模式 · ") + linkItems.length + " 条有效";
+    $("link-empty").hidden = linkItems.length > 0;
+    $("link-list").innerHTML = linkItems.map(function (x) {
+      return '<div class="link-card">' +
+        "<h3>" + esc(x.n) + "</h3>" +
+        '<div class="link-meta">' + badge(x.p || "其他") +
+          '<span class="tag tag-pan">' + esc(x.type) + "</span>" +
+          '<span class="link-ttl" data-exp="' + x.expiresAt + '">' + ttlText(x.expiresAt) + "</span></div>" +
+        (x.code ? '<div class="link-code-row">提取码：<span class="link-code">' + esc(x.code) +
+          '</span> <button type="button" class="link-btn" data-copy="' + esc(x.code) + '">复制</button></div>' : "") +
+        '<a class="link-url" href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(x.url) + " ↗</a>" +
+        (x.note ? '<div class="link-note">' + esc(x.note) + "</div>" : "") +
+        '<div class="link-actions"><span class="link-note">仅供学习交流 · 请合法持有原版</span>' +
+          '<a href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener noreferrer">打开链接 ↗</a>' +
+          (linkAdmin ? '<button type="button" data-del="' + esc(x.id) + '">删除</button>' : "") +
+        "</div></div>";
+    }).join("");
+    $("link-token-row").hidden = linkMode !== "server";
+    var tokenInput = $("link-form").elements.token;
+    tokenInput.placeholder = linkConfigured
+      ? "服务器上 links-token.php 里设置的口令"
+      : "服务器尚未配置口令，录入会被拒绝";
+  }
+  async function refreshLinks() {
+    var token = linkTokenGet();
+    try {
+      var res = await fetch(LINK_ENDPOINT + "?action=list", { cache: "no-store" });
+      if (!res.ok) throw new Error("http " + res.status);
+      var d = await res.json();
+      if (!d || d.ok !== true || d.mode !== "server") throw new Error("bad response");
+      var admin = false;
+      if (token) {
+        try {
+          var r2 = await fetch(LINK_ENDPOINT, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "list", token: token })
+          });
+          var d2 = await r2.json();
+          admin = !!(d2 && d2.ok && d2.admin);
+          if (!admin) linkTokenSet("");
+        } catch (e) { admin = false; }
+      }
+      linkMode = "server";
+      linkAdmin = admin;
+      linkConfigured = !!d.adminConfigured;
+      linkItems = (Array.isArray(d.items) ? d.items : []).map(normalizeLink);
+    } catch (e) {
+      // GitHub Pages / 单文件版 / 尚未上传 PHP：降级为本机临时链接
+      linkMode = "local";
+      linkAdmin = true;
+      linkConfigured = true;
+      linkItems = loadLocalLinks();
+    }
+    renderLinks();
+  }
+  async function linkPost(payload) {
+    var res = await fetch(LINK_ENDPOINT, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    var d = await res.json();
+    if (!d || d.ok !== true) throw new Error((d && d.error) || "操作失败");
+    return d;
   }
 
   /* ------------------------------ 事件绑定 ------------------------------ */
@@ -569,7 +767,7 @@
       render();
     });
     $("q-clear").addEventListener("click", function () { $("q").value = ""; state.q = ""; this.hidden = true; render(); });
-    [["sel-kind", "kind"], ["sel-ai", "ai"], ["sel-range", "range"], ["sel-sort", "sort"], ["sel-pan", "pan"]].forEach(function (pair) {
+    [["sel-kind", "kind"], ["sel-ai", "ai"], ["sel-range", "range"], ["sel-sort", "sort"], ["sel-pan", "pan"], ["sel-author", "author"], ["sel-issue", "issue"]].forEach(function (pair) {
       $(pair[0]).addEventListener("change", function (e) { state[pair[1]] = e.target.value; render(); });
     });
     $("platform-chips").addEventListener("click", function (e) {
@@ -629,12 +827,89 @@
       var custom = loadCustom();
       custom.push(raw);
       saveCustom(custom);
-      rebuild(); renderPlatformChips(); renderSources(); render();
+      rebuild(); renderPlatformChips(); renderAuthorFilter(); renderIssueFilter(); renderSources(); render();
       this.reset();
       $("modal").hidden = true;
       toast("已录入，条目保存在本机浏览器");
     });
 
+    /* 临时网盘链接：公开只读；录入 / 删除需管理口令（本机模式无需） */
+    $("btn-link-admin").addEventListener("click", function () {
+      var form = $("link-form");
+      form.hidden = !form.hidden;
+      if (!form.hidden) {
+        var t = linkTokenGet();
+        if (t) form.elements.token.value = t;
+        form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+    $("link-cancel").addEventListener("click", function () { $("link-form").hidden = true; });
+    $("link-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var f = new FormData(this);
+      var data = {
+        n: String(f.get("n") || "").trim(), p: String(f.get("p") || "").trim().toUpperCase(),
+        type: String(f.get("type") || "网盘"), url: String(f.get("url") || "").trim(),
+        code: String(f.get("code") || "").trim(), note: String(f.get("note") || "").trim()
+      };
+      if (!data.n) { toast("请填写游戏名"); return; }
+      if (!validLinkUrl(data.url)) { toast("链接必须是常见网盘的 https 地址"); return; }
+      if (linkMode === "server") {
+        var token = String(f.get("token") || "").trim() || linkTokenGet();
+        if (!token) { toast("请填写管理口令"); return; }
+        try {
+          await linkPost(Object.assign({ action: "add", token: token }, data));
+          linkTokenSet(token);
+          linkAdmin = true;
+          toast("已发布，24 小时后自动删除");
+        } catch (err) { toast("发布失败：" + (err.message || "网络错误")); return; }
+      } else {
+        var now = Date.now();
+        linkItems.unshift(Object.assign({
+          id: "L" + now + "-" + Math.random().toString(36).slice(2, 8),
+          createdAt: now, expiresAt: now + LINK_TTL_MS
+        }, data));
+        saveLocalLinks(linkItems);
+        toast("已保存到本机浏览器，24 小时后自动失效");
+      }
+      this.reset();
+      $("link-form").hidden = true;
+      renderLinks();
+    });
+    $("link-list").addEventListener("click", async function (e) {
+      var copy = e.target.closest("[data-copy]");
+      if (copy) {
+        var text = copy.dataset.copy || "";
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
+          else {
+            var ta = document.createElement("textarea");
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            document.execCommand("copy"); ta.remove();
+          }
+          toast("提取码已复制");
+        } catch (err) { toast("复制失败，请手动选取"); }
+        return;
+      }
+      var del = e.target.closest("[data-del]");
+      if (!del) return;
+      if (!linkAdmin) { toast("需要管理口令才能删除"); return; }
+      var id = del.dataset.del;
+      if (linkMode === "server") {
+        var token = linkTokenGet();
+        if (!token) { toast("请先录入一次以验证管理口令"); return; }
+        try {
+          await linkPost({ action: "delete", token: token, id: id });
+          toast("已删除");
+        } catch (err) { toast("删除失败：" + (err.message || "网络错误")); return; }
+      } else {
+        linkItems = linkItems.filter(function (x) { return x.id !== id; });
+        saveLocalLinks(linkItems);
+      }
+      renderLinks();
+    });
+
+    $("btn-dat").addEventListener("click", exportDat);
     $("btn-export").addEventListener("click", exportJson);
     $("btn-import").addEventListener("click", function () { $("file-input").click(); });
     $("file-input").addEventListener("change", function (e) {
@@ -661,8 +936,11 @@
     document.getElementById("asof").textContent = "截至 " + AS_OF + (AUTO_ITEMS.length ? " · 含自动抓取 " + AUTO_ITEMS.length + " 条" : "");
     Array.prototype.forEach.call(document.querySelectorAll(".asof-inline"), function (el) { el.textContent = DATA.asOf || AS_OF; });
     $("repo-count").textContent = DATA.repos.length;
-    renderKpis(); renderPlatformChips(); renderSources(); renderAutoPanel(); render();
+    renderKpis(); renderPlatformChips(); renderAuthorFilter(); renderIssueFilter(); renderSources(); renderAutoPanel(); render();
     bind();
+    refreshLinks();
+    setInterval(refreshLinks, 60000);       // 每分钟核对有效期 / 服务端新条目
+    setInterval(updateLinkTtls, 1000);      // 倒计时逐秒更新，到期立即隐藏
     syncGitHub(false);
   }
   init();
