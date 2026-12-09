@@ -14,12 +14,14 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
 
 $GLOBALS['HANHUA_SILENT'] = true; // 不把日志打到网页输出里
 require_once __DIR__ . '/sync.php';
-require_once __DIR__ . '/cpanel-links.php'; // 只引入函数，不会输出（本文件才是入口）
+// 只引入函数，不会输出（本文件才是入口）。文件缺失时降级，不影响原有触发同步。
+$linksFile = __DIR__ . '/cpanel-links.php';
+if (is_file($linksFile)) require_once $linksFile;
 
 const MIN_INTERVAL = 10800; // 3 小时（秒）
 
 // 每次页面访问都顺手清理过期的临时网盘链接（24 小时 TTL），成本极低
-$linksPurged = hanhuaLinksPurge();
+$linksPurged = function_exists('hanhuaLinksPurge') ? hanhuaLinksPurge() : 0;
 
 /**
  * 当前数据版本：取 auto-data.js 的修改时间（秒）。
