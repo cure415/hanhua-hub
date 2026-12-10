@@ -526,8 +526,71 @@ function parseBracketCatalog(html, cfg) {
   return out;
 }
 
+/* ------------------------------ 全游网：ROM 仓库中文收录 ------------------------------ */
+/**
+ * https://www.youxi360.net/roms 是「中文 ROM 仓库」的更新列表，不是汉化发布动态。
+ * 这里只取「最新更新」列表里的机种 / 原名 / 年份 / 收录时间等元数据，
+ * 一律标为 catalog（存量清单），u 指向站内详情页，绝不采任何 ROM / 下载直链。
+ */
+function parseYx360Roms(html, cfg) {
+  cfg = cfg || {};
+  const s = String(html || "");
+  const base = cfg.url || "https://www.youxi360.net/roms";
+  const out = [];
+  const seen = {};
+  function add(raw) {
+    if (!raw.u || seen[raw.u]) return;
+    seen[raw.u] = 1;
+    const item = baseItem(Object.assign({
+      k: "catalog", src: cfg.src || "youxi360-roms-auto"
+    }, raw), { permalink: true, explicitPlatform: true });
+    if (item) out.push(item);
+  }
+
+  // 主列表：每条 content-item 含机种、原名、年份、出品公司与收录时间
+  Array.from(s.matchAll(/<div class="content-item clearfix">([\s\S]*?)<\/li>/g)).forEach(function (m) {
+    const b = m[1];
+    const hm = b.match(/href="([^"]*\/roms\/detail\/\d+)"/i);
+    if (!hm) return;
+    const u = absoluteUrl(hm[1], base);
+    if (!u) return;
+    const tm = b.match(/<a[^>]*title="([^"]+)"/i);
+    const name = tidy(tm ? tm[1] : "");
+    if (!name) return;
+    const en = (b.match(/<h3[^>]*title="([^"]*)"/i) || [])[1] || "";
+    const mach = (b.match(/所属机种：([^<]+)/) || [])[1] || "";
+    const genre = (b.match(/游戏类型：([^<]+)/) || [])[1] || "";
+    const emu = (b.match(/模拟软件：([^<]+)/) || [])[1] || "";
+    const year = (b.match(/出品年份：\s*((?:19|20)\d{2})/) || [])[1] || "";
+    const company = (b.match(/出品公司：([^<]+)/) || [])[1] || "";
+    const upd = (b.match(/class="list-time"[^>]*>[\s\S]*?(20\d{2}-\d{2}-\d{2})/) || [])[1] || "";
+    const p = detectPlatform(mach.replace(/^中文/, ""), "") || "其他";
+    const bits = [];
+    if (en && en !== name) bits.push("原名 " + tidy(en));
+    if (genre) bits.push("类型 " + tidy(genre));
+    if (emu) bits.push("模拟软件 " + tidy(emu));
+    if (year) bits.push("出品年份 " + year);
+    if (company) bits.push("出品 " + tidy(company));
+    bits.push("ROM仓库收录条目，非汉化发布动态；仅索引元数据，下载请到原页面自行判断");
+    add({ n: name, p: p, d: upd, t: upd ? "list" : "", g: "", v: "",
+          k: "catalog", u: u, note: bits.join("；") });
+  });
+
+  // 顶部「最新更新」轮播：补上主列表里没有的条目，字段较少
+  Array.from(s.matchAll(/<a class="games-list-update-item[^>]*href="([^"]*\/roms\/detail\/\d+)"[^>]*title="([^"]*)"[\s\S]*?<\/a>/gi)).forEach(function (m) {
+    const u = absoluteUrl(m[1], base);
+    if (!u || seen[u]) return;
+    const pm = m[0].match(/class="update-item-type2">([^<]+)</i);
+    const p = detectPlatform((pm ? pm[1] : "").replace(/^中文/, ""), "") || "其他";
+    add({ n: tidy(m[2]), p: p, d: "", t: "", g: "", v: "", k: "catalog", u: u,
+          note: "ROM仓库最新更新条目（轮播区），非汉化发布动态；仅索引元数据，下载请到原页面" });
+  });
+  return out;
+}
+
 module.exports = {
   parseBiliFeed, parseBiliArticles, parseBiliOpus, parseYx360List, parseYx360Title,
+  parseYx360Roms,
   parseForumIndex, parseReleaseThread, parseSummaryThread, parseLogThread,
   parsePipeCatalog, parseAuthorFirstCatalog, parseBracketCatalog,
   tsToDate, baseItem

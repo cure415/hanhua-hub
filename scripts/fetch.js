@@ -3,7 +3,7 @@
  *
  *   node scripts/fetch.js                 正常抓取并写回数据
  *   node scripts/fetch.js --dry-run       只抓取、不写文件（打印统计）
- *   node scripts/fetch.js --only=bili-daily,youxi360-auto
+ *   node scripts/fetch.js --only=bili-daily,youxi360-roms-auto
  *   node scripts/fetch.js --max-opus=5    本次多抓几篇 B站汇总
  *   node scripts/fetch.js --no-cache      忽略缓存，强制重抓
  *
@@ -210,6 +210,15 @@ async function runYouxi360(s) {
   return { items: items, message: "汉化情报栏目 " + okPages + " 页 / " + list.length + " 条，收录近期 " + items.length + " 条" };
 }
 
+/** 全游网 ROM 仓库：替代被 418 风控的「汉化情报」新闻栏目 */
+async function runYx360Roms(s) {
+  const url = String(s.url || "https://www.youxi360.net/roms");
+  const html = (await get(url, { timeout: 18000 })).text;
+  let items = P.parseYx360Roms(html, { src: s.id, url: url });
+  if (s.maxItems) items = items.slice(0, s.maxItems);
+  return { items: items, message: "ROM仓库最新收录 " + items.length + " 条（存量清单，非发布动态）" };
+}
+
 async function runForumIndex(s) {
   const html = (await get(s.url, { timeout: 18000 })).text;
   const threads = P.parseForumIndex(html, s);
@@ -255,7 +264,7 @@ async function runLogThread(s) {
 }
 
 const DISPATCH = {
-  bili: runBili, youxi360: runYouxi360, forumIndex: runForumIndex,
+  bili: runBili, youxi360: runYouxi360, youxi360Roms: runYx360Roms, forumIndex: runForumIndex,
   summaryThread: runSummaryThread, logThread: runLogThread,
   pipeCatalog: runSummaryThread, authorFirstCatalog: runSummaryThread,
   bracketCatalog: runSummaryThread

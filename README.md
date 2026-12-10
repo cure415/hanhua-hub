@@ -23,7 +23,7 @@
 | `RetroAchievements/RAPatches` | 按机种目录存放补丁 | 英译为主，近年基本停更 |
 | `dat.emugif.com` 模拟游戏中文数据站 | 有机种浏览、搜索、排序、DAT 下载 | 偏 ROM 目录管理，不是「最新发布流」 |
 
-中文汉化的一手发布绝大多数在 B站每日「汉化情报汇总」、全游网「汉化情报」栏目、A9VG / Stage1st / 游戏年代 GO / 狼窝论坛 / CheatMaker 的论坛长帖，以及全机种社区按机种维护的「汉化游戏全集」目录里，GitHub 上多是「一个游戏一个仓库」。**缺的不是数据，是把多源发布动态结构化再统一可视化的那一层** —— 本项目补的就是这一层。
+中文汉化的一手发布绝大多数在 B站每日「汉化情报汇总」、A9VG / Stage1st / 游戏年代 GO / 狼窝论坛 / CheatMaker 的论坛长帖，以及全机种社区按机种维护的「汉化游戏全集」目录里（全游网原「汉化情报」栏目因 HTTP 418 风控已改用同站 ROM 仓库的中文收录），GitHub 上多是「一个游戏一个仓库」。**缺的不是数据，是把多源发布动态结构化再统一可视化的那一层** —— 本项目补的就是这一层。
 
 ---
 
@@ -128,7 +128,8 @@ GitHub Actions       有变更才 commit / push → Pages 自动部署
 | 源 id | 类型 | 抓什么 |
 | --- | --- | --- |
 | `bili-daily` | `bili` | B站作者「紫琥珀姐姐」每日《汉化情报汇总》专栏，正文是规整的 `<h3>【平台】游戏名（汉化者）</h3>` + 发布日期 + 原始视频地址 |
-| `youxi360-auto` | `youxi360` | 全游网「汉化情报」栏目 34-1 / 34-2 两页 → 取列表自带发布时间与摘要，剥「中文{机型}游戏 …中文版 发布」标题、抽汉化者与 AI 线索；不抓站内 ROM / 下载资源 |
+| `youxi360-auto` | `youxi360` | **已停用**：原全游网「汉化情报」栏目 34-1 / 34-2 两页，站方定时抓取返回 HTTP 418；解析器与历史条目保留 |
+| `youxi360-roms-auto` | `youxi360Roms` | 全游网 `/roms` 中文 ROM 仓库「最新更新」→ 取中文标题、机种标签、原名、年份、出品公司与收录时间，标为 `catalog` 存量清单；`u` 指向站内详情页，不采 ROM / 下载直链，也不冒充汉化发布动态 |
 | `a9vg-index-auto`、`stage1st-index-auto` | `forumIndex` | A9VG PS2 版 / Stage1st 游戏论坛索引筛「汉化发布 / 中文补丁」主题帖 → 逐帖解析标题、发帖日、AI 说明（后者发布频率低，抓不到新帖属正常） |
 | `gmerago-sfc-auto`、`gmerago-ps2-auto`、`gmerago-md-auto`、`cheatmaker-auto`、`acgwolf-{psp,ps1,ps2,md,3ds}-auto` | `summaryThread` | 汇总结帖按「《游戏名》（汉化组：X）——说明」或「游戏名 —— 汉化者 —— 说明」逐行解析；CheatMaker 会依据帖内小标题自动切换 MD / SS / MS。狼窝论坛 5 帖与游戏年代 GO / CheatMaker 的重复内容按「平台 + 游戏名」自动合并 |
 | `gmerago-gba-auto` | `pipeCatalog` | 遊戲年代《2026 年 GBA 汉化游戏汇总》的全角竖线格式「游戏名｜汉化者｜版本：说明」，跳过分类小标题与统计行 |
@@ -160,7 +161,7 @@ B站匿名接口有 `-352` 风控：**HTTP 200 但只返回客户端壳页**，�
 | 平台归一 | `PLATFORM_TOKENS` 把「世嘉五代 / Genesis」→ `MD`、`超任 / SNES` → `SFC`、`NS` → `Switch` 等 |
 | 去重 | 清单型按平台 + 规范化游戏名；发布动态按平台 + 游戏名 + 日期（无日期才用 URL），并与人工快照基线比对 |
 | 合规清洗 | `BLOCKED_URL` 拒绝网盘 / `.iso` / `.rom` / 磁力链；`sanitizeNote()` 抹掉备注里的网盘链接、提取码、镜像文件名，包括 UP 主用汉字混淆的 `htt删ps://pa掉n.baidu.com/s/...`、`pan.删quark.除cn`、`pan.bai删du.com/除s/xxx`，以及「汉化补丁度盘 1yng0r…」这类裸分享码，统一替换成「见原发布页」。写盘前对历史条目也复洗一遍 |
-| 缓存 | B站专栏 2 天、论坛主题 7 天；全游网栏目页每轮抓 2 页、不缓存；`--no-cache` 可强制重抓 |
+| 缓存 | B站专栏 2 天、论坛主题 7 天；全游网 ROM 仓库页不缓存（原新闻栏目已停用）；`--no-cache` 可强制重抓 |
 | 容量 | 自动条目上限 2200 条（超出按 `firstSeen` 保留最新），平台目录类单源 60 条上限且均匀取样，超过 400 天的历史自动条目自动淘汰 |
 
 ---
@@ -277,7 +278,7 @@ node scripts/build.js
 | 参数 | 作用 |
 | --- | --- |
 | `--dry-run` | 只抓取并打印统计，**不写任何文件**，适合先验证源站是否改版 |
-| `--only=bili-daily,youxi360-auto` | 只跑指定源 id（逗号分隔） |
+| `--only=bili-daily,youxi360-roms-auto` | 只跑指定源 id（逗号分隔） |
 | `--max-opus=5` | 本次多解析几篇 B站每日汇总（默认 3，`lookbackDays` 12 天内） |
 | `--no-cache` | 忽略 `data/cache.json`，强制重抓全部页面 |
 | `--verbose` | 打印每篇汇总 / 每个候选地址的详细日志 |
@@ -307,7 +308,7 @@ node scripts/build.js
 | 字段 | 说明 |
 | --- | --- |
 | `id` / `name` / `type` / `url` / `desc` | 会直接显示在页面「数据源」面板与自动抓取状态卡 |
-| `kind` | 决定走哪个 dispatch：`bili` / `youxi360` / `forumIndex` / `summaryThread` / `logThread` / `pipeCatalog`（全角竖线清单）/ `authorFirstCatalog`（汉化者在前）/ `bracketCatalog`（方括号平台目录） |
+| `kind` | 决定走哪个 dispatch：`bili` / `youxi360`（已停用）/ `youxi360Roms` / `forumIndex` / `summaryThread` / `logThread` / `pipeCatalog`（全角竖线清单）/ `authorFirstCatalog`（汉化者在前）/ `bracketCatalog`（方括号平台目录） |
 | `enabled` | 设 `false` 可临时停用（如镜像站、被风控的源） |
 | `platform` | 该源解析不出机型时的兜底 |
 | `titleInclude` / `titleExclude` / `threadUrl` / `maxThreads` | 论坛索引的标题过滤与主题上限 |
@@ -365,7 +366,7 @@ npm run apply-fixes -- --reset                # 清空全部修正
 | 数据 | 谁更新 | 频率 |
 | --- | --- | --- |
 | B站每日汇总、论坛新版帖 | Actions | 每天 2 次，专栏缓存 2 天 |
-| 全游网「汉化情报」栏目 | Actions | 每轮抓分类页前 2 页（约 20 条），只收近 7 天 |
+| 全游网 ROM 仓库 | Actions | 每轮抓 `/roms` 首页「最新更新」约 20 条，标为存量清单；原「汉化情报」栏目因 418 停用 |
 | 论坛汇总长帖 / 机种日志 | Actions | 每轮全量重解析，靠去重只收新增行 |
 | GitHub Releases | 访客浏览器点「同步」 | 实时，缓存 30 分钟 |
 | 人工快照 `data.js` | 你自己 | 按需 |

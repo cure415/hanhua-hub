@@ -109,6 +109,17 @@ const yxLeak = P.parseYx360Title("中文PS2游戏 测试游戏中文版 发布",
 });
 ok(yxLeak && !/pan\.baidu|pan\.quark|lanzou|123pan|\.iso|\.rom|提取码|magnet:/i.test(cleanText(yxLeak)), "网盘 / 镜像 / 提取码不会泄进索引");
 
+section("全游网 ROM 仓库（替代 418 的新闻栏目）");
+const roms = P.parseYx360Roms(F("youxi360-roms.html"), {
+  src: "youxi360-roms-auto", url: "https://www.youxi360.net/roms"
+});
+ok(roms.length >= 3, "ROM仓库页解析出中文收录条目", "实际 " + roms.length);
+ok(roms.every(function (x) { return x.k === "catalog" && x.src === "youxi360-roms-auto"; }), "全部标为存量清单，不冒充汉化发布");
+ok(roms[0].n === "露娜2-永恒之蓝中文版" && roms[0].p === "PS1", "中文标题与机种标签正确（中文PS → PS1）");
+ok(roms[0].d === "2026-12-10" && roms[0].t === "list", "收录时间标为汇总日，不冒充发布日");
+ok(roms.every(function (x) { return /^https:\/\/www\.youxi360\.net\/roms\/detail\/\d+$/.test(x.u); }), "链接指向站内详情页");
+ok(roms.every(function (x) { return !/\.iso|\.rom|pan\.|提取码|magnet:/i.test(JSON.stringify(x)); }), "不含 ROM / 网盘 / 提取码信息");
+
 /* ------------------------------ 论坛新版索引 ------------------------------ */
 section("论坛新版索引与发布帖");
 const a9cfg = SOURCES.find(function (s) { return s.id === "a9vg-index-auto"; });

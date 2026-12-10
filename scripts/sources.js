@@ -14,11 +14,18 @@ const SOURCES = [
     mid: 419762769, maxOpus: 3, lookbackDays: 12
   },
   {
-    id: "youxi360-auto", kind: "youxi360", enabled: true,
-    name: "全游网 · 模拟资讯「汉化情报」栏目（自动抓取）", type: "资讯站 · 自动",
+    id: "youxi360-auto", kind: "youxi360", enabled: false,
+    name: "全游网 · 模拟资讯「汉化情报」栏目（已停用：HTTP 418）", type: "资讯站 · 自动",
     url: "https://www.youxi360.net/news/emu/34-1.html",
-    desc: "按日更新的「汉化情报」新闻栏目，标题格式稳定为「中文{机型}游戏 {游戏名}中文版 发布」。抓分类页前两页，取列表自带的发布时间与摘要，逐条剥出机型、游戏名、汉化者与 AI 线索。只索引新闻页，不采集站内 ROM / 下载资源。",
+    desc: "原按日更新的「汉化情报」新闻栏目。站方对定时抓取返回 HTTP 418（反爬风控），已改用同站 /roms 仓库作为替代源；解析器保留以便风控解除后恢复。",
     maxPages: 2, maxPosts: 24, lookbackDays: 7
+  },
+  {
+    id: "youxi360-roms-auto", kind: "youxi360Roms", enabled: true,
+    name: "全游网 · ROM 仓库中文收录（自动抓取）", type: "ROM 仓库 · 自动",
+    url: "https://www.youxi360.net/roms",
+    desc: "同站的中文 ROM 仓库更新页。只取「最新更新」列表里的中文标题、机种标签、原名、年份与收录时间，标为存量清单；链接指向站内详情页，不采集 ROM / 下载直链，也不冒充汉化发布动态。",
+    maxItems: 20
   },
   {
     id: "a9vg-index-auto", kind: "forumIndex", enabled: true,
