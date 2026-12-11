@@ -120,6 +120,24 @@ ok(roms[0].d === "2026-12-10" && roms[0].t === "list", "收录时间标为汇总
 ok(roms.every(function (x) { return /^https:\/\/www\.youxi360\.net\/roms\/detail\/\d+$/.test(x.u); }), "链接指向站内详情页");
 ok(roms.every(function (x) { return !/\.iso|\.rom|pan\.|提取码|magnet:/i.test(JSON.stringify(x)); }), "不含 ROM / 网盘 / 提取码信息");
 
+section("老机库中文全集清单");
+const ljcfg = SOURCES.find(function (s) { return s.id === "laojiku-catalog"; });
+ok(ljcfg && ljcfg.pages.length >= 20, "老机库覆盖 20 个以上机种清单页");
+const lj = P.parseLaojikuCatalog(F("laojiku-catalog.html"), {
+  src: "laojiku-catalog", url: "https://laojiku.com/26.html", platform: "GBA"
+});
+ok(lj.length >= 6, "清单行解析出条目", "实际 " + lj.length);
+ok(lj.every(function (x) { return x.k === "catalog" && x.p === "GBA" && x.src === "laojiku-catalog"; }), "全部标为存量清单并带上机种");
+ok(lj.every(function (x) { return /^https:\/\/laojiku\.com\/\d+\.html$/.test(x.u); }), "链接指向站内清单页");
+ok(lj.every(function (x) { return !/提取码|pan\.|magnet:|\.iso|\.rom/i.test(JSON.stringify(x)); }), "清单条目不含网盘 / 镜像字段");
+const ljLine = P.parseLaojikuLine("0001 - SD高达G世纪A[Advance汉化组](v1.4)(简)(144Mb)");
+ok(ljLine && ljLine.g === "Advance汉化组" && ljLine.v === "v1.4", "汉化者在方括号、版本在圆括号也能正确拆开");
+ok(P.parseLaojikuLine("0002 - X战警[D商](256Mb)").g === "D商", "无版本 / 语言标记的行也能抽出汉化者");
+ok(P.parseLaojikuLine("0003 - 超级机器人大战UX[DLC汉化v1.0.4](简)(512Mb)").g === "", "「DLC汉化v1.0.4」这类版本描述不会被误认成汉化者");
+ok(!has(P.parseLaojikuCatalog("<li>本站压缩包解压密码均为 laojiku.com</li><li>反馈/投稿 常见问题</li>", {
+  src: "laojiku-catalog", platform: "GBA"
+}), function (x) { return /解压密码|反馈|常见问题/.test(x.n); }), "页面说明文字不会被误判成游戏");
+
 /* ------------------------------ 论坛新版索引 ------------------------------ */
 section("论坛新版索引与发布帖");
 const a9cfg = SOURCES.find(function (s) { return s.id === "a9vg-index-auto"; });

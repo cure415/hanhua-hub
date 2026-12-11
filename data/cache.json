@@ -18,26 +18,26 @@
     "title": "2026-11-23 汉化情报汇总｜共 34 款：3DS、PS1、SFC、PS2、MD、PSP等"
   },
   "https://bbs.a9vg.com/archiver/?tid-9076069.html": {
-    "at": 1796910847028,
-    "date": "2026-12-10",
+    "at": 1796984917026,
+    "date": "2026-12-11",
     "count": 1,
     "title": "[PS2]特鲁尼克大冒险3 汉化发布"
   },
   "https://bbs.a9vg.com/archiver/?tid-9074891.html": {
-    "at": 1796910848224,
-    "date": "2026-12-10",
+    "at": 1796984917479,
+    "date": "2026-12-11",
     "count": 1,
     "title": "PS2游戏 犬夜叉 奥义乱舞 汉化发布"
   },
   "https://bbs.a9vg.com/archiver/?tid-9073341.html": {
-    "at": 1796910849476,
-    "date": "2026-12-10",
+    "at": 1796984917893,
+    "date": "2026-12-11",
     "count": 1,
     "title": "PS2游戏 太阁立志传5 汉化发布"
   },
   "https://bbs.a9vg.com/archiver/?tid-9073839.html": {
-    "at": 1796910849946,
-    "date": "2026-12-10",
+    "at": 1796984918303,
+    "date": "2026-12-11",
     "count": 1,
     "title": "《三国志战记2》汉化测试版发布"
   },
@@ -126,8 +126,8 @@
     "title": "2026-12-06 汉化情报汇总｜共 36 款：3DS、GBA、GBC、N64、NDS、NS等"
   },
   "https://www.bilibili.com/read/cv54289516": {
-    "at": 1796910843203,
-    "date": "2026-12-10",
+    "at": 1796984906487,
+    "date": "2026-12-11",
     "count": 32,
     "title": "2026-12-08 汉化情报汇总｜共 32 款：GB、GBA、GBC、MD、NDS、NS等"
   },
@@ -138,9 +138,153 @@
     "title": "2026-12-07 汉化情报汇总｜共 54 款：3DS、DC、GB、GBA、GBC、NDS等"
   },
   "https://www.bilibili.com/read/cv54307493": {
-    "at": 1796910840956,
-    "date": "2026-12-10",
+    "at": 1796984904093,
+    "date": "2026-12-11",
     "count": 45,
     "title": "2026-12-09 汉化情报汇总｜共 45 款：DC、GBA、MD、NDS、FC、NGC等"
+  },
+  "https://www.bilibili.com/read/cv54325016": {
+    "at": 1796984900760,
+    "date": "2026-12-11",
+    "count": 23,
+    "title": "2026-12-10 汉化情报汇总｜共 23 款：3DS、GB、GBA、GBC、MD、NDS等"
+  },
+  "https://laojiku.com/8.html": {
+    "at": 1796984908358,
+    "date": "2026-12-11",
+    "platform": "3DS",
+    "count": 40
+  },
+  "https://laojiku.com/22.html": {
+    "at": 1796984908675,
+    "date": "2026-12-11",
+    "platform": "GB",
+    "count": 40
+  },
+  "https://laojiku.com/24.html": {
+    "at": 1796984909416,
+    "date": "2026-12-11",
+    "platform": "GBC",
+    "count": 40
+  },
+  "https://laojiku.com/26.html": {
+    "at": 1796984909851,
+    "date": "2026-12-11",
+    "platform": "GBA",
+    "count": 40
+  },
+  "https://laojiku.com/31.html": {
+    "at": 1796984910255,
+    "date": "2026-12-11",
+    "platform": "NDS",
+    "count": 40
+  },
+  "https://laojiku.com/36.html": {
+    "at": 1796984910563,
+    "date": "2026-12-11",
+    "platform": "NGPC",
+    "count": 0
+  },
+  "https://laojiku.com/39.html": {
+    "at": 1796984910999,
+    "date": "2026-12-11",
+    "platform": "PSP",
+    "count": 40
+  },
+  "https://laojiku.com/44.html": {
+    "at": 1796984911396,
+    "date": "2026-12-11",
+    "platform": "PSV",
+    "count": 40
+  },
+  "https://laojiku.com/47.html": {
+    "at": 1796984911706,
+    "date": "2026-12-11",
+    "platform": "WSC",
+    "count": 22
+  },
+  "https://laojiku.com/73.html": {
+    "at": 1796984912023,
+    "date": "2026-12-11",
+    "platform": "Wii",
+    "count": 40
+  },
+  "https://laojiku.com/74.html": {
+    "at": 1796984912419,
+    "date": "2026-12-11",
+    "platform": "PS3",
+    "count": 40
+  },
+  "https://laojiku.com/77.html": {
+    "at": 1796984912738,
+    "date": "2026-12-11",
+    "platform": "PS1",
+    "count": 40
+  },
+  "https://laojiku.com/80.html": {
+    "at": 1796984913047,
+    "date": "2026-12-11",
+    "platform": "DC",
+    "count": 40
+  },
+  "https://laojiku.com/81.html": {
+    "at": 1796984913359,
+    "date": "2026-12-11",
+    "platform": "NGC",
+    "count": 28
+  },
+  "https://laojiku.com/84.html": {
+    "at": 1796984913669,
+    "date": "2026-12-11",
+    "platform": "SS",
+    "count": 40
+  },
+  "https://laojiku.com/87.html": {
+    "at": 1796984914136,
+    "date": "2026-12-11",
+    "platform": "FC",
+    "count": 40
+  },
+  "https://laojiku.com/89.html": {
+    "at": 1796984914450,
+    "date": "2026-12-11",
+    "platform": "MD",
+    "count": 40
+  },
+  "https://laojiku.com/92.html": {
+    "at": 1796984914760,
+    "date": "2026-12-11",
+    "platform": "N64",
+    "count": 21
+  },
+  "https://laojiku.com/94.html": {
+    "at": 1796984915142,
+    "date": "2026-12-11",
+    "platform": "SFC",
+    "count": 40
+  },
+  "https://laojiku.com/97.html": {
+    "at": 1796984915539,
+    "date": "2026-12-11",
+    "platform": "PS2",
+    "count": 40
+  },
+  "https://laojiku.com/98.html": {
+    "at": 1796984915854,
+    "date": "2026-12-11",
+    "platform": "WiiU",
+    "count": 40
+  },
+  "https://laojiku.com/104.html": {
+    "at": 1796984916245,
+    "date": "2026-12-11",
+    "platform": "XBOX360",
+    "count": 40
+  },
+  "https://laojiku.com/106.html": {
+    "at": 1796984916551,
+    "date": "2026-12-11",
+    "platform": "WS",
+    "count": 15
   }
 }

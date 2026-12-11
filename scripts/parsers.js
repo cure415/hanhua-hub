@@ -588,9 +588,87 @@ function parseYx360Roms(html, cfg) {
   return out;
 }
 
+/* ------------------------------ 老机库：平台中文全集清单 ------------------------------ */
+// 单行样例：
+//   0001 - SD高达G世纪A[Advance汉化组](v1.4)(简)(144Mb)
+//   003 - 超级机器人大战F[简][v1.0Fix][WGF]
+//   0004 - Love Plus爱相随 文本汉化版(繁)(JP)(akairyusei)(2047.99Mb)
+//   001 - 超级马里奥世界 (繁)(汉化修正版20190816)(Nokoh)(6Mb)
+const LANG_TOKEN = /^(?:简|繁|简体|繁体|简中|繁中|英|日|韩|多语|中文|简&繁|繁&简|简繁|日英|汉化|国行)(?:菜单|语音|字幕)?$/i;
+const REGION_TOKEN = /^(?:JP|US|CN|EU|KR|HK|TW|AS|日版|美版|欧版|国行|亚版|日|美|欧)$/i;
+const SIZE_TOKEN = /^[\d.]+\s*(?:MB|GB|KB|M|G|Kb|Mb|Gb)$/i;
+const TYPE_TOKEN = /^(?:ACT|RPG|STG|SLG|FTG|PUZ|RAC|ETC|TAB|AVG|SPG|SIM|SRT|ARPG|FPS|CAG|MUG|PNZ|BET|PZL|CARD|BCD|EDU|HACK)$/i;
+
+/** 从老机库的一行清单里抽出游戏名 / 汉化者 / 版本。括号里位置不固定，按 token 性质分类。 */
+function parseLaojikuLine(line) {
+  let s = String(line || "").trim().replace(/^\d{2,5}\s*[-－—、.]\s*/, "");
+  if (!s || s.length < 2 || s.length > 120) return null;
+  const brackets = [];
+  s = s.replace(/[\[\(（]([^\[\]()（）]{1,32})[\]\)）]/g, function (all, inner) {
+    const t = String(inner).trim();
+    if (!t) return all;
+    brackets.push(t);
+    return " ";
+  });
+  const name = tidy(s.replace(/\s+/g, " ")).replace(/[\s\-–—]$/, "");
+  if (!name || name.length < 2) return null;
+  let g = "", v = "";
+  const groups = [];
+  brackets.forEach(function (b) {
+    if (LANG_TOKEN.test(b) || REGION_TOKEN.test(b) || SIZE_TOKEN.test(b) || TYPE_TOKEN.test(b)) return;
+    groups.push(b);
+  });
+  // 版本：只接受以 v 开头、且版本主体在前的 token，避免把「1.1动画修复版+纯净字幕」整段当版本
+  for (let i = 0; i < groups.length; i++) {
+    const t = groups[i];
+    if (!/^v\d/i.test(t)) continue;
+    const m = t.match(/^v\d+(?:[.\-_]\d+)*(?:[A-Za-z]{1,6})?/i);
+    v = m ? m[0] : t.slice(0, 20);
+    groups.splice(i, 1);
+    break;
+  }
+  // 汉化者：排除纯版本 / 纯日期 / 纯数字 / 描述性短语。注意「XX汉化组」是正常汉化者名，不能一刀切排除「汉化」
+  const desc = /^(?:汉化版|汉化至|中文版|修正版|补完版|测试版|完全版|典藏版|终极版|加强版|纪念版|重置版|复刻版|移植版|新dump|动画修复|纯净字幕|美版|日版|欧版|完整汉化|未汉化|非汉化|DLC|汉化[Vv]?\d)/i;
+  for (let i = 0; i < groups.length; i++) {
+    const t = groups[i];
+    if (/^\d{4,8}$/.test(t) || /^\d+$/.test(t)) continue;
+    if (/^(?:[A-Za-z]{1,8})?汉化[Vv]?\d/.test(t) || /^v\d/i.test(t) || SIZE_TOKEN.test(t)) continue;
+    if (desc.test(t)) continue;
+    if (/[版修正确定说明至话关卡]/i.test(t) && t.length > 11 && !/汉化组|汉化社|小组|工作室/i.test(t)) continue;
+    if (t.length <= 20) { g = t; groups.splice(i, 1); break; }
+  }
+  return { n: name, g: g.slice(0, 30), v: v.slice(0, 20) };
+}
+
+/** 老机库单平台清单页：解析「0001 - 游戏名(简)[汉化组](JP)(类型)(大小)」形式的行。 */
+function parseLaojikuCatalog(html, cfg) {
+  cfg = cfg || {};
+  const src = cfg.src || "laojiku-catalog";
+  const url = cfg.url || "";
+  const platform = String(cfg.platform || "").toUpperCase();
+  const lines = linesOf(html);
+  const out = [];
+  const seen = {};
+  lines.forEach(function (line) {
+    if (!/^\d{2,5}\s*[-－—、.]\s*\S/.test(line)) return;
+    const r = parseLaojikuLine(line);
+    if (!r) return;
+    const key = (r.n + "|" + platform).toLowerCase();
+    if (seen[key]) return;
+    seen[key] = 1;
+    const it = baseItem({
+      n: r.n, p: platform, d: "", t: "", g: r.g, v: r.v, k: "catalog",
+      src: src, u: url,
+      note: "老机库《" + platform + "中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据"
+    }, { permalink: !!url, explicitPlatform: !!platform });
+    if (it) out.push(it);
+  });
+  return limitLines(out, Number(cfg.maxItems) || 0);
+}
+
 module.exports = {
   parseBiliFeed, parseBiliArticles, parseBiliOpus, parseYx360List, parseYx360Title,
-  parseYx360Roms,
+  parseYx360Roms, parseLaojikuLine, parseLaojikuCatalog,
   parseForumIndex, parseReleaseThread, parseSummaryThread, parseLogThread,
   parsePipeCatalog, parseAuthorFirstCatalog, parseBracketCatalog,
   tsToDate, baseItem

@@ -27,7 +27,7 @@ const ROOT = path.resolve(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "data");
 const MIN_CONFIDENCE = 0.55;
 // 目录型来源接入后条目上限放宽；单源仍有 maxItems 上限，避免某一站淹没最新发布流
-const MAX_AUTO_ITEMS = 2200;
+const MAX_AUTO_ITEMS = 2600;
 const MAX_AGE_DAYS = 400;
 // 已下线的来源：下一轮抓取时把历史自动条目统一清掉，避免云端旧快照把内容带回来
 const RETIRED_SOURCES = ["wlgooo-auto", "yxhjgs-auto"];
@@ -219,6 +219,27 @@ async function runYx360Roms(s) {
   return { items: items, message: "ROM仓库最新收录 " + items.length + " 条（存量清单，非发布动态）" };
 }
 
+/** 老机库：一个源抓多个机种的「中文游戏全集」清单页，每机种均匀取样 */
+async function runLaojiku(s) {
+  const pages = Array.isArray(s.pages) ? s.pages : [];
+  const items = [];
+  let okPages = 0;
+  for (const pg of pages) {
+    const url = "https://laojiku.com/" + pg.id + ".html";
+    if (seenRecently(url, 7)) { log("  · 已缓存清单页：" + pg.platform); continue; }
+    try {
+      const html = (await get(url, { timeout: 15000 })).text;
+      const parsed = P.parseLaojikuCatalog(html, {
+        src: s.id, url: url, platform: pg.platform, maxItems: s.maxItems
+      });
+      parsed.forEach(function (x) { items.push(x); });
+      markSeen(url, { platform: pg.platform, count: parsed.length });
+      okPages++;
+    } catch (e) { log("  ! 清单页不可读：" + pg.platform + " " + e.message); }
+  }
+  return { items: items, message: "中文全集 " + okPages + "/" + pages.length + " 个机种，取样 " + items.length + " 条（存量清单）" };
+}
+
 async function runForumIndex(s) {
   const html = (await get(s.url, { timeout: 18000 })).text;
   const threads = P.parseForumIndex(html, s);
@@ -264,7 +285,8 @@ async function runLogThread(s) {
 }
 
 const DISPATCH = {
-  bili: runBili, youxi360: runYouxi360, youxi360Roms: runYx360Roms, forumIndex: runForumIndex,
+  bili: runBili, youxi360: runYouxi360, youxi360Roms: runYx360Roms,
+  laojikuCatalog: runLaojiku, forumIndex: runForumIndex,
   summaryThread: runSummaryThread, logThread: runLogThread,
   pipeCatalog: runSummaryThread, authorFirstCatalog: runSummaryThread,
   bracketCatalog: runSummaryThread

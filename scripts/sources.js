@@ -28,6 +28,23 @@ const SOURCES = [
     maxItems: 20
   },
   {
+    id: "laojiku-catalog", kind: "laojikuCatalog", enabled: true,
+    name: "老机库 · 各机种中文游戏全集（自动抓取）", type: "ROM 仓库 · 自动",
+    url: "https://laojiku.com/",
+    desc: "爱好者自建整理库，按机种维护「中文游戏全集」清单，格式规范（游戏名 + 语言 + 汉化者 + 版本 + 大小）。解析清单行里的游戏名、汉化者与版本，标为存量清单；链接指向站内清单页，不采集网盘地址或镜像。每机种均匀取样，避免单个仓库淹没发布流。",
+    maxItems: 40,
+    pages: [
+      { id: 8, platform: "3DS" }, { id: 22, platform: "GB" }, { id: 24, platform: "GBC" },
+      { id: 26, platform: "GBA" }, { id: 31, platform: "NDS" }, { id: 36, platform: "NGPC" },
+      { id: 39, platform: "PSP" }, { id: 44, platform: "PSV" }, { id: 47, platform: "WSC" },
+      { id: 73, platform: "Wii" }, { id: 74, platform: "PS3" }, { id: 77, platform: "PS1" },
+      { id: 80, platform: "DC" }, { id: 81, platform: "NGC" }, { id: 84, platform: "SS" },
+      { id: 87, platform: "FC" }, { id: 89, platform: "MD" }, { id: 92, platform: "N64" },
+      { id: 94, platform: "SFC" }, { id: 97, platform: "PS2" }, { id: 98, platform: "WiiU" },
+      { id: 104, platform: "XBOX360" }, { id: 106, platform: "WS" }
+    ]
+  },
+  {
     id: "a9vg-index-auto", kind: "forumIndex", enabled: true,
     name: "A9VG · PS2综合讨论区汉化发布帖（自动发现）", type: "论坛 · 自动",
     url: "https://bbs.a9vg.com/archiver/?fid-19.html",
