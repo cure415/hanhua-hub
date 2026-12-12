@@ -4,9 +4,9 @@
     "name": "B站《汉化情报汇总》每日专栏（自动抓取）",
     "kind": "bili",
     "status": "ok",
-    "count": 34,
-    "message": "发现 3 篇汇总，本次解析 1 篇",
-    "ms": 4771
+    "count": 0,
+    "message": "发现 3 篇汇总，本次解析 0 篇",
+    "ms": 2167
   },
   {
     "id": "youxi360-roms-auto",
@@ -15,7 +15,7 @@
     "status": "error",
     "count": 0,
     "message": "HTTP 418",
-    "ms": 2037
+    "ms": 2597
   },
   {
     "id": "laojiku-catalog",
@@ -30,10 +30,10 @@
     "id": "a9vg-index-auto",
     "name": "A9VG · PS2综合讨论区汉化发布帖（自动发现）",
     "kind": "forumIndex",
-    "status": "error",
+    "status": "ok",
     "count": 0,
-    "message": "HTTP 504",
-    "ms": 30896
+    "message": "版块命中 4 个主题，新解析 0 个",
+    "ms": 799
   },
   {
     "id": "stage1st-index-auto",
@@ -42,25 +42,25 @@
     "status": "ok",
     "count": 0,
     "message": "版块命中 0 个主题，新解析 0 个",
-    "ms": 2008
+    "ms": 1984
   },
   {
     "id": "gmerago-sfc-auto",
     "name": "遊戲年代 GO ·《SFC 新汉化汇总》长帖（增量）",
     "kind": "summaryThread",
-    "status": "ok",
+    "status": "error",
     "count": 0,
-    "message": "summaryThread 解析出 35 行候选（去重后才会入库）",
-    "ms": 1418
+    "message": "fetch failed",
+    "ms": 1252
   },
   {
     "id": "gmerago-ps2-auto",
     "name": "遊戲年代 GO ·《PS2 汉化游戏汇总》长帖（增量）",
     "kind": "summaryThread",
-    "status": "ok",
+    "status": "error",
     "count": 0,
-    "message": "summaryThread 解析出 63 行候选（去重后才会入库）",
-    "ms": 494
+    "message": "fetch failed",
+    "ms": 2413
   },
   {
     "id": "cheatmaker-auto",
@@ -69,7 +69,7 @@
     "status": "ok",
     "count": 0,
     "message": "summaryThread 解析出 27 行候选（去重后才会入库）",
-    "ms": 5344
+    "ms": 1999
   },
   {
     "id": "quanjizhong-auto",
@@ -78,7 +78,7 @@
     "status": "ok",
     "count": 0,
     "message": "机种日志解析出 573 行候选",
-    "ms": 1534
+    "ms": 2121
   },
   {
     "id": "acgwolf-psp-auto",
@@ -87,7 +87,7 @@
     "status": "ok",
     "count": 0,
     "message": "summaryThread 解析出 49 行候选（去重后才会入库）",
-    "ms": 1960
+    "ms": 4765
   },
   {
     "id": "acgwolf-ps1-auto",
@@ -96,7 +96,7 @@
     "status": "ok",
     "count": 0,
     "message": "summaryThread 解析出 26 行候选（去重后才会入库）",
-    "ms": 281
+    "ms": 294
   },
   {
     "id": "acgwolf-ps2-auto",
@@ -105,7 +105,7 @@
     "status": "ok",
     "count": 0,
     "message": "summaryThread 解析出 49 行候选（去重后才会入库）",
-    "ms": 287
+    "ms": 297
   },
   {
     "id": "acgwolf-md-auto",
@@ -114,7 +114,7 @@
     "status": "ok",
     "count": 0,
     "message": "summaryThread 解析出 27 行候选（去重后才会入库）",
-    "ms": 276
+    "ms": 969
   },
   {
     "id": "acgwolf-3ds-auto",
@@ -123,34 +123,34 @@
     "status": "ok",
     "count": 0,
     "message": "summaryThread 解析出 43 行候选（去重后才会入库）",
-    "ms": 277
+    "ms": 297
   },
   {
     "id": "gmerago-gba-auto",
     "name": "遊戲年代 GO ·《2026 年 GBA 汉化游戏汇总》（增量）",
     "kind": "pipeCatalog",
-    "status": "ok",
+    "status": "error",
     "count": 0,
-    "message": "pipeCatalog 解析出 47 行候选（去重后才会入库）",
-    "ms": 704
+    "message": "fetch failed",
+    "ms": 1206
   },
   {
     "id": "gmerago-nds-auto",
     "name": "遊戲年代 GO ·《NDS 汉化游戏汇总（2025—2026）》（增量）",
     "kind": "authorFirstCatalog",
-    "status": "ok",
+    "status": "error",
     "count": 0,
-    "message": "authorFirstCatalog 解析出 59 行候选（去重后才会入库）",
-    "ms": 696
+    "message": "fetch failed",
+    "ms": 1205
   },
   {
     "id": "gmerago-md-auto",
     "name": "遊戲年代 GO ·《MD 汉化游戏汇总（2025—2026）》（增量）",
     "kind": "summaryThread",
-    "status": "ok",
+    "status": "error",
     "count": 0,
-    "message": "summaryThread 解析出 27 行候选（去重后才会入库）",
-    "ms": 244
+    "message": "fetch failed",
+    "ms": 1205
   },
   {
     "id": "qzz-fc-catalog",
@@ -159,7 +159,7 @@
     "status": "ok",
     "count": 0,
     "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-    "ms": 1015
+    "ms": 1597
   },
   {
     "id": "qzz-gb-catalog",
@@ -168,7 +168,7 @@
     "status": "ok",
     "count": 0,
     "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-    "ms": 916
+    "ms": 1320
   },
   {
     "id": "qzz-gbc-catalog",
@@ -177,7 +177,7 @@
     "status": "ok",
     "count": 0,
     "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-    "ms": 1232
+    "ms": 1273
   },
   {
     "id": "qzz-gba-catalog",
@@ -186,7 +186,7 @@
     "status": "ok",
     "count": 0,
     "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-    "ms": 1187
+    "ms": 932
   },
   {
     "id": "qzz-nds-catalog",
@@ -195,7 +195,7 @@
     "status": "ok",
     "count": 0,
     "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-    "ms": 1141
+    "ms": 961
   },
   {
     "id": "qzz-n64-catalog",
@@ -204,7 +204,7 @@
     "status": "ok",
     "count": 0,
     "message": "bracketCatalog 解析出 23 行候选（单源上限 60）（去重后才会入库）",
-    "ms": 1144
+    "ms": 897
   },
   {
     "id": "qzz-ngc-catalog",
@@ -213,7 +213,7 @@
     "status": "ok",
     "count": 0,
     "message": "bracketCatalog 解析出 45 行候选（单源上限 60）（去重后才会入库）",
-    "ms": 1154
+    "ms": 1661
   },
   {
     "id": "qzz-ss-catalog",
@@ -222,7 +222,7 @@
     "status": "ok",
     "count": 0,
     "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-    "ms": 1143
+    "ms": 1258
   },
   {
     "id": "qzz-wii-catalog",
@@ -231,7 +231,7 @@
     "status": "ok",
     "count": 0,
     "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-    "ms": 1357
+    "ms": 997
   },
   {
     "id": "qzz-wiiu-catalog",
@@ -240,6 +240,6 @@
     "status": "ok",
     "count": 0,
     "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-    "ms": 1561
+    "ms": 961
   }
 ]
