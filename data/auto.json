@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-19T17:14:46.803Z",
-  "asOf": "2026-12-19",
+  "generatedAt": "2026-12-20T05:31:18.475Z",
+  "asOf": "2026-12-20",
   "minConfidence": 0.55,
   "note": "由 scripts/fetch.js 自动抓取生成。仅索引发布者原始页面，不含 ROM / ISO / 网盘直链。pan 只记录发布页标注的网盘渠道名，panCode 只标记是否需要提取码，均不含链接、提取码取值或文件名。日期性质：pub=明确发布日，list=汇总/检索日，ver=版本日期码。",
   "sources": [
@@ -9,7 +9,7 @@
       "name": "B站《汉化情报汇总》每日专栏（自动抓取）",
       "type": "社区汇总 · 自动",
       "url": "https://space.bilibili.com/419762769/dynamic",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "作者「紫琥珀姐姐」每天发布一篇按平台逐条列出的汉化情报汇总。通过作者动态流发现最新专栏，再解析正文里的【平台】游戏名、汉化发布者、发布日期与原始视频地址。"
     },
     {
@@ -17,7 +17,7 @@
       "name": "全游网 · ROM 仓库中文收录（自动抓取）",
       "type": "ROM 仓库 · 自动",
       "url": "https://www.youxi360.net/roms",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "同站的中文 ROM 仓库更新页。只取「最新更新」列表里的中文标题、机种标签、原名、年份与收录时间，标为存量清单；链接指向站内详情页，不采集 ROM / 下载直链，也不冒充汉化发布动态。"
     },
     {
@@ -25,7 +25,7 @@
       "name": "老机库 · 各机种中文游戏全集（自动抓取）",
       "type": "ROM 仓库 · 自动",
       "url": "https://laojiku.com/",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "爱好者自建整理库，按机种维护「中文游戏全集」清单，格式规范（游戏名 + 语言 + 汉化者 + 版本 + 大小）。解析清单行里的游戏名、汉化者与版本，标为存量清单；链接指向站内清单页，不采集网盘地址或镜像。每机种均匀取样，避免单个仓库淹没发布流。"
     },
     {
@@ -33,7 +33,7 @@
       "name": "A9VG · PS2综合讨论区汉化发布帖（自动发现）",
       "type": "论坛 · 自动",
       "url": "https://bbs.a9vg.com/archiver/?fid-19.html",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "从 PS2 综合讨论区的 Archiver 版块索引里筛出新的「汉化发布 / 中文补丁」主题帖，逐帖解析标题中的机型与游戏名、发帖日期和 AI 说明。"
     },
     {
@@ -41,7 +41,7 @@
       "name": "Stage1st · 游戏论坛汉化补丁帖（自动发现）",
       "type": "论坛 · 自动",
       "url": "https://stage1st.com/2b/forum-4-1.html",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "抓取游戏论坛版块索引里含「汉化 / 简体中文补丁」的新主题，逐帖解析。该版发布频率较低，抓不到新帖属正常。"
     },
     {
@@ -49,7 +49,7 @@
       "name": "遊戲年代 GO ·《SFC 新汉化汇总》长帖（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.gmerago.com/archiver?tid-10404.html",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "按「《游戏名》（汉化组：X）——说明」逐行解析的长帖；每次运行只把新增行（与已有索引去重后）写进结果。"
     },
     {
@@ -57,7 +57,7 @@
       "name": "遊戲年代 GO ·《PS2 汉化游戏汇总》长帖（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.gmerago.com/forum.php?mod=viewthread&tid=10458",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "PS2 汉化汇总长帖，按行解析新增条目；Archiver 版可读性更好时会自动回退。"
     },
     {
@@ -65,7 +65,7 @@
       "name": "CheatMaker ·《MD / SS 汉化游戏汇总》长帖（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.cheatmaker.org/archiver/showtopic-32981.aspx",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "按「游戏名 —— 汉化者 —— 说明」逐行解析，并依据帖内「MD / Master System / 土星 SS」小标题自动切换机型。"
     },
     {
@@ -73,7 +73,7 @@
       "name": "全机种社区 ·《汉化游戏更新日志》长帖（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.quanjizhong.top/thread-675-1-1.html",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "按「机种N：平台（增加X款）」分段、逐行解析带版本 / 语言 / 汉化者标记的条目，每月更新一次的长帖。"
     },
     {
@@ -81,7 +81,7 @@
       "name": "狼窝论坛 ·《PSP 汉化游戏汇总（2025—2026）》",
       "type": "论坛清单 · 自动",
       "url": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "按「游戏名 —— 汉化者 —— 说明」逐行解析的 PSP 平台长帖，约 50 条；与游戏年代 GO 的汇总独立维护，互为备份。"
     },
     {
@@ -89,7 +89,7 @@
       "name": "狼窝论坛 ·《PS1 汉化游戏汇总（2025—2026）》",
       "type": "论坛清单 · 自动",
       "url": "https://acgwolf.com/discuz/viewthread.php?tid=59000",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "PS1 汉化汇总长帖，补齐冷门日版 RPG / 恐怖冒险等条目，不采集站内下载区。"
     },
     {
@@ -97,7 +97,7 @@
       "name": "狼窝论坛 ·《PS2 汉化游戏汇总（2025—2026）》",
       "type": "论坛清单 · 自动",
       "url": "https://acgwolf.com/discuz/viewthread.php?tid=59001",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "PS2 汉化汇总长帖，按行提取游戏名、汉化者与一句话说明；与 A9VG / 3DM 的 PS2 帖交叉去重。"
     },
     {
@@ -105,7 +105,7 @@
       "name": "狼窝论坛 ·《MD 汉化游戏汇总（2025—2026）》",
       "type": "论坛清单 · 自动",
       "url": "https://acgwolf.com/discuz/viewthread.php?tid=59002",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "MD 汉化汇总长帖，覆盖战棋 / RPG / 格斗等类型，重复条目按「平台 + 游戏名」自动合并。"
     },
     {
@@ -113,7 +113,7 @@
       "name": "狼窝论坛 ·《3DS 汉化游戏汇总（2025—2026）》",
       "type": "论坛清单 · 自动",
       "url": "https://acgwolf.com/discuz/viewthread.php?tid=59003",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "3DS 汉化汇总长帖，约 45 条，含 AI 汉化与官译移植标注；正文来自论坛公开页。"
     },
     {
@@ -121,7 +121,7 @@
       "name": "遊戲年代 GO ·《2026 年 GBA 汉化游戏汇总》（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://gmerago.com/archiver/?tid-10388.html",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "51 款 GBA 汉化清单，行格式为「游戏名｜汉化者｜版本：说明」；按类型分段，逐行提取并按版本标注 AI。"
     },
     {
@@ -129,7 +129,7 @@
       "name": "遊戲年代 GO ·《NDS 汉化游戏汇总（2025—2026）》（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.gmerago.com/archiver/?tid-10476.html",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "NDS 清单的行序是「汉化者 —— 游戏名（可多款）—— 说明」，解析时先交换字段再按顿号拆成单款，避免把汉化者当游戏名。"
     },
     {
@@ -137,7 +137,7 @@
       "name": "遊戲年代 GO ·《MD 汉化游戏汇总（2025—2026）》（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.gmerago.com/archiver/?tid-10461.html",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "MD 汉化汇总长帖，与 CheatMaker / 狼窝论坛的 MD 帖内容重叠但独立发布，仅用于交叉发现新增条目。"
     },
     {
@@ -145,7 +145,7 @@
       "name": "全机种社区 ·《FC 汉化游戏精选》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-19-1-1.html",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "按「游戏名 (版本) (语言) [汉化组]」逐行解析的 FC 汉化目录；原表近千款，均匀取样 60 条避免挤压最新发布流。"
     },
     {
@@ -153,7 +153,7 @@
       "name": "全机种社区 ·《GB 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-35-1-1.html",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "GB 平台汉化目录，紧贴主帖「以下是游戏目录列表」之后解析，回复区与网盘提示一律跳过。"
     },
     {
@@ -161,7 +161,7 @@
       "name": "全机种社区 ·《GBC 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-40-1-1.html",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "GBC 平台汉化目录，均匀取样 60 条；版本、语言与汉化署名保留在备注里，链接不在索引落地。"
     },
     {
@@ -169,7 +169,7 @@
       "name": "全机种社区 ·《GBA 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-45-1-1.html",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "GBA 平台汉化目录，与遊戲年代 GBA 竖线清单互补；同名同平台条目自动去重。"
     },
     {
@@ -177,7 +177,7 @@
       "name": "全机种社区 ·《NDS 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-56-1-1.html",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "NDS 平台汉化目录，原表上千行，均匀取样 60 条；不采集回帖里的网盘分享区。"
     },
     {
@@ -185,7 +185,7 @@
       "name": "全机种社区 ·《N64 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-28-1-1.html",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "N64 是原索引薄弱平台（此前仅 3 条），此目录可一次性补齐代表性汉化条目。"
     },
     {
@@ -193,7 +193,7 @@
       "name": "全机种社区 ·《NGC 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-81-1-1.html",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "NGC 平台汉化目录，补齐生化危机 4、银河战士等冷门官中 / 民间汉化版本。"
     },
     {
@@ -201,7 +201,7 @@
       "name": "全机种社区 ·《SS 土星汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-126-1-1.html",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "土星 SS 汉化目录，按行提取游戏名与汉化组；多碟版本按「平台 + 游戏名」合并为一条。"
     },
     {
@@ -209,7 +209,7 @@
       "name": "全机种社区 ·《Wii 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-226-1-1.html",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "Wii 汉化目录（原帖 132 款），逐行解析版本 / 语言 / 汉化组，跳过附件与回帖提示。"
     },
     {
@@ -217,7 +217,7 @@
       "name": "全机种社区 ·《WiiU 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-248-1-1.html",
-      "updated": "2026-12-19 自动",
+      "updated": "2026-12-20 自动",
       "desc": "WiiU 汉化目录，原表约 200 行，均匀取样 60 条，与现有 WiiU 日志条目交叉去重。"
     }
   ],
@@ -229,7 +229,7 @@
       "status": "ok",
       "count": 0,
       "message": "发现 3 篇汇总，本次解析 0 篇",
-      "ms": 12482
+      "ms": 10839
     },
     {
       "id": "youxi360-roms-auto",
@@ -238,7 +238,7 @@
       "status": "error",
       "count": 0,
       "message": "HTTP 418",
-      "ms": 2219
+      "ms": 2226
     },
     {
       "id": "laojiku-catalog",
@@ -247,7 +247,7 @@
       "status": "ok",
       "count": 0,
       "message": "中文全集 0/23 个机种，取样 0 条（存量清单）",
-      "ms": 18782
+      "ms": 18767
     },
     {
       "id": "a9vg-index-auto",
@@ -256,7 +256,7 @@
       "status": "ok",
       "count": 0,
       "message": "版块命中 4 个主题，新解析 0 个",
-      "ms": 757
+      "ms": 745
     },
     {
       "id": "stage1st-index-auto",
@@ -265,7 +265,7 @@
       "status": "ok",
       "count": 0,
       "message": "版块命中 0 个主题，新解析 0 个",
-      "ms": 2175
+      "ms": 1606
     },
     {
       "id": "gmerago-sfc-auto",
@@ -274,7 +274,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 35 行候选（去重后才会入库）",
-      "ms": 1383
+      "ms": 1140
     },
     {
       "id": "gmerago-ps2-auto",
@@ -283,7 +283,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 63 行候选（去重后才会入库）",
-      "ms": 508
+      "ms": 414
     },
     {
       "id": "cheatmaker-auto",
@@ -292,7 +292,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 27 行候选（去重后才会入库）",
-      "ms": 1324
+      "ms": 710
     },
     {
       "id": "quanjizhong-auto",
@@ -301,7 +301,7 @@
       "status": "ok",
       "count": 0,
       "message": "机种日志解析出 573 行候选",
-      "ms": 1667
+      "ms": 1828
     },
     {
       "id": "acgwolf-psp-auto",
@@ -310,7 +310,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 49 行候选（去重后才会入库）",
-      "ms": 7390
+      "ms": 4514
     },
     {
       "id": "acgwolf-ps1-auto",
@@ -319,7 +319,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 26 行候选（去重后才会入库）",
-      "ms": 299
+      "ms": 260
     },
     {
       "id": "acgwolf-ps2-auto",
@@ -328,7 +328,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 49 行候选（去重后才会入库）",
-      "ms": 304
+      "ms": 263
     },
     {
       "id": "acgwolf-md-auto",
@@ -337,7 +337,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 27 行候选（去重后才会入库）",
-      "ms": 300
+      "ms": 850
     },
     {
       "id": "acgwolf-3ds-auto",
@@ -346,7 +346,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 43 行候选（去重后才会入库）",
-      "ms": 301
+      "ms": 262
     },
     {
       "id": "gmerago-gba-auto",
@@ -355,7 +355,7 @@
       "status": "ok",
       "count": 0,
       "message": "pipeCatalog 解析出 47 行候选（去重后才会入库）",
-      "ms": 684
+      "ms": 559
     },
     {
       "id": "gmerago-nds-auto",
@@ -364,7 +364,7 @@
       "status": "ok",
       "count": 0,
       "message": "authorFirstCatalog 解析出 59 行候选（去重后才会入库）",
-      "ms": 689
+      "ms": 580
     },
     {
       "id": "gmerago-md-auto",
@@ -373,7 +373,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 27 行候选（去重后才会入库）",
-      "ms": 240
+      "ms": 211
     },
     {
       "id": "qzz-fc-catalog",
@@ -382,7 +382,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1027
+      "ms": 1145
     },
     {
       "id": "qzz-gb-catalog",
@@ -391,7 +391,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1114
+      "ms": 1244
     },
     {
       "id": "qzz-gbc-catalog",
@@ -400,7 +400,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1308
+      "ms": 744
     },
     {
       "id": "qzz-gba-catalog",
@@ -409,7 +409,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1358
+      "ms": 1205
     },
     {
       "id": "qzz-nds-catalog",
@@ -418,7 +418,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 997
+      "ms": 1187
     },
     {
       "id": "qzz-n64-catalog",
@@ -427,7 +427,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 23 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 937
+      "ms": 957
     },
     {
       "id": "qzz-ngc-catalog",
@@ -436,7 +436,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 45 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1001
+      "ms": 1106
     },
     {
       "id": "qzz-ss-catalog",
@@ -445,7 +445,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 931
+      "ms": 918
     },
     {
       "id": "qzz-wii-catalog",
@@ -454,7 +454,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 928
+      "ms": 1137
     },
     {
       "id": "qzz-wiiu-catalog",
@@ -463,7 +463,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 977
+      "ms": 1026
     }
   ],
   "stats": {
@@ -472,7 +472,7 @@
     "pendingReview": 0,
     "sourcesOk": 26,
     "sourcesError": 1,
-    "elapsedMs": 62082,
+    "elapsedMs": 56443,
     "panChannelItems": 192,
     "panBaidu": 63,
     "panQuark": 32,
