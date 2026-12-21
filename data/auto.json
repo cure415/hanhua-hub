@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T06:05:57.525Z",
+  "generatedAt": "2026-12-21T21:14:06.025Z",
   "asOf": "2026-12-21",
   "minConfidence": 0.55,
   "note": "由 scripts/fetch.js 自动抓取生成。仅索引发布者原始页面，不含 ROM / ISO / 网盘直链。pan 只记录发布页标注的网盘渠道名，panCode 只标记是否需要提取码，均不含链接、提取码取值或文件名。日期性质：pub=明确发布日，list=汇总/检索日，ver=版本日期码。",
@@ -228,8 +228,8 @@
       "kind": "bili",
       "status": "ok",
       "count": 0,
-      "message": "发现 3 篇汇总，本次解析 1 篇",
-      "ms": 13712
+      "message": "发现 3 篇汇总，本次解析 0 篇",
+      "ms": 22028
     },
     {
       "id": "youxi360-roms-auto",
@@ -238,7 +238,7 @@
       "status": "error",
       "count": 0,
       "message": "HTTP 418",
-      "ms": 1913
+      "ms": 2200
     },
     {
       "id": "laojiku-catalog",
@@ -247,7 +247,7 @@
       "status": "ok",
       "count": 0,
       "message": "中文全集 0/23 个机种，取样 0 条（存量清单）",
-      "ms": 19262
+      "ms": 24803
     },
     {
       "id": "a9vg-index-auto",
@@ -256,7 +256,7 @@
       "status": "ok",
       "count": 0,
       "message": "版块命中 4 个主题，新解析 0 个",
-      "ms": 643
+      "ms": 676
     },
     {
       "id": "stage1st-index-auto",
@@ -265,7 +265,7 @@
       "status": "ok",
       "count": 0,
       "message": "版块命中 0 个主题，新解析 0 个",
-      "ms": 3428
+      "ms": 2141
     },
     {
       "id": "gmerago-sfc-auto",
@@ -274,7 +274,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 35 行候选（去重后才会入库）",
-      "ms": 1460
+      "ms": 1524
     },
     {
       "id": "gmerago-ps2-auto",
@@ -283,7 +283,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 63 行候选（去重后才会入库）",
-      "ms": 521
+      "ms": 537
     },
     {
       "id": "cheatmaker-auto",
@@ -292,7 +292,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 27 行候选（去重后才会入库）",
-      "ms": 2098
+      "ms": 1225
     },
     {
       "id": "quanjizhong-auto",
@@ -301,7 +301,7 @@
       "status": "ok",
       "count": 0,
       "message": "机种日志解析出 573 行候选",
-      "ms": 1458
+      "ms": 1467
     },
     {
       "id": "acgwolf-psp-auto",
@@ -310,7 +310,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 49 行候选（去重后才会入库）",
-      "ms": 1983
+      "ms": 2198
     },
     {
       "id": "acgwolf-ps1-auto",
@@ -319,7 +319,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 26 行候选（去重后才会入库）",
-      "ms": 1825
+      "ms": 306
     },
     {
       "id": "acgwolf-ps2-auto",
@@ -337,7 +337,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 27 行候选（去重后才会入库）",
-      "ms": 945
+      "ms": 269
     },
     {
       "id": "acgwolf-3ds-auto",
@@ -346,7 +346,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 43 行候选（去重后才会入库）",
-      "ms": 274
+      "ms": 270
     },
     {
       "id": "gmerago-gba-auto",
@@ -355,7 +355,7 @@
       "status": "ok",
       "count": 0,
       "message": "pipeCatalog 解析出 47 行候选（去重后才会入库）",
-      "ms": 722
+      "ms": 728
     },
     {
       "id": "gmerago-nds-auto",
@@ -364,7 +364,7 @@
       "status": "ok",
       "count": 0,
       "message": "authorFirstCatalog 解析出 59 行候选（去重后才会入库）",
-      "ms": 734
+      "ms": 721
     },
     {
       "id": "gmerago-md-auto",
@@ -373,7 +373,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 27 行候选（去重后才会入库）",
-      "ms": 254
+      "ms": 247
     },
     {
       "id": "qzz-fc-catalog",
@@ -382,7 +382,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1099
+      "ms": 1354
     },
     {
       "id": "qzz-gb-catalog",
@@ -391,7 +391,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 994
+      "ms": 1042
     },
     {
       "id": "qzz-gbc-catalog",
@@ -400,7 +400,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 945
+      "ms": 932
     },
     {
       "id": "qzz-gba-catalog",
@@ -409,7 +409,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1006
+      "ms": 1286
     },
     {
       "id": "qzz-nds-catalog",
@@ -418,7 +418,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 885
+      "ms": 1210
     },
     {
       "id": "qzz-n64-catalog",
@@ -427,7 +427,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 23 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 951
+      "ms": 1202
     },
     {
       "id": "qzz-ngc-catalog",
@@ -436,7 +436,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 45 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1296
+      "ms": 1065
     },
     {
       "id": "qzz-ss-catalog",
@@ -445,7 +445,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 901
+      "ms": 989
     },
     {
       "id": "qzz-wii-catalog",
@@ -454,7 +454,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1290
+      "ms": 1378
     },
     {
       "id": "qzz-wiiu-catalog",
@@ -463,7 +463,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 885
+      "ms": 1162
     }
   ],
   "stats": {
@@ -472,7 +472,7 @@
     "pendingReview": 0,
     "sourcesOk": 26,
     "sourcesError": 1,
-    "elapsedMs": 61757,
+    "elapsedMs": 73233,
     "panChannelItems": 195,
     "panBaidu": 65,
     "panQuark": 30,
