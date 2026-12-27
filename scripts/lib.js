@@ -276,9 +276,46 @@ function scoreItem(it, ctx) {
   return Math.round(Math.min(1, s) * 100) / 100;
 }
 
+/** 自动索引容量与分池配额：发布动态优先，存量目录限额，避免总量被单一池子挤成常数 */
+const AUTO_LIMITS = {
+  maxTotal: 6000,              // 自动条目总上限
+  maxCatalog: 3200,            // 存量目录类（k=cat/catalog）总量上限
+  maxCatalogPerSource: 700,    // 单个目录源上限，防止某站清单独大
+  minRelease: 2800             // 发布动态保底名额，目录不得挤占
+};
+
+/**
+ * 分池裁剪自动条目：
+ * 1) 先按 firstSeen 降序（新条目优先），与旧版行为一致；
+ * 2) 目录池按单源限额 + 总限额裁剪；
+ * 3) 发布池占满剩余名额且不低于 minRelease；
+ * 4) 两池合并后仍不超 maxTotal。
+ */
+function pruneAutoItems(all, opts) {
+  const cfg = Object.assign({}, AUTO_LIMITS, opts || {});
+  const sorted = (all || []).slice().sort(function (a, b) {
+    return (b.firstSeen || b.d || "").localeCompare(a.firstSeen || a.d || "");
+  });
+  const releases = sorted.filter(function (x) { return x.k !== "catalog"; });
+  const catalogs = sorted.filter(function (x) { return x.k === "catalog"; });
+
+  const perSrc = {};
+  const catCapped = [];
+  for (const it of catalogs) {
+    const s = it.src || "_";
+    perSrc[s] = (perSrc[s] || 0) + 1;
+    if (perSrc[s] <= cfg.maxCatalogPerSource) catCapped.push(it);
+  }
+  const keptCatalog = catCapped.slice(0, cfg.maxCatalog);
+  const releaseCap = Math.max(cfg.minRelease, cfg.maxTotal - keptCatalog.length);
+  const keptRelease = releases.slice(0, releaseCap);
+  return keptRelease.concat(keptCatalog);
+}
+
 module.exports = {
   UA, sleep, getText, getJson, decode, textOf, linesOf, firstLine,
   normalizePlatform, detectPlatform, detectAI, detectVersion, toISODate,
   tidy, cleanName, safeIndexUrl, sanitizeNote, absoluteUrl, extractIssue, sha1, nameKey, itemKey, namePlatKey,
-  validItem, scoreItem, BLOCKED_URL, PAN_CHANNELS, detectPanChannels, hasPanCode
+  validItem, scoreItem, BLOCKED_URL, PAN_CHANNELS, detectPanChannels, hasPanCode,
+  AUTO_LIMITS, pruneAutoItems
 };

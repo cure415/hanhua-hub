@@ -26,8 +26,8 @@ const { SOURCES, sourceDescriptor } = require("./sources");
 const ROOT = path.resolve(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "data");
 const MIN_CONFIDENCE = 0.55;
-// 目录型来源接入后条目上限放宽；单源仍有 maxItems 上限，避免某一站淹没最新发布流
-const MAX_AUTO_ITEMS = 2600;
+// 分池配额见 lib.js 的 AUTO_LIMITS：发布动态优先、存量目录限额，总量随新条目真实增长
+const MAX_AUTO_ITEMS = L.AUTO_LIMITS.maxTotal;
 const MAX_AGE_DAYS = 400;
 // 已下线的来源：下一轮抓取时把历史自动条目统一清掉，避免云端旧快照把内容带回来
 const RETIRED_SOURCES = ["wlgooo-auto", "yxhjgs-auto"];
@@ -357,13 +357,9 @@ const DISPATCH = {
   }
 
   const all = kept.concat(newItems);
-  // 超出上限时优先保留最新的
-  let items = all;
-  if (items.length > MAX_AUTO_ITEMS) {
-    items = items.slice().sort(function (a, b) {
-      return (b.firstSeen || b.d || "").localeCompare(a.firstSeen || a.d || "");
-    }).slice(0, MAX_AUTO_ITEMS);
-  }
+  // 分池裁剪：发布动态与存量目录各自限额，避免总数被钉死在固定上限
+  let items = L.pruneAutoItems(all);
+  if (items.length > MAX_AUTO_ITEMS) items = items.slice(0, MAX_AUTO_ITEMS);
   // 写盘前统一复洗：连历史条目的备注也按最新合规规则清理一遍
   // 同时把「通过哪个网盘渠道发布」结构化成 pan 字段；只存渠道名与是否需提取码，
   // 链接 / 提取码 / 文件名一律不落地。

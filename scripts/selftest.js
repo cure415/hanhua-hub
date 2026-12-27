@@ -265,5 +265,24 @@ ok(applied[0].n === "被改名的游戏" && applied[0]._key === keyB, "修正生
 ok(!applied.some(function (x) { return x._key === keyA; }), "删除生效");
 ok(applied.some(function (x) { return x._added && x.n === "新增测试"; }), "新增生效");
 
+/* ------------------------------ 分池容量裁剪 ------------------------------ */
+const pool = [];
+for (let pi = 0; pi < 50; pi++) {
+  pool.push({ n: "目录A" + pi, k: "catalog", src: "catA", firstSeen: "2026-12-" + String(pi + 1).padStart(2, "0") });
+  pool.push({ n: "目录B" + pi, k: "catalog", src: "catB", firstSeen: "2026-12-" + String(pi + 1).padStart(2, "0") });
+  pool.push({ n: "发布" + pi, k: "release", src: "bili-daily", firstSeen: "2026-12-" + String(pi + 1).padStart(2, "0") });
+}
+const trimmed = L.pruneAutoItems(pool, { maxTotal: 100, maxCatalog: 60, maxCatalogPerSource: 30, minRelease: 40 });
+const catTrim = trimmed.filter(function (x) { return x.k === "catalog"; });
+const relTrim = trimmed.filter(function (x) { return x.k === "release"; });
+ok(trimmed.length === 100, "分池裁剪后总量不超过上限");
+ok(catTrim.length === 60 && relTrim.length === 40, "发布动态保底名额不被目录挤占");
+ok(catTrim.filter(function (x) { return x.src === "catA"; }).length === 30 &&
+   catTrim.filter(function (x) { return x.src === "catB"; }).length === 30, "单目录源限额防止某一站独大");
+ok(catTrim.every(function (x) { return Number(x.n.match(/\d+$/)[0]) >= 20; }), "裁剪优先保留最新条目");
+const smallPool = pool.filter(function (x) { return x.k === "release" || (x.src === "catA" && /目录A[0-4]$/.test(x.n)); });
+const smallTrim = L.pruneAutoItems(smallPool, { maxTotal: 100, maxCatalog: 60, maxCatalogPerSource: 30, minRelease: 40 });
+ok(smallTrim.length === smallPool.length, "发布多、目录少时目录不浪费发布名额");
+
 console.log("\n—— 自测结果：" + passed + " 通过 / " + failed + " 失败 ——");
 if (failed) process.exit(1);
