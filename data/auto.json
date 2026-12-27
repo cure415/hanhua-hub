@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-26T17:47:56.810Z",
-  "asOf": "2026-12-26",
+  "generatedAt": "2026-12-27T06:20:41.168Z",
+  "asOf": "2026-12-27",
   "minConfidence": 0.55,
   "note": "由 scripts/fetch.js 自动抓取生成。仅索引发布者原始页面，不含 ROM / ISO / 网盘直链。pan 只记录发布页标注的网盘渠道名，panCode 只标记是否需要提取码，均不含链接、提取码取值或文件名。日期性质：pub=明确发布日，list=汇总/检索日，ver=版本日期码。",
   "sources": [
@@ -9,7 +9,7 @@
       "name": "B站《汉化情报汇总》每日专栏（自动抓取）",
       "type": "社区汇总 · 自动",
       "url": "https://space.bilibili.com/419762769/dynamic",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "作者「紫琥珀姐姐」每天发布一篇按平台逐条列出的汉化情报汇总。通过作者动态流发现最新专栏，再解析正文里的【平台】游戏名、汉化发布者、发布日期与原始视频地址。"
     },
     {
@@ -17,7 +17,7 @@
       "name": "全游网 · ROM 仓库中文收录（自动抓取）",
       "type": "ROM 仓库 · 自动",
       "url": "https://www.youxi360.net/roms",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "同站的中文 ROM 仓库更新页。只取「最新更新」列表里的中文标题、机种标签、原名、年份与收录时间，标为存量清单；链接指向站内详情页，不采集 ROM / 下载直链，也不冒充汉化发布动态。"
     },
     {
@@ -25,7 +25,7 @@
       "name": "老机库 · 各机种中文游戏全集（自动抓取）",
       "type": "ROM 仓库 · 自动",
       "url": "https://laojiku.com/",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "爱好者自建整理库，按机种维护「中文游戏全集」清单，格式规范（游戏名 + 语言 + 汉化者 + 版本 + 大小）。解析清单行里的游戏名、汉化者与版本，标为存量清单；链接指向站内清单页，不采集网盘地址或镜像。每机种均匀取样，避免单个仓库淹没发布流。"
     },
     {
@@ -33,7 +33,7 @@
       "name": "A9VG · PS2综合讨论区汉化发布帖（自动发现）",
       "type": "论坛 · 自动",
       "url": "https://bbs.a9vg.com/archiver/?fid-19.html",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "从 PS2 综合讨论区的 Archiver 版块索引里筛出新的「汉化发布 / 中文补丁」主题帖，逐帖解析标题中的机型与游戏名、发帖日期和 AI 说明。"
     },
     {
@@ -41,7 +41,7 @@
       "name": "Stage1st · 游戏论坛汉化补丁帖（自动发现）",
       "type": "论坛 · 自动",
       "url": "https://stage1st.com/2b/forum-4-1.html",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "抓取游戏论坛版块索引里含「汉化 / 简体中文补丁」的新主题，逐帖解析。该版发布频率较低，抓不到新帖属正常。"
     },
     {
@@ -49,7 +49,7 @@
       "name": "遊戲年代 GO ·《SFC 新汉化汇总》长帖（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.gmerago.com/archiver?tid-10404.html",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "按「《游戏名》（汉化组：X）——说明」逐行解析的长帖；每次运行只把新增行（与已有索引去重后）写进结果。"
     },
     {
@@ -57,7 +57,7 @@
       "name": "遊戲年代 GO ·《PS2 汉化游戏汇总》长帖（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.gmerago.com/forum.php?mod=viewthread&tid=10458",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "PS2 汉化汇总长帖，按行解析新增条目；Archiver 版可读性更好时会自动回退。"
     },
     {
@@ -65,7 +65,7 @@
       "name": "CheatMaker ·《MD / SS 汉化游戏汇总》长帖（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.cheatmaker.org/archiver/showtopic-32981.aspx",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "按「游戏名 —— 汉化者 —— 说明」逐行解析，并依据帖内「MD / Master System / 土星 SS」小标题自动切换机型。"
     },
     {
@@ -73,7 +73,7 @@
       "name": "全机种社区 ·《汉化游戏更新日志》长帖（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.quanjizhong.top/thread-675-1-1.html",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "按「机种N：平台（增加X款）」分段、逐行解析带版本 / 语言 / 汉化者标记的条目，每月更新一次的长帖。"
     },
     {
@@ -81,7 +81,7 @@
       "name": "狼窝论坛 ·《PSP 汉化游戏汇总（2025—2026）》",
       "type": "论坛清单 · 自动",
       "url": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "按「游戏名 —— 汉化者 —— 说明」逐行解析的 PSP 平台长帖，约 50 条；与游戏年代 GO 的汇总独立维护，互为备份。"
     },
     {
@@ -89,7 +89,7 @@
       "name": "狼窝论坛 ·《PS1 汉化游戏汇总（2025—2026）》",
       "type": "论坛清单 · 自动",
       "url": "https://acgwolf.com/discuz/viewthread.php?tid=59000",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "PS1 汉化汇总长帖，补齐冷门日版 RPG / 恐怖冒险等条目，不采集站内下载区。"
     },
     {
@@ -97,7 +97,7 @@
       "name": "狼窝论坛 ·《PS2 汉化游戏汇总（2025—2026）》",
       "type": "论坛清单 · 自动",
       "url": "https://acgwolf.com/discuz/viewthread.php?tid=59001",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "PS2 汉化汇总长帖，按行提取游戏名、汉化者与一句话说明；与 A9VG / 3DM 的 PS2 帖交叉去重。"
     },
     {
@@ -105,7 +105,7 @@
       "name": "狼窝论坛 ·《MD 汉化游戏汇总（2025—2026）》",
       "type": "论坛清单 · 自动",
       "url": "https://acgwolf.com/discuz/viewthread.php?tid=59002",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "MD 汉化汇总长帖，覆盖战棋 / RPG / 格斗等类型，重复条目按「平台 + 游戏名」自动合并。"
     },
     {
@@ -113,7 +113,7 @@
       "name": "狼窝论坛 ·《3DS 汉化游戏汇总（2025—2026）》",
       "type": "论坛清单 · 自动",
       "url": "https://acgwolf.com/discuz/viewthread.php?tid=59003",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "3DS 汉化汇总长帖，约 45 条，含 AI 汉化与官译移植标注；正文来自论坛公开页。"
     },
     {
@@ -121,7 +121,7 @@
       "name": "遊戲年代 GO ·《2026 年 GBA 汉化游戏汇总》（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://gmerago.com/archiver/?tid-10388.html",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "51 款 GBA 汉化清单，行格式为「游戏名｜汉化者｜版本：说明」；按类型分段，逐行提取并按版本标注 AI。"
     },
     {
@@ -129,7 +129,7 @@
       "name": "遊戲年代 GO ·《NDS 汉化游戏汇总（2025—2026）》（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.gmerago.com/archiver/?tid-10476.html",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "NDS 清单的行序是「汉化者 —— 游戏名（可多款）—— 说明」，解析时先交换字段再按顿号拆成单款，避免把汉化者当游戏名。"
     },
     {
@@ -137,7 +137,7 @@
       "name": "遊戲年代 GO ·《MD 汉化游戏汇总（2025—2026）》（增量）",
       "type": "论坛清单 · 自动",
       "url": "https://www.gmerago.com/archiver/?tid-10461.html",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "MD 汉化汇总长帖，与 CheatMaker / 狼窝论坛的 MD 帖内容重叠但独立发布，仅用于交叉发现新增条目。"
     },
     {
@@ -145,7 +145,7 @@
       "name": "全机种社区 ·《FC 汉化游戏精选》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-19-1-1.html",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "按「游戏名 (版本) (语言) [汉化组]」逐行解析的 FC 汉化目录；原表近千款，均匀取样 60 条避免挤压最新发布流。"
     },
     {
@@ -153,7 +153,7 @@
       "name": "全机种社区 ·《GB 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-35-1-1.html",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "GB 平台汉化目录，紧贴主帖「以下是游戏目录列表」之后解析，回复区与网盘提示一律跳过。"
     },
     {
@@ -161,7 +161,7 @@
       "name": "全机种社区 ·《GBC 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-40-1-1.html",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "GBC 平台汉化目录，均匀取样 60 条；版本、语言与汉化署名保留在备注里，链接不在索引落地。"
     },
     {
@@ -169,7 +169,7 @@
       "name": "全机种社区 ·《GBA 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-45-1-1.html",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "GBA 平台汉化目录，与遊戲年代 GBA 竖线清单互补；同名同平台条目自动去重。"
     },
     {
@@ -177,7 +177,7 @@
       "name": "全机种社区 ·《NDS 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-56-1-1.html",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "NDS 平台汉化目录，原表上千行，均匀取样 60 条；不采集回帖里的网盘分享区。"
     },
     {
@@ -185,7 +185,7 @@
       "name": "全机种社区 ·《N64 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-28-1-1.html",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "N64 是原索引薄弱平台（此前仅 3 条），此目录可一次性补齐代表性汉化条目。"
     },
     {
@@ -193,7 +193,7 @@
       "name": "全机种社区 ·《NGC 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-81-1-1.html",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "NGC 平台汉化目录，补齐生化危机 4、银河战士等冷门官中 / 民间汉化版本。"
     },
     {
@@ -201,7 +201,7 @@
       "name": "全机种社区 ·《SS 土星汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-126-1-1.html",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "土星 SS 汉化目录，按行提取游戏名与汉化组；多碟版本按「平台 + 游戏名」合并为一条。"
     },
     {
@@ -209,7 +209,7 @@
       "name": "全机种社区 ·《Wii 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-226-1-1.html",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "Wii 汉化目录（原帖 132 款），逐行解析版本 / 语言 / 汉化组，跳过附件与回帖提示。"
     },
     {
@@ -217,7 +217,7 @@
       "name": "全机种社区 ·《WiiU 汉化游戏全集》目录",
       "type": "平台目录 · 自动",
       "url": "https://www.quanjizhong.top/thread-248-1-1.html",
-      "updated": "2026-12-26 自动",
+      "updated": "2026-12-27 自动",
       "desc": "WiiU 汉化目录，原表约 200 行，均匀取样 60 条，与现有 WiiU 日志条目交叉去重。"
     }
   ],
@@ -227,9 +227,9 @@
       "name": "B站《汉化情报汇总》每日专栏（自动抓取）",
       "kind": "bili",
       "status": "ok",
-      "count": 55,
-      "message": "发现 3 篇汇总，本次解析 1 篇",
-      "ms": 6844
+      "count": 0,
+      "message": "发现 3 篇汇总，本次解析 0 篇",
+      "ms": 1860
     },
     {
       "id": "youxi360-roms-auto",
@@ -238,7 +238,7 @@
       "status": "error",
       "count": 0,
       "message": "HTTP 418",
-      "ms": 2343
+      "ms": 2164
     },
     {
       "id": "laojiku-catalog",
@@ -247,7 +247,7 @@
       "status": "ok",
       "count": 0,
       "message": "中文全集 0/23 个机种，取样 0 条（存量清单）",
-      "ms": 18017
+      "ms": 18747
     },
     {
       "id": "a9vg-index-auto",
@@ -255,8 +255,8 @@
       "kind": "forumIndex",
       "status": "ok",
       "count": 0,
-      "message": "版块命中 4 个主题，新解析 4 个",
-      "ms": 4197
+      "message": "版块命中 4 个主题，新解析 0 个",
+      "ms": 1288
     },
     {
       "id": "stage1st-index-auto",
@@ -265,7 +265,7 @@
       "status": "ok",
       "count": 0,
       "message": "版块命中 0 个主题，新解析 0 个",
-      "ms": 2296
+      "ms": 1681
     },
     {
       "id": "gmerago-sfc-auto",
@@ -274,7 +274,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 35 行候选（去重后才会入库）",
-      "ms": 1118
+      "ms": 1174
     },
     {
       "id": "gmerago-ps2-auto",
@@ -283,7 +283,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 63 行候选（去重后才会入库）",
-      "ms": 385
+      "ms": 401
     },
     {
       "id": "cheatmaker-auto",
@@ -292,7 +292,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 27 行候选（去重后才会入库）",
-      "ms": 1128
+      "ms": 547
     },
     {
       "id": "quanjizhong-auto",
@@ -301,25 +301,25 @@
       "status": "ok",
       "count": 0,
       "message": "机种日志解析出 573 行候选",
-      "ms": 1600
+      "ms": 1510
     },
     {
       "id": "acgwolf-psp-auto",
       "name": "狼窝论坛 ·《PSP 汉化游戏汇总（2025—2026）》",
       "kind": "summaryThread",
       "status": "ok",
-      "count": 20,
+      "count": 22,
       "message": "summaryThread 解析出 49 行候选（去重后才会入库）",
-      "ms": 1671
+      "ms": 1316
     },
     {
       "id": "acgwolf-ps1-auto",
       "name": "狼窝论坛 ·《PS1 汉化游戏汇总（2025—2026）》",
       "kind": "summaryThread",
       "status": "ok",
-      "count": 19,
+      "count": 0,
       "message": "summaryThread 解析出 26 行候选（去重后才会入库）",
-      "ms": 248
+      "ms": 241
     },
     {
       "id": "acgwolf-ps2-auto",
@@ -328,7 +328,7 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 49 行候选（去重后才会入库）",
-      "ms": 244
+      "ms": 237
     },
     {
       "id": "acgwolf-md-auto",
@@ -337,34 +337,34 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 27 行候选（去重后才会入库）",
-      "ms": 245
+      "ms": 240
     },
     {
       "id": "acgwolf-3ds-auto",
       "name": "狼窝论坛 ·《3DS 汉化游戏汇总（2025—2026）》",
       "kind": "summaryThread",
       "status": "ok",
-      "count": 37,
+      "count": 0,
       "message": "summaryThread 解析出 43 行候选（去重后才会入库）",
-      "ms": 245
+      "ms": 237
     },
     {
       "id": "gmerago-gba-auto",
       "name": "遊戲年代 GO ·《2026 年 GBA 汉化游戏汇总》（增量）",
       "kind": "pipeCatalog",
       "status": "ok",
-      "count": 38,
+      "count": 0,
       "message": "pipeCatalog 解析出 47 行候选（去重后才会入库）",
-      "ms": 540
+      "ms": 554
     },
     {
       "id": "gmerago-nds-auto",
       "name": "遊戲年代 GO ·《NDS 汉化游戏汇总（2025—2026）》（增量）",
       "kind": "authorFirstCatalog",
       "status": "ok",
-      "count": 53,
+      "count": 0,
       "message": "authorFirstCatalog 解析出 59 行候选（去重后才会入库）",
-      "ms": 541
+      "ms": 562
     },
     {
       "id": "gmerago-md-auto",
@@ -373,16 +373,16 @@
       "status": "ok",
       "count": 0,
       "message": "summaryThread 解析出 27 行候选（去重后才会入库）",
-      "ms": 191
+      "ms": 201
     },
     {
       "id": "qzz-fc-catalog",
       "name": "全机种社区 ·《FC 汉化游戏精选》目录",
       "kind": "bracketCatalog",
       "status": "ok",
-      "count": 14,
+      "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1293
+      "ms": 1328
     },
     {
       "id": "qzz-gb-catalog",
@@ -391,7 +391,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 833
+      "ms": 977
     },
     {
       "id": "qzz-gbc-catalog",
@@ -400,7 +400,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 854
+      "ms": 1098
     },
     {
       "id": "qzz-gba-catalog",
@@ -409,7 +409,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1066
+      "ms": 919
     },
     {
       "id": "qzz-nds-catalog",
@@ -418,7 +418,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 742
+      "ms": 1165
     },
     {
       "id": "qzz-n64-catalog",
@@ -427,7 +427,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 23 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1151
+      "ms": 918
     },
     {
       "id": "qzz-ngc-catalog",
@@ -436,7 +436,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 45 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 1259
+      "ms": 2034
     },
     {
       "id": "qzz-ss-catalog",
@@ -445,7 +445,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 696
+      "ms": 1303
     },
     {
       "id": "qzz-wii-catalog",
@@ -454,7 +454,7 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 710
+      "ms": 1153
     },
     {
       "id": "qzz-wiiu-catalog",
@@ -463,22 +463,440 @@
       "status": "ok",
       "count": 0,
       "message": "bracketCatalog 解析出 60 行候选（单源上限 60）（去重后才会入库）",
-      "ms": 720
+      "ms": 975
     }
   ],
   "stats": {
     "totalAutoItems": 2600,
-    "newThisRun": 236,
+    "newThisRun": 22,
     "pendingReview": 0,
     "sourcesOk": 26,
     "sourcesError": 1,
-    "elapsedMs": 51177,
+    "elapsedMs": 44830,
     "panChannelItems": 253,
     "panBaidu": 77,
     "panQuark": 36,
     "panWithCode": 4
   },
   "items": [
+    {
+      "n": "家庭教师 HitmanReborn 羁绊之战",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "我要开个必杀",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "改编自动画的格斗游戏",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "召唤之夜 3",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "瑞典老铲",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "战棋 RPG，召唤兽协同作战",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "女神异闻录 2 罪与罚 携带版",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "届不到麻希（即届不到麻西）",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "女神异闻录 2 双作的 PSP 移植",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "众神的恶作剧",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "白希洛的冒险笔记",
+      "ai": null,
+      "v": "v1.2",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "女性向恋爱冒险，v1.2 版本",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "伟大战争 全面爆发",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "玩 vr 乒乓的汤姆",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "即时战略游戏",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "龙珠 TAG VS",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "玩 vr 乒乓的汤姆",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "龙珠双人组队格斗",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "假面骑士 骑士世代 2",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "玩 vr 乒乓的汤姆",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "假面骑士题材格斗",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "龙珠 真武道会",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "玩 vr 乒乓的汤姆",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "龙珠题材格斗",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "遥远时空中 4 爱藏版",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "多拉基亚 -（Dolakia-）",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "女性向恋爱冒险",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "侦探神宫寺三郎 灰烬与钻石",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "AFOLF",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "硬派推理冒险",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "太阁立志传 4",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "流水十年（w169q169）",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "战国人生模拟",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "信长之野望 苍天录威力加强版",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "流水十年（w169q169）",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "战国策略模拟",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "真万兽之王最终 EX",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "gymzatan",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "怪物养成战棋 RPG",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "战国天下统一",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "gymzatan",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "战国题材策略游戏",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "妖精物语 悠久之仁",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "gymzatan",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "角色扮演游戏",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "提尔纳诺 悠久之仁",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "gymzatan",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "角色扮演游戏",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "幸运星 陵樱学园 樱藤祭",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "栗尾玲子 Reiko",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "改编自动画的校园冒险",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "新世纪福音战士 序",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "main_void",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "改编自 EVA 新剧场版的冒险",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "侠盗猎魔 2",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "Inksses",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "潜行杀人的动作游戏",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "未来日记 第 13 位日记持有者",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "白甲工坊 RE:WRITE 汉化组",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "改编自漫画的冒险",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "幻想传说 换装迷宫 X",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "Mazozc",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "传说系列外传，换装迷宫玩法",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
+    {
+      "n": "国王密令 附加版",
+      "p": "PSP",
+      "d": "",
+      "t": "",
+      "g": "沙包残念、ZYWY_",
+      "ai": null,
+      "v": "",
+      "k": "catalog",
+      "src": "acgwolf-psp-auto",
+      "u": "https://acgwolf.com/discuz/viewthread.php?tid=58999",
+      "dl": "",
+      "note": "第一人称迷宫 RPG，繁中版",
+      "confidence": 0.65,
+      "auto": true,
+      "firstSeen": "2026-12-27",
+      "pan": [],
+      "panCode": false
+    },
     {
       "n": "阿蕾莎3",
       "p": "GB",
@@ -49962,424 +50380,6 @@
       "u": "https://laojiku.com/98.html",
       "dl": "",
       "note": "老机库《WIIU中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "埃及祖玛2",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "XBLA",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "班卓熊 神奇螺丝",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "GOD",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "变形金刚暗焰崛起",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "GOD",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "城堡毁灭者",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "XBLA",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "刺客信条 叛变",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "GOD",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "戴斯班克陪根",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "GOD",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "洞穴2",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "GOD",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "二进制领域",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "GOD",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "疯狂大乱斗2",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "GOD",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "古墓丽影 崛起",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "18DLC",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "光之子",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "XBLA",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "合金装备5 幻痛",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "皇牌空战6",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "GOD",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "极品飞车9 最高通缉",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "GOD",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "极品飞车17 最高通缉",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "GOD",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "剑勇传奇 忍者龙剑传Z",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "GOD",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "狙击手 幽灵战士2",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "GOD",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "蓝龙",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "GOD",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "龙之信条 黑暗觉醒",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "黑暗崛起",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "木偶枪手",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "KINECT体感",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "求生之路2",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "GOD",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
-      "confidence": 0.8,
-      "auto": true,
-      "firstSeen": "2026-12-11",
-      "pan": [],
-      "panCode": false
-    },
-    {
-      "n": "忍者龙剑传2",
-      "p": "XBOX360",
-      "d": "",
-      "t": "",
-      "g": "GOD",
-      "ai": null,
-      "v": "",
-      "k": "catalog",
-      "src": "laojiku-catalog",
-      "u": "https://laojiku.com/104.html",
-      "dl": "",
-      "note": "老机库《XBOX360中文游戏全集》收录条目；存量清单，非发布动态，仅索引元数据",
       "confidence": 0.8,
       "auto": true,
       "firstSeen": "2026-12-11",
